@@ -606,15 +606,15 @@ By construction of <span class="math inline">\(\hat\Omega^{-1/2}_T\)</span>, it 
 <span id="cb87-28"><a href="NonGaussian.html#cb87-28" tabindex="-1"></a><span class="fu">cbind</span>(param,st.dev,t.stat) <span class="co"># print results of PML estimation</span></span></code></pre></div>
 </details>
 <pre><code>##             param      st.dev      t.stat
-##  [1,]  0.94417705 0.040848382  23.1141845
-##  [2,] -0.32711569 0.118802653  -2.7534376
-##  [3,]  0.03905164 0.074172945   0.5264944
-##  [4,]  0.32070293 0.119270893   2.6888616
-##  [5,]  0.93977707 0.041629110  22.5749976
-##  [6,]  0.11818924 0.060821400   1.9432179
-##  [7,] -0.07536139 0.071980455  -1.0469702
-##  [8,] -0.09906759 0.062185577  -1.5930959
-##  [9,]  0.99222290 0.007785691 127.4418551</code></pre>
+##  [1,]  0.94415810 0.040851703  23.1118422
+##  [2,] -0.32715876 0.118796974  -2.7539318
+##  [3,]  0.03914869 0.074177500   0.5277704
+##  [4,]  0.32072656 0.119265875   2.6891729
+##  [5,]  0.93975313 0.041634130  22.5717008
+##  [6,]  0.11831536 0.060824355   1.9451971
+##  [7,] -0.07549801 0.071982457  -1.0488390
+##  [8,] -0.09915238 0.062188693  -1.5943795
+##  [9,]  0.99220404 0.007795917 127.2722745</code></pre>
 <p>(Note: it is always useful to combine two optimization algorithms, such as <code>Nelder-Mead</code> and <code>BFGS</code>.)</p>
 <p>We would obtain close results by neglecting commodity prices. In that case, one can simply use the function <code>estim.SVAR.ICA</code> of the <code>IdSS</code> package. Let us compare the <span class="math inline">\(C\)</span> matrix obtained in the two cases (with or without commodity prices):</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>

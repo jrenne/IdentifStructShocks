@@ -239,7 +239,7 @@ The identification and estimation of dynamic responses to structural shocks is o
 
 Over the last decades, several methodologies have been proposed so as to estimate these responses. The objective of this course, developed by \href{https://sites.google.com/site/benhimakenza/}{Kenza Benhima} and \href{https://www.jprenne.com}{Jean-Paul Renne}, is to provide an exhaustive view of these methodologies and to provide students with tools enabling them to implement them in various contexts.
 
-The computational examples use \textbf{IdSS 0.2.1}. The checked source
+The computational examples use \textbf{IdSS 0.2.2}. The checked source
 archive is supplied in this course's \texttt{packages/} directory. From the complete
 course source directory, first run \texttt{Rscript\ -\/-vanilla\ scripts/setup.R} to
 restore the recorded environment. The following R commands then select the
@@ -2417,10 +2417,10 @@ As an alternative, function \texttt{VAR.Boot} of package \texttt{VAR.etp} (\cite
 \end{Shaded}
 
 \begin{verbatim}
-##         inv(-1)   inc(-1)   con(-1)    inv(-2)   inc(-2)   con(-2)       const
-## [1,] -0.3193487 0.2078930 0.9339522 -0.1361880 0.1880196 0.9036890 -0.01924694
-## [2,] -0.3196310 0.1459888 0.9612190 -0.1605511 0.1146050 0.9343938 -0.01672199
-## [3,] -0.3196310 0.1459888 0.9612190 -0.1605511 0.1146050 0.9343938 -0.01672199
+##        inv(-1)   inc(-1)   con(-1)    inv(-2)   inc(-2)   con(-2)       const
+## [1,] -0.307029 0.1642987 0.9789778 -0.1428057 0.0719507 0.9513606 -0.01733360
+## [2,] -0.319631 0.1459888 0.9612190 -0.1605511 0.1146050 0.9343938 -0.01672199
+## [3,] -0.319631 0.1459888 0.9612190 -0.1605511 0.1146050 0.9343938 -0.01672199
 \end{verbatim}
 
 \chapter{Sign restrictions}\label{Signs}
@@ -2871,7 +2871,7 @@ The following code identifies a ``main GDP shock'\,' using Uhlig's method.
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 0.7806468
+## [1] 0.7883171
 \end{verbatim}
 
 \begin{Shaded}
@@ -2882,7 +2882,7 @@ The following code identifies a ``main GDP shock'\,' using Uhlig's method.
 \end{Shaded}
 
 \begin{verbatim}
-## [1] 0.8873522
+## [1] 0.6535624
 \end{verbatim}
 
 \begin{Shaded}
@@ -2895,7 +2895,7 @@ The following code identifies a ``main GDP shock'\,' using Uhlig's method.
 \includegraphics[width=0.95\linewidth]{IdentifStructShocks_files/figure-latex/uhlig-1} \caption{Main GDP shock.}\label{fig:uhlig}
 \end{figure}
 
-The ``main GDP shock'\,' explains 78\% of the variance of GDP at horizon 20.
+The ``main GDP shock'\,' explains 79\% of the variance of GDP at horizon 20.
 
 \citet{BARSKY2011273} exploit this approach to identify a ``TFP news shock'', that they define as the shock (a) that is orthogonal to the innovation in current utilization-adjusted TFP and (b) that best explains variation in future TFP. \citet{Levchenko_Pandalai-Nayar_2018} add a ``sentiment shock'' that they define as the shock (a) that is orthogonal to both the innovation in current utilization-adjusted TFP and to the TFP news shock, and (b) that best explains variation in expectations or sentiment. The following code provides a teaching reconstruction inspired by their application. It uses the independently reconstructed \texttt{USsentiment} dataset: current-vintage public U.S. macroeconomic series, Fernald's utilization-adjusted TFP, and a one-quarter-ahead Greenbook/Tealbook real-GDP-growth forecast. It is therefore close to, but not an exact replication of, the authors' estimates. As above, FEVD maximization is used to impose the zero restrictions.
 
@@ -3254,15 +3254,15 @@ The pseudo density functions are distinct and asymmetric mixtures of Gaussian di
 
 \begin{verbatim}
 ##             param      st.dev      t.stat
-##  [1,]  0.94417705 0.040848382  23.1141845
-##  [2,] -0.32711569 0.118802653  -2.7534376
-##  [3,]  0.03905164 0.074172945   0.5264944
-##  [4,]  0.32070293 0.119270893   2.6888616
-##  [5,]  0.93977707 0.041629110  22.5749976
-##  [6,]  0.11818924 0.060821400   1.9432179
-##  [7,] -0.07536139 0.071980455  -1.0469702
-##  [8,] -0.09906759 0.062185577  -1.5930959
-##  [9,]  0.99222290 0.007785691 127.4418551
+##  [1,]  0.94415810 0.040851703  23.1118422
+##  [2,] -0.32715876 0.118796974  -2.7539318
+##  [3,]  0.03914869 0.074177500   0.5277704
+##  [4,]  0.32072656 0.119265875   2.6891729
+##  [5,]  0.93975313 0.041634130  22.5717008
+##  [6,]  0.11831536 0.060824355   1.9451971
+##  [7,] -0.07549801 0.071982457  -1.0488390
+##  [8,] -0.09915238 0.062188693  -1.5943795
+##  [9,]  0.99220404 0.007795917 127.2722745
 \end{verbatim}
 
 (Note: it is always useful to combine two optimization algorithms, such as \texttt{Nelder-Mead} and \texttt{BFGS}.)

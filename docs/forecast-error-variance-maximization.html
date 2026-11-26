@@ -372,12 +372,12 @@ where <span class="math inline">\(D\)</span> is diagonal matrix whose entries ar
 <span id="cb76-35"><a href="forecast-error-variance-maximization.html#cb76-35" tabindex="-1"></a>vardecomp <span class="ot">&lt;-</span> Variance.decomp<span class="sc">$</span>vardecomp</span>
 <span id="cb76-36"><a href="forecast-error-variance-maximization.html#cb76-36" tabindex="-1"></a><span class="fu">mean</span>(vardecomp[<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">20</span>,,<span class="dv">1</span>]) <span class="co"># mean contribution (across all simulated IRFs)</span></span></code></pre></div>
 </details>
-<pre><code>## [1] 0.7890077</code></pre>
+<pre><code>## [1] 0.7996421</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="forecast-error-variance-maximization.html#cb78-1" tabindex="-1"></a><span class="co"># of 1st shock to variance of second variable, horizon 20.</span></span>
 <span id="cb78-2"><a href="forecast-error-variance-maximization.html#cb78-2" tabindex="-1"></a><span class="fu">mean</span>(vardecomp[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">10</span>,,<span class="dv">1</span>]) <span class="co"># mean contribution of 1st shock </span></span></code></pre></div>
 </details>
-<pre><code>## [1] 0.9979052</code></pre>
+<pre><code>## [1] 0.8444207</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb80"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb80-1"><a href="forecast-error-variance-maximization.html#cb80-1" tabindex="-1"></a><span class="co"># to covariance between 1st and 2nd variable, horizon 10.</span></span></code></pre></div>
 </details>
@@ -387,7 +387,7 @@ where <span class="math inline">\(D\)</span> is diagonal matrix whose entries ar
 Figure 6.1: Main GDP shock.
 </p>
 </div>
-<p>The ``main GDP shock’’ explains 79% of the variance of GDP at horizon 20.</p>
+<p>The ``main GDP shock’’ explains 80% of the variance of GDP at horizon 20.</p>
 <p><span class="citation">Barsky and Sims (<a href="#ref-BARSKY2011273">2011</a>)</span> exploit this approach to identify a “TFP news shock”, that they define as the shock (a) that is orthogonal to the innovation in current utilization-adjusted TFP and (b) that best explains variation in future TFP. <span class="citation">Levchenko and Pandalai-Nayar (<a href="#ref-Levchenko_Pandalai-Nayar_2018">2018</a>)</span> add a “sentiment shock” that they define as the shock (a) that is orthogonal to both the innovation in current utilization-adjusted TFP and to the TFP news shock, and (b) that best explains variation in expectations or sentiment. The following code provides a teaching reconstruction inspired by their application. It uses the independently reconstructed <code>USsentiment</code> dataset: current-vintage public U.S. macroeconomic series, Fernald’s utilization-adjusted TFP, and a one-quarter-ahead Greenbook/Tealbook real-GDP-growth forecast. It is therefore close to, but not an exact replication of, the authors’ estimates. As above, FEVD maximization is used to impose the zero restrictions.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="forecast-error-variance-maximization.html#cb81-1" tabindex="-1"></a>names.of.shocks <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;TFP surprise&quot;</span>,<span class="st">&quot;TFP news&quot;</span>,<span class="st">&quot;Sentiment&quot;</span>)</span>

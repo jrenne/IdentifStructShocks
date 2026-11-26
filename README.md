@@ -1,6 +1,6 @@
 # Reproducible course environment — November 2026
 
-Companion package: **IdSS 0.2.1**, supplied as a source archive in
+Companion package: **IdSS 0.2.2**, supplied as a source archive in
 `packages/`, with a SHA-256 manifest. The course does not install a moving
 GitHub branch or use an unrelated globally installed copy.
 
