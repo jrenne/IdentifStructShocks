@@ -6,6 +6,7 @@ bookdown::gitbook:
       before: |
         <li><a href="./">Identification of Structural Shocks</a></li>
       after: |
+        <li class="book-license">Kenza Benhima and Jean-Paul Renne — <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="blank">CC0 1.0</a></li>
         <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
     edit: https://github.com/jrenne/IdentifStructShocks/edit/main/%s
     download: ["pdf"]

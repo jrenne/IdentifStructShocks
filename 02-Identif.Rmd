@@ -470,5 +470,5 @@ for (variable in 1:n) {
          xlab = "", ylab = ifelse(shock==1,
                                   paste("Resp. of ",
                                         names.var[variable],"...",sep=""),""),
-         main = ifelse(variable==1,paste("... to shock η", shock, sep = ""),""))}}
+         main = if (variable==1) bquote("... to shock "*eta[.(shock)]) else "")}}
 ```

@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-10-10" />
+<meta name="date" content="2026-11-26" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -254,8 +254,10 @@ div.csl-indent {
 <li class="chapter" data-level="11.3" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>11.3</b> Proofs</a></li>
 <li class="chapter" data-level="11.4" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>11.4</b> Statistical Tables</a></li>
 </ul></li>
+<li class="chapter" data-level="" data-path="copyright-status-and-licence.html"><a href="copyright-status-and-licence.html"><i class="fa fa-check"></i>Copyright status and licence</a></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
 <li class="divider"></li>
+<li class="book-license">Kenza Benhima and Jean-Paul Renne — <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="blank">CC0 1.0</a></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
 </ul>
@@ -278,7 +280,7 @@ div.csl-indent {
 <div id="header">
 <h1 class="title">The Identification of Dynamic Structural Shocks</h1>
 <p class="author"><em>Kenza Benhima and Jean-Paul Renne</em></p>
-<p class="date"><em>2026-10-10</em></p>
+<p class="date"><em>2026-11-26</em></p>
 </div>
 <div id="intro" class="section level1 unlisted unnumbered hasAnchor">
 <h1>The Identification of Dynamic Structural Shocks<a href="index.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -296,12 +298,15 @@ div.csl-indent {
 <!--        col=c("blue","red")) -->
 <!-- ``` -->
 <p>Over the last decades, several methodologies have been proposed so as to estimate these responses. The objective of this course, developed by <a href="https://sites.google.com/site/benhimakenza/">Kenza Benhima</a> and <a href="https://www.jprenne.com">Jean-Paul Renne</a>, is to provide an exhaustive view of these methodologies and to provide students with tools enabling them to implement them in various contexts.</p>
-<p>Codes associated with this course are part of the <code>IdSS</code> package (<strong>Id</strong>entification of <strong>S</strong>tructural <strong>S</strong>hocks), which is available on GitHub. To load a package from GitHub, you need to use function <code>install_github</code> from the <code>devtools</code> package:</p>
+<p>The computational examples use <strong>IdSS 0.2.1</strong>. The checked source
+archive is supplied in this course’s <code>packages/</code> directory. From the complete
+course source directory, first run <code>Rscript --vanilla scripts/setup.R</code> to
+restore the recorded environment. The following R commands then select the
+course’s private package installation. See the repository README for details.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;devtools&quot;</span>) <span class="co"># devtools allows to use &quot;install_github&quot;</span></span>
-<span id="cb1-2"><a href="index.html#cb1-2" tabindex="-1"></a><span class="fu">library</span>(devtools)</span>
-<span id="cb1-3"><a href="index.html#cb1-3" tabindex="-1"></a><span class="fu">install_github</span>(<span class="st">&quot;jrenne/IdSS&quot;</span>)</span>
-<span id="cb1-4"><a href="index.html#cb1-4" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span></code></pre></div>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;R/companion-packages.R&quot;</span>)</span>
+<span id="cb1-2"><a href="index.html#cb1-2" tabindex="-1"></a><span class="fu">use_companion_packages</span>()</span>
+<span id="cb1-3"><a href="index.html#cb1-3" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span></code></pre></div>
 </details>
 <p><strong>Useful (R) links:</strong></p>
 <ul>

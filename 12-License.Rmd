@@ -1,0 +1,7 @@
+# Copyright status and licence {-}
+
+Kenza Benhima and Jean-Paul Renne are the authors of this course.
+
+Except where otherwise indicated, the original text, figures, and code in this course have been dedicated to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/). They may be copied, modified, and redistributed without requesting permission.
+
+Third-party datasets, figures, quotations, software, and other materials remain subject to their respective licences and terms of use. Their inclusion in this course does not place them under CC0.

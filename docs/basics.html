@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-10-10" />
+<meta name="date" content="2026-11-26" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -254,8 +254,10 @@ div.csl-indent {
 <li class="chapter" data-level="11.3" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>11.3</b> Proofs</a></li>
 <li class="chapter" data-level="11.4" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>11.4</b> Statistical Tables</a></li>
 </ul></li>
+<li class="chapter" data-level="" data-path="copyright-status-and-licence.html"><a href="copyright-status-and-licence.html"><i class="fa fa-check"></i>Copyright status and licence</a></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
 <li class="divider"></li>
+<li class="book-license">Kenza Benhima and Jean-Paul Renne — <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="blank">CC0 1.0</a></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
 </ul>
@@ -434,10 +436,9 @@ y_{t-1} +
 <span id="cb3-20"><a href="basics.html#cb3-20" tabindex="-1"></a>  <span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
 <span id="cb3-21"><a href="basics.html#cb3-21" tabindex="-1"></a>    <span class="fu">plot</span>(res.sim<span class="sc">$</span>Y[j,],<span class="at">las=</span><span class="dv">1</span>,</span>
 <span id="cb3-22"><a href="basics.html#cb3-22" tabindex="-1"></a>         <span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">3</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb3-23"><a href="basics.html#cb3-23" tabindex="-1"></a>         <span class="at">main=</span><span class="fu">paste</span>(<span class="st">&quot;Resp. of y&quot;</span>,j,</span>
-<span id="cb3-24"><a href="basics.html#cb3-24" tabindex="-1"></a>                    <span class="st">&quot; to a 1-unit increase in η&quot;</span>,i,<span class="at">sep=</span><span class="st">&quot;&quot;</span>))</span>
-<span id="cb3-25"><a href="basics.html#cb3-25" tabindex="-1"></a>    <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
-<span id="cb3-26"><a href="basics.html#cb3-26" tabindex="-1"></a>  }}</span></code></pre></div>
+<span id="cb3-23"><a href="basics.html#cb3-23" tabindex="-1"></a>         <span class="at">main=</span><span class="fu">bquote</span>(<span class="st">&quot;Resp. of &quot;</span><span class="sc">*</span>y[.(j)]<span class="sc">*</span><span class="st">&quot; to a unit &quot;</span><span class="sc">*</span>eta[.(i)]<span class="sc">*</span><span class="st">&quot; shock&quot;</span>))</span>
+<span id="cb3-24"><a href="basics.html#cb3-24" tabindex="-1"></a>    <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
+<span id="cb3-25"><a href="basics.html#cb3-25" tabindex="-1"></a>  }}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:simVAR2"></span>
 <img src="IdentifStructShocks_files/figure-html/simVAR2-1.png" alt="Impulse response functions (VAR(2) specified above)." width="95%" />
@@ -497,10 +498,9 @@ y_{t-1} +  \\
 <span id="cb5-22"><a href="basics.html#cb5-22" tabindex="-1"></a>  <span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
 <span id="cb5-23"><a href="basics.html#cb5-23" tabindex="-1"></a>    <span class="fu">plot</span>(res.sim<span class="sc">$</span>Y[j,],<span class="at">las=</span><span class="dv">1</span>,</span>
 <span id="cb5-24"><a href="basics.html#cb5-24" tabindex="-1"></a>         <span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">3</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb5-25"><a href="basics.html#cb5-25" tabindex="-1"></a>         <span class="at">main=</span><span class="fu">paste</span>(<span class="st">&quot;Resp. of y&quot;</span>,j,</span>
-<span id="cb5-26"><a href="basics.html#cb5-26" tabindex="-1"></a>                    <span class="st">&quot; to a 1-unit increase in η&quot;</span>,i,<span class="at">sep=</span><span class="st">&quot;&quot;</span>))</span>
-<span id="cb5-27"><a href="basics.html#cb5-27" tabindex="-1"></a>    <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
-<span id="cb5-28"><a href="basics.html#cb5-28" tabindex="-1"></a>  }}</span></code></pre></div>
+<span id="cb5-25"><a href="basics.html#cb5-25" tabindex="-1"></a>         <span class="at">main=</span><span class="fu">bquote</span>(<span class="st">&quot;Resp. of &quot;</span><span class="sc">*</span>y[.(j)]<span class="sc">*</span><span class="st">&quot; to a unit &quot;</span><span class="sc">*</span>eta[.(i)]<span class="sc">*</span><span class="st">&quot; shock&quot;</span>))</span>
+<span id="cb5-26"><a href="basics.html#cb5-26" tabindex="-1"></a>    <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
+<span id="cb5-27"><a href="basics.html#cb5-27" tabindex="-1"></a>  }}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:simVAR"></span>
 <img src="IdentifStructShocks_files/figure-html/simVAR-1.png" alt="Impulse response functions (SVARMA(1,1) specified above)." width="95%" />
@@ -752,7 +752,7 @@ where <span class="math inline">\(N = p \times n^2\)</span>. In these expression
 <span id="cb12-14"><a href="basics.html#cb12-14" tabindex="-1"></a>         <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="fu">ifelse</span>(shock<span class="sc">==</span><span class="dv">1</span>,</span>
 <span id="cb12-15"><a href="basics.html#cb12-15" tabindex="-1"></a>                                  <span class="fu">paste</span>(<span class="st">&quot;Resp. of &quot;</span>,</span>
 <span id="cb12-16"><a href="basics.html#cb12-16" tabindex="-1"></a>                                              names.var[variable],<span class="st">&quot;...&quot;</span>,<span class="at">sep=</span><span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>),</span>
-<span id="cb12-17"><a href="basics.html#cb12-17" tabindex="-1"></a>         <span class="at">main =</span> <span class="fu">ifelse</span>(variable<span class="sc">==</span><span class="dv">1</span>,<span class="fu">paste</span>(<span class="st">&quot;... to shock η&quot;</span>, shock, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>)</span>
+<span id="cb12-17"><a href="basics.html#cb12-17" tabindex="-1"></a>         <span class="at">main =</span> <span class="cf">if</span> (variable<span class="sc">==</span><span class="dv">1</span>) <span class="fu">bquote</span>(<span class="st">&quot;... to shock &quot;</span><span class="sc">*</span>eta[.(shock)]) <span class="cf">else</span> <span class="st">&quot;&quot;</span></span>
 <span id="cb12-18"><a href="basics.html#cb12-18" tabindex="-1"></a>         )}</span>
 <span id="cb12-19"><a href="basics.html#cb12-19" tabindex="-1"></a>}</span></code></pre></div>
 </details>
@@ -1077,13 +1077,12 @@ where <span class="math inline">\(\hat{L}\)</span> and <span class="math inline"
 <span id="cb41-21"><a href="basics.html#cb41-21" tabindex="-1"></a>                             <span class="at">indic.IRF =</span> <span class="dv">1</span>,<span class="at">u.shock =</span> eta0)</span>
 <span id="cb41-22"><a href="basics.html#cb41-22" tabindex="-1"></a>  <span class="cf">for</span> (variable <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
 <span id="cb41-23"><a href="basics.html#cb41-23" tabindex="-1"></a>    <span class="fu">plot</span>(res.sim[, variable], <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">las =</span> <span class="dv">1</span>,</span>
-<span id="cb41-24"><a href="basics.html#cb41-24" tabindex="-1"></a>         <span class="at">ylab =</span> <span class="fu">ifelse</span>(variable<span class="sc">==</span><span class="dv">1</span>,</span>
-<span id="cb41-25"><a href="basics.html#cb41-25" tabindex="-1"></a>                       <span class="fu">paste</span>(<span class="st">&quot;Shock η&quot;</span>, shock, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>),<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb41-26"><a href="basics.html#cb41-26" tabindex="-1"></a>         <span class="at">main =</span> <span class="fu">ifelse</span>(shock<span class="sc">==</span><span class="dv">1</span>,</span>
-<span id="cb41-27"><a href="basics.html#cb41-27" tabindex="-1"></a>                       <span class="fu">paste</span>(<span class="st">&quot;Resp. of &quot;</span>, names.var[variable],<span class="at">sep =</span> <span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>))</span>
-<span id="cb41-28"><a href="basics.html#cb41-28" tabindex="-1"></a>    <span class="fu">lines</span>(res.sim_restr[, variable], <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>)</span>
-<span id="cb41-29"><a href="basics.html#cb41-29" tabindex="-1"></a>  }</span>
-<span id="cb41-30"><a href="basics.html#cb41-30" tabindex="-1"></a>}</span></code></pre></div>
+<span id="cb41-24"><a href="basics.html#cb41-24" tabindex="-1"></a>         <span class="at">ylab =</span> <span class="cf">if</span> (variable<span class="sc">==</span><span class="dv">1</span>) <span class="fu">bquote</span>(<span class="st">&quot;Shock &quot;</span><span class="sc">*</span>eta[.(shock)]) <span class="cf">else</span> <span class="st">&quot;&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb41-25"><a href="basics.html#cb41-25" tabindex="-1"></a>         <span class="at">main =</span> <span class="fu">ifelse</span>(shock<span class="sc">==</span><span class="dv">1</span>,</span>
+<span id="cb41-26"><a href="basics.html#cb41-26" tabindex="-1"></a>                       <span class="fu">paste</span>(<span class="st">&quot;Resp. of &quot;</span>, names.var[variable],<span class="at">sep =</span> <span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>))</span>
+<span id="cb41-27"><a href="basics.html#cb41-27" tabindex="-1"></a>    <span class="fu">lines</span>(res.sim_restr[, variable], <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>)</span>
+<span id="cb41-28"><a href="basics.html#cb41-28" tabindex="-1"></a>  }</span>
+<span id="cb41-29"><a href="basics.html#cb41-29" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:IRFblockexog"></span>
 <img src="IdentifStructShocks_files/figure-html/IRFblockexog-1.png" alt="Impulse response functions in the context of VAR models depicting the joint dynamics of US and Korean GDP growth and inflation rates. Structural shocks are identified by using the Cholesky decomposition. The grey lines correspond to a contrained model, where Korean variables do not affect US ones. (In other words, in the restricted model, US variables are exogenous.)" width="95%" />

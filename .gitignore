@@ -2,3 +2,7 @@
 .Rhistory
 .RData
 .Ruserdata
+
+.course-library/
+renv/library/
+renv/staging/

@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-10-10" />
+<meta name="date" content="2026-11-26" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -254,8 +254,10 @@ div.csl-indent {
 <li class="chapter" data-level="11.3" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>11.3</b> Proofs</a></li>
 <li class="chapter" data-level="11.4" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>11.4</b> Statistical Tables</a></li>
 </ul></li>
+<li class="chapter" data-level="" data-path="copyright-status-and-licence.html"><a href="copyright-status-and-licence.html"><i class="fa fa-check"></i>Copyright status and licence</a></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
 <li class="divider"></li>
+<li class="book-license">Kenza Benhima and Jean-Paul Renne — <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="blank">CC0 1.0</a></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
 </ul>
@@ -370,12 +372,12 @@ where <span class="math inline">\(D\)</span> is diagonal matrix whose entries ar
 <span id="cb76-35"><a href="forecast-error-variance-maximization.html#cb76-35" tabindex="-1"></a>vardecomp <span class="ot">&lt;-</span> Variance.decomp<span class="sc">$</span>vardecomp</span>
 <span id="cb76-36"><a href="forecast-error-variance-maximization.html#cb76-36" tabindex="-1"></a><span class="fu">mean</span>(vardecomp[<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">20</span>,,<span class="dv">1</span>]) <span class="co"># mean contribution (across all simulated IRFs)</span></span></code></pre></div>
 </details>
-<pre><code>## [1] 0.7921881</code></pre>
+<pre><code>## [1] 0.7890077</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb78"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb78-1"><a href="forecast-error-variance-maximization.html#cb78-1" tabindex="-1"></a><span class="co"># of 1st shock to variance of second variable, horizon 20.</span></span>
 <span id="cb78-2"><a href="forecast-error-variance-maximization.html#cb78-2" tabindex="-1"></a><span class="fu">mean</span>(vardecomp[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">10</span>,,<span class="dv">1</span>]) <span class="co"># mean contribution of 1st shock </span></span></code></pre></div>
 </details>
-<pre><code>## [1] 1.143194</code></pre>
+<pre><code>## [1] 0.9979052</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb80"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb80-1"><a href="forecast-error-variance-maximization.html#cb80-1" tabindex="-1"></a><span class="co"># to covariance between 1st and 2nd variable, horizon 10.</span></span></code></pre></div>
 </details>

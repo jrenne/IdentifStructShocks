@@ -15,6 +15,13 @@ css: "my-style.css"
 ---
 
 
+```{r companion-setup, include=FALSE}
+source("R/companion-packages.R")
+use_companion_packages()
+knitr::opts_chunk$set(error=FALSE)
+```
+
+
 <!-- Declare new latex code: -->
 \newcommand{\bv}[1]{\mathbf{#1}} 
 
@@ -41,12 +48,15 @@ The identification and estimation of dynamic responses to structural shocks is o
 
 Over the last decades, several methodologies have been proposed so as to estimate these responses. The objective of this course, developed by [Kenza Benhima](https://sites.google.com/site/benhimakenza/) and [Jean-Paul Renne](https://www.jprenne.com), is to provide an exhaustive view of these methodologies and to provide students with tools enabling them to implement them in various contexts.
 
-Codes associated with this course are part of the `IdSS` package (**Id**entification of **S**tructural **S**hocks), which is available on GitHub. To load a package from GitHub, you need to use function `install_github` from the `devtools` package:
+The computational examples use **IdSS 0.2.1**. The checked source
+archive is supplied in this course's `packages/` directory. From the complete
+course source directory, first run `Rscript --vanilla scripts/setup.R` to
+restore the recorded environment. The following R commands then select the
+course's private package installation. See the repository README for details.
 
-```{r installIdSS, eval=FALSE}
-install.packages("devtools") # devtools allows to use "install_github"
-library(devtools)
-install_github("jrenne/IdSS")
+```{r installCompanion, eval=FALSE}
+source("R/companion-packages.R")
+use_companion_packages()
 library(IdSS)
 ```
 

@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-10-10" />
+<meta name="date" content="2026-11-26" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -254,8 +254,10 @@ div.csl-indent {
 <li class="chapter" data-level="11.3" data-path="append.html"><a href="append.html#AppendixProof"><i class="fa fa-check"></i><b>11.3</b> Proofs</a></li>
 <li class="chapter" data-level="11.4" data-path="append.html"><a href="append.html#statistical-tables"><i class="fa fa-check"></i><b>11.4</b> Statistical Tables</a></li>
 </ul></li>
+<li class="chapter" data-level="" data-path="copyright-status-and-licence.html"><a href="copyright-status-and-licence.html"><i class="fa fa-check"></i>Copyright status and licence</a></li>
 <li class="chapter" data-level="" data-path="references.html"><a href="references.html"><i class="fa fa-check"></i>References</a></li>
 <li class="divider"></li>
+<li class="book-license">Kenza Benhima and Jean-Paul Renne — <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="blank">CC0 1.0</a></li>
 <li><a href="https://github.com/rstudio/bookdown" target="blank">Published with bookdown</a></li>
 
 </ul>
@@ -724,7 +726,7 @@ Figure 2.3: IRF of GDP and unemployment to demand and supply shocks.
 <span id="cb58-54"><a href="identifStruct.html#cb58-54" tabindex="-1"></a>         <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="fu">ifelse</span>(shock<span class="sc">==</span><span class="dv">1</span>,</span>
 <span id="cb58-55"><a href="identifStruct.html#cb58-55" tabindex="-1"></a>                                  <span class="fu">paste</span>(<span class="st">&quot;Resp. of &quot;</span>,</span>
 <span id="cb58-56"><a href="identifStruct.html#cb58-56" tabindex="-1"></a>                                        names.var[variable],<span class="st">&quot;...&quot;</span>,<span class="at">sep=</span><span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>),</span>
-<span id="cb58-57"><a href="identifStruct.html#cb58-57" tabindex="-1"></a>         <span class="at">main =</span> <span class="fu">ifelse</span>(variable<span class="sc">==</span><span class="dv">1</span>,<span class="fu">paste</span>(<span class="st">&quot;... to shock η&quot;</span>, shock, <span class="at">sep =</span> <span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>))}}</span></code></pre></div>
+<span id="cb58-57"><a href="identifStruct.html#cb58-57" tabindex="-1"></a>         <span class="at">main =</span> <span class="cf">if</span> (variable<span class="sc">==</span><span class="dv">1</span>) <span class="fu">bquote</span>(<span class="st">&quot;... to shock &quot;</span><span class="sc">*</span>eta[.(shock)]) <span class="cf">else</span> <span class="st">&quot;&quot;</span>)}}</span></code></pre></div>
 </details>
 <p><img src="IdentifStructShocks_files/figure-html/unnamed-chunk-11-1.png" width="672" /></p>
 

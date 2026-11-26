@@ -181,8 +181,7 @@ for(i in 1:2){
   for(j in 1:2){
     plot(res.sim$Y[j,],las=1,
          type="l",lwd=3,xlab="",ylab="",
-         main=paste("Resp. of y",j,
-                    " to a 1-unit increase in η",i,sep=""))
+         main=bquote("Resp. of "*y[.(j)]*" to a unit "*eta[.(i)]*" shock"))
     abline(h=0,col="grey",lty=3)
   }}
 ```
@@ -253,8 +252,7 @@ for(i in 1:2){
   for(j in 1:2){
     plot(res.sim$Y[j,],las=1,
          type="l",lwd=3,xlab="",ylab="",
-         main=paste("Resp. of y",j,
-                    " to a 1-unit increase in η",i,sep=""))
+         main=bquote("Resp. of "*y[.(j)]*" to a unit "*eta[.(i)]*" shock"))
     abline(h=0,col="grey",lty=3)
   }}
 ```
@@ -525,7 +523,7 @@ for (variable in 1:n) {
          xlab = "", ylab = ifelse(shock==1,
                                   paste("Resp. of ",
                                               names.var[variable],"...",sep=""),""),
-         main = ifelse(variable==1,paste("... to shock η", shock, sep = ""),"")
+         main = if (variable==1) bquote("... to shock "*eta[.(shock)]) else ""
          )}
 }
 ```
@@ -805,8 +803,7 @@ for (shock in 1:n) {
                              indic.IRF = 1,u.shock = eta0)
   for (variable in 1:n) {
     plot(res.sim[, variable], type = "l", lwd = 2, las = 1,
-         ylab = ifelse(variable==1,
-                       paste("Shock η", shock, sep = ""),""),xlab="",
+         ylab = if (variable==1) bquote("Shock "*eta[.(shock)]) else "",xlab="",
          main = ifelse(shock==1,
                        paste("Resp. of ", names.var[variable],sep = ""),""))
     lines(res.sim_restr[, variable], type = "l", lwd = 2,col="grey")
