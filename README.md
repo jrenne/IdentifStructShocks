@@ -1,6 +1,11 @@
 # Reproducible course environment — November 2026
 
-Companion package: **IdSS 0.2.2**, supplied as a source archive in
+The complete scientific review and correction record is in
+[SCIENTIFIC_REVIEW_2026_11_27.txt](SCIENTIFIC_REVIEW_2026_11_27.txt).
+Run `Rscript --vanilla scripts/check-science.R` for the independent numerical
+identity checks. PDF builds also reject LaTeX warnings and layout defects.
+
+Companion package: **IdSS 0.3.1**, supplied as a source archive in
 `packages/`, with a SHA-256 manifest. The course does not install a moving
 GitHub branch or use an unrelated globally installed copy.
 

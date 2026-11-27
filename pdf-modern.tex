@@ -36,6 +36,9 @@
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}
   {-2.5ex plus -.8ex minus -.2ex}{1ex plus .2ex}
   {\normalfont\large\bfseries\color{TextbookInk}}}
+% Reserve room for three-digit table-of-contents page numbers.
+\renewcommand{\@pnumwidth}{2em}
+\renewcommand{\@tocrmarg}{3em}
 \makeatother
 \usepackage{geometry}
 \geometry{reset,a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,headheight=14pt,headsep=8mm}

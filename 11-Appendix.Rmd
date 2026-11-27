@@ -5,27 +5,27 @@
 ## Definitions and statistical results
 
 :::{.definition #covstat name="Covariance stationarity"}
-The process $y_t$ is covariance stationary ---or weakly stationary--- if, for all $t$ and $j$,
+The process $y_t$ is covariance stationary (weakly stationary) if it has finite second moments and, for all $t$ and integer $j$,
 $$
-\mathbb{E}(y_t) = \mu \quad \mbox{and} \quad \mathbb{E}\{(y_t - \mu)(y_{t-j} - \mu)\} = \gamma_j.
+\mathbb{E}(y_t) = \mu \quad \mbox{and} \quad \mathbb{E}\{(y_t - \mu)(y_{t-j} - \mu)'\} = \gamma_j.
 $$
 :::
 
 :::{.definition #LR name="Likelihood Ratio test statistics"}
 The likelihood ratio associated to a restriction of the form $H_0: h({\boldsymbol\theta})=0$ (where $h({\boldsymbol\theta})$ is a $r$-dimensional vector) is given by:
 $$
-LR = \frac{\mathcal{L}_R(\boldsymbol\theta;\bv{y})}{\mathcal{L}_U(\boldsymbol\theta;\bv{y})} \quad (\in [0,1]),
+LR = \frac{\sup_{\theta:\,h(\theta)=0}\mathcal L(\theta;\bv y)}{\sup_{\theta}\mathcal L(\theta;\bv y)} \quad (\in [0,1]),
 $$
-where $\mathcal{L}_R$ (respectively $\mathcal{L}_U$) is the likelihood function that imposes (resp. that does not impose) the restriction. The likelihood ratio test statistic is given by $-2\log(LR)$, that is:
+The numerator and denominator are maximized separately, using the same data. Write $\hat\theta_R$ and $\hat\theta_U$ for their respective maximizers. The likelihood ratio test statistic is given by $-2\log(LR)$, that is:
 $$
-\boxed{\xi^{LR}= 2 (\log\mathcal{L}_U(\boldsymbol\theta;\bv{y})-\log\mathcal{L}_R(\boldsymbol\theta;\bv{y})).}
+\boxed{\xi^{LR}= 2 (\log\mathcal L(\hat\theta_U;\bv y)-\log\mathcal L(\hat\theta_R;\bv y)).}
 $$
-Under regularity assumptions and under the null hypothesis, the test statistic follows a chi-square distribution with $r$ degrees of freedom (see Table \@ref(tab:Chi2)).
+Under the null, interior identifiable parameters, a nonsingular information matrix and $r$ independent smooth restrictions, this statistic converges in distribution to a chi-square law with $r$ degrees of freedom (see Table \@ref(tab:Chi2)).
 :::
 
 
 :::{.proposition #pdfMultivarGaussian name="p.d.f. of a multivariate Gaussian variable"}
-If $Y \sim \mathcal{N}(\mu,\Omega)$ and if $Y$ is a $n$-dimensional vector, then the density function of $Y$ is:
+If $Y \sim \mathcal{N}(\mu,\Omega)$ is $n$-dimensional and $\Omega$ is positive definite, then the density function of $Y$ is:
 $$
 \frac{1}{(2 \pi)^{n/2}|\Omega|^{1/2}}\exp\left[-\frac{1}{2}\left(Y-\mu\right)'\Omega^{-1}\left(Y-\mu\right)\right].
 $$
@@ -575,7 +575,7 @@ $$
 
 
 <!-- :::{.proposition #pdfMultivarGaussian name="p.d.f. of a multivariate Gaussian variable"} -->
-<!-- If $Y \sim \mathcal{N}(\mu,\Omega)$ and if $Y$ is a $n$-dimensional vector, then the density function of $Y$ is: -->
+<!-- If $Y \sim \mathcal{N}(\mu,\Omega)$ is $n$-dimensional and $\Omega$ is positive definite, then the density function of $Y$ is: -->
 <!-- $$ -->
 <!-- \frac{1}{(2 \pi)^{n/2}|\Omega|^{1/2}}\exp\left[-\frac{1}{2}\left(Y-\mu\right)'\Omega^{-1}\left(Y-\mu\right)\right]. -->
 <!-- $$ -->
@@ -585,13 +585,13 @@ $$
 
 ## Estimation of VARMA models {#AppEstimVARMA}
 
-Section \@ref(estimVAR) discusses the estimation of VAR models and shows that standard VAR models can be esitmated by running OLS regressions.
+Section \@ref(estimVAR) discusses the estimation of VAR models and shows that standard VAR models can be estimated by running OLS regressions.
 
-If there is an MA component (i.e., if we consider a VARMA model), then OLS regressions yield biased estimates (even for asymptotically large samples). Assume for instance that $y_t$ follows a VARMA(1,1) model:
+If there is an MA component (i.e., if we consider a VARMA model), then fitting only the autoregressive part by OLS is generally inconsistent, because the composite disturbance contains past innovations shared with the regressors. Assume for instance that $y_t$ follows a VARMA(1,1) model:
 $$
 y_{i,t} = \phi_i y_{t-1} + \varepsilon_{i,t},
 $$
-where $\phi_i$ is the $i^{th}$ row of $\Phi_1$, and where $\varepsilon_{i,t}$ is a linear combination of $\eta_t$ and $\eta_{t-1}$. Since $y_{t-1}$ (the regressor) is correlated to $\eta_{t-1}$, it is also correlated to $\varepsilon_{i,t}$. The OLS regression of $y_{i,t}$ on $y_{t-1}$ yields a biased estimator of $\phi_i$ (see Figure \@ref(fig:simulARMAbiased)). Hence, SVARMA models cannot be consistently estimated by simple OLS regressions (contrary to VAR models, as we will see in the next section); instrumental-variable approaches can be employed to estimate SVARMA models (using past values of $y_t$ as instruments, see, e.g., @Gourieroux_Monfort_Renne_2020).
+where $\phi_i$ is the $i^{th}$ row of $\Phi_1$, and where $\varepsilon_{i,t}$ is a linear combination of $\eta_t$ and $\eta_{t-1}$. The regressor $y_{t-1}$ and the composite disturbance generally share $\eta_{t-1}$; their covariance can be nonzero. Special cancellations or zero MA coefficients can remove this endogeneity, so the conclusion is generic rather than universal. The OLS regression of $y_{i,t}$ on $y_{t-1}$ generally yields an inconsistent estimator of $\phi_i$ (see Figure \@ref(fig:simulARMAbiased)). For a causal VARMA($p,q$) with i.i.d. innovations, sufficiently old lags $y_{t-q-1},y_{t-q-2},\ldots$ are orthogonal to that composite disturbance. An IV estimator of the AR coefficients also needs enough relevant instruments and a full-rank population moment matrix; old lags alone do not ensure identification of all AR and MA parameters (see, e.g., @Gourieroux_Monfort_Renne_2020).
 
 
 ```{r simulARMAbiased, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Illustration of the bias obtained when estimating the auto-regressive parameters of an ARMA process by (standard) OLS."}
@@ -905,7 +905,7 @@ for(theta in c(0,-0.4)){
 **Proof of Proposition \@ref(prp:estimVARGaussian)**
 
 :::{.proof}
-Using Proposition \@ref(prp:pdfMultivarGaussian), we obtain that, conditionally on $x_1$, the log-likelihood is given by
+Using Proposition \@ref(prp:pdfMultivarGaussian), we obtain that, conditionally on all required presample observations, the log-likelihood is given by
 \begin{eqnarray*}
 \log\mathcal{L}(Y_{T};\theta) & = & -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right|\\
 &  & -\frac{1}{2}\sum_{t=1}^{T}\left[\left(y_{t}-\Pi'x_{t}\right)'\Omega^{-1}\left(y_{t}-\Pi'x_{t}\right)\right].
@@ -937,29 +937,38 @@ The MLE of $\Omega$ is the matrix $\hat{\Omega}$ that maximizes $\Omega\overset{
 \log\mathcal{L}(Y_{T};\hat{\Pi},\Omega) & = & -(Tn/2)\log(2\pi)+(T/2)\log\left|\Omega^{-1}\right| -\frac{1}{2}\sum_{t=1}^{T}\left[\hat{\varepsilon}_{t}'\Omega^{-1}\hat{\varepsilon}_{t}\right].
 \end{eqnarray*}
 
-Matrix $\hat{\Omega}$ is a symmetric positive definite. It is easily checked that the (unrestricted) matrix that maximizes the latter expression is symmetric positive definite matrix. Indeed:
+Let $S=\sum_t\hat\varepsilon_t\hat\varepsilon_t'$ and use the precision parameter $K=\Omega^{-1}>0$. Apart from constants, the objective is
 $$
-\frac{\partial \log\mathcal{L}(Y_{T};\hat{\Pi},\Omega)}{\partial\Omega}=\frac{T}{2}\Omega'-\frac{1}{2}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}'_{t}\Rightarrow\hat{\Omega}'=\frac{1}{T}\sum_{t=1}^{T}\hat{\varepsilon}_{t}\hat{\varepsilon}'_{t},
+\ell(K)=\frac T2\log|K|-\frac12\operatorname{tr}(KS).
 $$
+Differentiating gives
+$$
+\frac{\partial\ell}{\partial K}=\frac T2K^{-T}-\frac12 S',
+\qquad \hat\Omega=\frac ST.
+$$
+If $S$ is positive definite, strict concavity of $\log|K|$ gives the unique positive-definite maximizer. If $S$ is singular, a nonsingular covariance MLE need not exist; positive definiteness cannot simply be assumed from the first-order condition. With full-rank $X$, the nonnegative quadratic term above vanishes only at $\Pi=\hat\Pi$,
 which leads to the result.
 :::
 
 **Proof of Proposition \@ref(prp:OLSVAR)**
 
 :::{.proof}
-Let us drop the $i$ subscript. Rearranging Eq. \@ref(eq:olsar1), we have:
+Drop the equation subscript and write $v_t=x_t\varepsilon_t$. The OLS identity is
 $$
-\sqrt{T}(\bv{b}-\boldsymbol{\beta}) =  (X'X/T)^{-1}\sqrt{T}(X'\boldsymbol\varepsilon/T).
+\sqrt T(b-\beta)=(X'X/T)^{-1}\frac1{\sqrt T}\sum_{t=1}^T v_t.
 $$
-Let us consider the autocovariances of $\bv{v}_t = x_t \varepsilon_t$, denoted by $\gamma^v_j$. Using the fact that $x_t$ is a linear combination of past $\varepsilon_t$s and that $\varepsilon_t$ is a white noise, we get that $\mathbb{E}(\varepsilon_t x_t)=0$. Therefore
+Let $\mathcal F_{t-1}$ contain the innovation history and all presample values needed to construct the predetermined $x_t$. In the stable causal i.i.d. model,
 $$
-\gamma^v_j = \mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}').
+\mathbb E(v_t\mid\mathcal F_{t-1})
+=x_t\mathbb E(\varepsilon_t\mid\mathcal F_{t-1})=0.
 $$
-If $j>0$, we have $\mathbb{E}(\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}')=\mathbb{E}(\mathbb{E}[\varepsilon_t\varepsilon_{t-j}x_tx_{t-j}'|\varepsilon_{t-j},x_t,x_{t-j}])=$ $\mathbb{E}(\varepsilon_{t-j}x_tx_{t-j}'\mathbb{E}[\varepsilon_t|\varepsilon_{t-j},x_t,x_{t-j}])=0$. Note that we have $\mathbb{E}[\varepsilon_t|\varepsilon_{t-j},x_t,x_{t-j}]=0$ because $\{\varepsilon_t\}$ is an i.i.d. white noise sequence. If $j=0$, we have:
+Thus $v_t$ is a martingale difference. For $j>0$, $v_{t-j}$ is measurable with respect to $\mathcal F_{t-1}$, so
 $$
-\gamma^v_0 = \mathbb{E}(\varepsilon_t^2x_tx_{t}')= \mathbb{E}(\varepsilon_t^2) \mathbb{E}(x_tx_{t}')=\sigma^2\bv{Q}.
+\mathbb E(v_tv_{t-j}')
+=\mathbb E\{\mathbb E(v_t\mid\mathcal F_{t-1})v_{t-j}'\}=0.
 $$
-The convergence in distribution of $\sqrt{T}(X'\boldsymbol\varepsilon/T)=\sqrt{T}\frac{1}{T}\sum_{t=1}^Tv_t$ results from the Central Limit Theorem for covariance-stationary processes, using the $\gamma_j^v$ computed above.
+Its contemporaneous covariance is $\mathbb E(v_tv_t')=\sigma^2Q$, because the innovation is independent of $x_t$. The ergodic LLN gives $X'X/T\to Q>0$ and convergence of conditional variance averages. A martingale CLT, with the required finite moments and Lindeberg condition, then gives the score limit; Slutsky's theorem gives coefficient covariance $\sigma^2Q^{-1}$. Covariance stationarity and zero autocovariances alone would not establish this CLT.
+
 :::
 
 
@@ -967,14 +976,13 @@ The convergence in distribution of $\sqrt{T}(X'\boldsymbol\varepsilon/T)=\sqrt{T
 
 ```{r Normal,echo=FALSE}
 columns <- (0:9)/100
-rows    <- (0:30)/10
-
-max <- 3
-table_N01 <- pnorm(seq(0,max-.01,by=.01))
-table_N01 <- matrix(table_N01,ncol=10)
-colnames(table_N01) <- (0:9)/100
-rownames(table_N01) <- seq(0,max-.01,by=.1)
-knitr::kable(table_N01, caption = "Quantiles of the $\\mathcal{N}(0,1)$ distribution. If $a$ and $b$ are respectively the row and column number; then the corresponding cell gives $\\mathbb{P}(0<X\\le a+b)$, where $X \\sim \\mathcal{N}(0,1)$.", digits=4)
+rows <- (0:29)/10
+table_N01 <- pnorm(outer(rows,columns,"+"))
+colnames(table_N01) <- sprintf("%.2f",columns)
+rownames(table_N01) <- sprintf("%.1f",rows)
+stopifnot(abs(table_N01[1,2]-pnorm(.01))<1e-12,
+          abs(table_N01[20,7]-pnorm(1.96))<1e-12)
+statistical_table(table_N01, caption = "Standard normal cumulative probabilities. Row a and column b give P(X <= a+b), for X standard normal; these are CDF values, not quantiles.",digits=4)
 ```
 
 
@@ -990,7 +998,7 @@ for(df in all.df){
 }
 colnames(table_Student) <- all.alpha
 rownames(table_Student) <- all.df
-knitr::kable(table_Student, caption = "Quantiles of the Student-$t$ distribution. The rows correspond to different degrees of freedom ($\\nu$, say); the columns correspond to different probabilities ($z$, say). The cell gives $q$ that is s.t. $\\mathbb{P}(-q<X<q)=z$, with $X \\sim t(\\nu)$.", digits=3)
+statistical_table(table_Student, caption = "Quantiles of the Student-$t$ distribution. The rows correspond to different degrees of freedom ($\\nu$, say); the columns correspond to different probabilities ($z$, say). The cell gives $q$ that is s.t. $\\mathbb{P}(-q<X<q)=z$, with $X \\sim t(\\nu)$.", digits=3)
 ```
 
 
@@ -1006,7 +1014,7 @@ for(df in all.df){
 }
 colnames(table_chi2) <- all.alpha
 rownames(table_chi2) <- all.df
-knitr::kable(table_chi2, caption = "Quantiles of the $\\chi^2$ distribution. The rows correspond to different degrees of freedom; the columns correspond to different probabilities.", digits=3)
+statistical_table(table_chi2, caption = "Quantiles of the $\\chi^2$ distribution. The rows correspond to different degrees of freedom; the columns correspond to different probabilities.", digits=3)
 ```
 
 
@@ -1034,7 +1042,7 @@ for(alpha in all.alpha){
 }
 colnames(table_F) <- 1:max.n1
 rownames(table_F) <- RowNames
-knitr::kable(table_F, caption = "Quantiles of the $\\mathcal{F}$ distribution. The columns and rows correspond to different degrees of freedom (resp. $n_1$ and $n_2$). The different panels correspond to different probabilities ($\\alpha$) The corresponding cell gives $z$ that is s.t. $\\mathbb{P}(X \\le z)=\\alpha$, with $X \\sim \\mathcal{F}(n_1,n_2)$.", digits=3)
+statistical_table(table_F, caption = "Quantiles of the $\\mathcal{F}$ distribution. The columns and rows correspond to different degrees of freedom (resp. $n_1$ and $n_2$). The different panels correspond to different probabilities ($\\alpha$) The corresponding cell gives $z$ that is s.t. $\\mathbb{P}(X \\le z)=\\alpha$, with $X \\sim \\mathcal{F}(n_1,n_2)$.", digits=3)
 ```
 
 

@@ -15,4 +15,11 @@ if (!length(mode)) mode <- "all"
 formats <- c(html="bookdown::gitbook", pdf="bookdown::pdf_book")
 if (length(mode)!=1L || !mode %in% c("all",names(formats))) stop("Choose all, html, or pdf")
 if (mode!="all") formats <- formats[mode]
-for (format in formats) render_course_format(format)
+for (format in formats) {
+  render_course_format(format)
+  if (format == "bookdown::pdf_book") {
+    status <- system2(file.path(R.home("bin"),"Rscript"),
+      c("--vanilla","scripts/check-pdf-layout.R","IdentifStructShocks.log"))
+    if (status != 0L) stop("PDF layout checks failed")
+  }
+}

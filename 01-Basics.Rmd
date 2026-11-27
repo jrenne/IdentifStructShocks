@@ -1,6 +1,6 @@
 # VARs and IRFs: the basics {#basics}
 
-Often, impulse response functions (IRFs) are generated in the context of vectorial autoregressive (VAR) models. This section presents these models and show how they can be used to compute IRFs.
+Often, impulse response functions (IRFs) are generated in the context of vectorial autoregressive (VAR) models. This section presents these models and shows how they can be used to compute IRFs.
 
 ## Definition of VARs (and SVARMA) models
 
@@ -13,20 +13,20 @@ SVAR:& y_t &=& c + \Phi_1 y_{t-1} + \dots + \Phi_p y_{t-p} + B \eta_t,
 \end{array}
 (\#eq:yVAR)
 \end{eqnarray}
-with $\varepsilon_t = B\eta_t$, where $\{\eta_{t}\}$ is a white noise sequence whose components are mutually and serially independent, and that satisfies $\mathbb{V}ar(\eta_t)=Id$.
+with $\varepsilon_t=B\eta_t$, where $B$ is nonsingular and $\eta_t$ is i.i.d. over time, has zero mean and covariance $I_n$. Its components are orthogonal. Mutual independence is a stronger assumption, automatic for Gaussian shocks and explicitly imposed when required below, especially in Chapter \@ref(NonGaussian). Orthogonality alone suffices for covariance decompositions.
 :::
 
-The first line of Eq. \@ref(eq:yVAR) corresponds to the **reduced-form** of the VAR model (**structural form** for the second line). While the **structural shocks** (the components of $\eta_t$) are mutually uncorrelated, this is not the case of the **innovations**, that are the components of $\varepsilon_t$. However, in both cases, vectors $\eta_t$ and $\varepsilon_t$ are serially uncorrelated (through time).
+The first line of Eq. \@ref(eq:yVAR) corresponds to the **reduced-form** of the VAR model (**structural form** for the second line). While the **structural shocks** (the components of $\eta_t$) are mutually uncorrelated, the **innovations**, which are the components of $\varepsilon_t$, can be contemporaneously correlated. However, in both cases, vectors $\eta_t$ and $\varepsilon_t$ are serially uncorrelated (through time).
 
 Notice that $\mathbb{V}ar(\eta_t)=Id$ and  $\varepsilon_t = B\eta_t$ jointly imply that $$
 \Omega :=\mathbb{V}ar(\varepsilon_t)=\mathbb{V}ar(B\eta_t)= B  \mathbb{V}ar(\eta_t) B'=BB'.
 $$
 
-Eq. \@ref(eq:yVAR) can also be rewritten using the lag operator $L$, which gives:^[The lag operator $L$ transforms a process into a lagged process; e.g., $L y_t = y_{t-1}$, and $L^k y_t = y_{t-k}$, where $k \in \mathbb{N}$.]
+Using the lag operator, $Ly_t=y_{t-1}$, the VAR equation is
 $$
-y_t = c + \Phi(L) y_{t} + \varepsilon_t,
+y_t=c+\sum_{j=1}^p\Phi_jL^jy_t+\varepsilon_t.
 $$
-where $\Phi(L)=\Phi_1 L + \dots + \Phi_p L^p$.
+The autoregressive polynomial used below is $\Phi(L)=I-\sum_{j=1}^p\Phi_jL^j$.
 
 As is the case for univariate models, VARs can be extended with MA terms in $\eta_t$, giving rise to VARMA models:
 
@@ -41,22 +41,22 @@ SVARMA:& y_t &=& c + \Phi_1 y_{t-1} + \dots + \Phi_p y_{t-p} + \\
 \end{array}
 (\#eq:yVARMA)
 \end{eqnarray}
-with $\varepsilon_t = B_0\eta_t$, and $B_j = \Theta_j B_0$, for $j \ge 0$ (with $\Theta_0=Id$), where $\{\eta_{t}\}$ is a white noise sequence whose components are are mutually and serially independent.
+with $\varepsilon_t=B_0\eta_t$ and $B_j=\Theta_jB_0$, where $\Theta_0=I_n$, $B_0$ is nonsingular, and $\eta_t$ has the i.i.d., zero-mean, identity-covariance properties specified above.
 :::
 
 
 ## IRFs in SVARMA {#IRFSVARMA}
 
-One of the main objectives of macro-econometrics is to derive IRFs, that represent the dynamic effects of structural shocks (components of $\eta_t$) though the system of variables $y_t$.
+One of the main objectives of macro-econometrics is to derive IRFs, that represent the dynamic effects of structural shocks (components of $\eta_t$) through the system of variables $y_t$.
 
-Formally, an IRF is a difference in conditional expectations:
+An IRF is the change produced by adding one unit to one structural shock while holding all other shocks and presample values fixed. In a linear model, it is also the derivative $\partial y_{i,t+h}/\partial\eta_{j,t}$. If the shock components are mutually independent, this equals the following conditional-expectation contrast (with a regular conditional mean where needed):
 \begin{equation}
 \boxed{\Psi_{i,j,h} = \mathbb{E}(y_{i,t+h}|\eta_{j,t}=1) - \mathbb{E}(y_{i,t+h})}
 (\#eq:boxIRFs)
 \end{equation}
 (effect on $y_{i,t+h}$ of a one-unit shock on $\eta_{j,t}$).
 
-IRFs closely relate to the Wold decomposition of $y_t$. Indeed, if the dynamics of process $y_t$ can be described as a VARMA model (which includes the case of VAR models), and if $y_t$ is covariance stationary (see Def. \@ref(def:covstat)), then $y_t$ admits the following infinite MA representation (or Wold decomposition):
+For a stable **causal** VARMA, initialized in its stationary law, the structural moving-average representation is:
 \begin{equation}
 \boxed{y_t = \mu + \sum_{i=0}^\infty \Psi_{i} \eta_{t-i}.}
 (\#eq:InfMA)
@@ -67,7 +67,7 @@ y_{t+h} &=& \mu + \sum_{i=0}^\infty \Psi_{i} \eta_{t+h-i}\\
 &=& \mu + \underbrace{\sum_{i=0}^{h-1} \Psi_{i} \eta_{t+h-i}}_{\mbox{Effect of }\eta_{t+1},\dots,\eta_{t+h}} + \underbrace{\Psi_{h} \eta_{t}}_{\mbox{Effect of }\eta_{t}} + \underbrace{\sum_{i=h+1}^\infty \Psi_{i} \eta_{t+h-i}}_{\mbox{Effect of }\eta_{t-1},\eta_{t-2,\dots}}.
 \end{eqnarray*}
 
-With these notations, we get $\mathbb{E}(y_{i,t+h}|\eta_{j,t}=1) = \mu_i + \Psi_{i,j,h}$, where $\Psi_{i,j,h}$ is the component $(i,j)$ of matrix $\Psi_h$ and $\mu_i$ is the $i^{th}$ entry of vector $\mu$. Since we also have $\mathbb{E}(y_{i,t+h})=\mu_i$, we obtain Eq. \@ref(eq:boxIRFs).
+Under mutually independent shock components, we get $\mathbb{E}(y_{i,t+h}|\eta_{j,t}=1) = \mu_i + \Psi_{i,j,h}$, where $\Psi_{i,j,h}$ is the component $(i,j)$ of matrix $\Psi_h$ and $\mu_i$ is the $i^{th}$ entry of vector $\mu$. Since we also have $\mathbb{E}(y_{i,t+h})=\mu_i$, we obtain Eq. \@ref(eq:boxIRFs).
 
 :::{.example #IRFsimpleAR name="IRF of a univariate AR model"}
 To fix ideas, consider a simple univariate AR(1) process:
@@ -75,7 +75,7 @@ To fix ideas, consider a simple univariate AR(1) process:
 y_t = \phi y_{t-1} + b \eta_t, \quad \eta_t \sim \text{i.i.d. }\mathcal{N}(0,1).
 \]
 
-We assume $|\phi| < 1$ so that the process is covariance stationary.
+We assume $|\phi|<1$ and use the causal stationary solution, with the initial state independent of future shocks.
 
 Iterating forward:
 \[
@@ -85,12 +85,12 @@ If the $\eta_t$'s are independent, we have $\mathbb{E}(\eta_{t+h}|\eta_t = 1)=0$
 \[
 \mathbb{E}(y_{t+h}|\eta_t = 1) - \mathbb{E}(y_{t+h}) = \phi^h b.
 \]
-Hence, the **impulse response function (IRF)** at horizon $h$ is simply $\Psi_h = \phi^h b $.
+Hence, the **impulse response function (IRF)** at horizon $h$ is simply $\Psi_h=\phi^h b$.
 
 ```{r simAR1, fig.align = 'left-aligned', out.width = "90%", fig.cap = "Impulse response functions for an AR(1) process: $y_t = \\phi y_{t-1} + b \\eta_t$, $\\eta_t \\sim i.i.d. \\mathcal{N}(0,1)$."}
 phi <- .8
 b <- .5
-plot(phi^(0:30)*b,type="b",lwd=2,xlab="Periods after shock",ylab="",las=1)
+plot(0:30,phi^(0:30)*b,type="b",lwd=2,xlab="Periods after shock",ylab="",las=1)
 grid()
 ```
 
@@ -107,8 +107,8 @@ Hence, estimating IRFs amounts to estimating the $\Psi_h$ matrices. In practice,
 * Approximate the infinite moving-average representation by estimating a parsimonious model, such as a **VAR(MA)** model (see Section \@ref(estimVAR)). Once a (structural) VARMA representation is obtained, Eq. \@ref(eq:InfMA) follows immediately from the result stated in the next proposition.
 
 
-:::{.proposition #computPsi name="IRF of an ARMA(p,q) process"}
-If $y_t$ follows the VARMA model described in Def. \@ref(def:SVARMA), then the matrices $\Psi_h$ appearing in Eq. \@ref(eq:InfMA) can be computed recursively as follows:
+:::{.proposition #computPsi name="IRF of a VARMA(p,q) process"}
+For the stable causal VARMA solution described in Def. \@ref(def:SVARMA), the matrices $\Psi_h$ appearing in Eq. \@ref(eq:InfMA) can be computed recursively as follows:
 
 1. Set $\Psi_{-1}=\dots=\Psi_{-p}=0$.
 2. For $h \ge 0$, (recursively) apply:
@@ -131,7 +131,9 @@ y_t &=& \Phi_1 {\color{blue}y_{t-1}} + \Phi_2 y_{t-2} + B \eta_t  \\
 &=& \underbrace{B}_{=\Psi_0} \eta_t + \underbrace{\Phi_1 B}_{=\Psi_1} \eta_{t-1} + \underbrace{(\Phi_2 + \Phi_1^2)B}_{=\Psi_2} \eta_{t-2} + f(y_{t-3},y_{t-4}).
 \end{eqnarray*}
 
-In particular, we have $B = \Psi_0$. Matrix $B$ indeed captures the contemporaneous impact of $\eta_t$ on $y_t$. That is why matrix $B$ is sometimes called **impulse matrix**.
+A structural MA representation is a rotation of the Wold innovation representation only when the shocks are fundamental for the observed history. Stable invertibility of the MA polynomial is sufficient for this recovery, but covariance stationarity alone does not establish it.
+
+In a VAR, we have $B=\Psi_0$ (and $B_0=\Psi_0$ in a VARMA). Matrix $B$ indeed captures the contemporaneous impact of $\eta_t$ on $y_t$. That is why matrix $B$ is sometimes called **impulse matrix**.
 
 
 
@@ -179,7 +181,7 @@ par(mfrow=c(2,2)) # 2 rows and 2 columns of plots
 for(i in 1:2){
   if(i == 1){res.sim <- res.sim.1}else{res.sim <- res.sim.2}
   for(j in 1:2){
-    plot(res.sim$Y[j,],las=1,
+    plot(0:(ncol(res.sim$Y)-1),res.sim$Y[j,],las=1,
          type="l",lwd=3,xlab="",ylab="",
          main=bquote("Resp. of "*y[.(j)]*" to a unit "*eta[.(i)]*" shock"))
     abline(h=0,col="grey",lty=3)
@@ -250,7 +252,7 @@ par(mfrow=c(2,2))
 for(i in 1:2){
   if(i == 1){res.sim <- res.sim.1}else{res.sim <- res.sim.2}
   for(j in 1:2){
-    plot(res.sim$Y[j,],las=1,
+    plot(0:(ncol(res.sim$Y)-1),res.sim$Y[j,],las=1,
          type="l",lwd=3,xlab="",ylab="",
          main=bquote("Resp. of "*y[.(j)]*" to a unit "*eta[.(i)]*" shock"))
     abline(h=0,col="grey",lty=3)
@@ -274,12 +276,12 @@ Let's come back to the infinite MA case (Eq. \@ref(eq:InfMA)):
 $$
 y_t = \mu + \sum_{h=0}^\infty \Psi_{h} \eta_{t-h}.
 $$
-For $y_t$ to be covariance-stationary (and ergodic for the mean), it has to be the case that
+For a causal linear process driven by i.i.d. unit-covariance shocks, square summability, $\sum_{j\ge0}\|\Psi_j\|^2<\infty$, ensures mean-square convergence and finite covariance. The resulting stationary solution is an ergodic function of the shock history. The stronger condition
 \begin{equation}
-\sum_{i=0}^\infty \|\Psi_i\| < \infty,
+\sum_{j=0}^\infty\|\Psi_j\|<\infty
 (\#eq:condiInfiniteMA)
 \end{equation}
-where $\|A\|$ denotes a norm of the matrix $A$ (e.g. $\|A\|=\sqrt{tr(AA')}$). This notably implies that if $y_t$ is stationary (and ergodic for the mean), then $\|\Psi_h\|\rightarrow 0$ when $h$ gets large.
+is sufficient, and holds for stable finite-order VARMA models; it is not necessary for general stationary linear processes. Both summability conditions imply $\|\Psi_h\|\to0$. Here $\|A\|$ may be the Frobenius norm, $\sqrt{\operatorname{tr}(AA')}$.
 
 What should be satisfied by $\Phi_k$'s and $\Theta_k$'s for a VARMA-based process (Eq. \@ref(eq:yVARMA)) to be stationary? The conditions will be similar to that we have in the univariate case. Let us introduce the following notations:
 \begin{equation}
@@ -296,7 +298,7 @@ y_t
 (\#eq:VARMA2)
 \end{equation}
 
-Process $y_t$ is stationary iff the roots of $\det(\Phi(z))=0$ are strictly outside the unit circle or, equivalently, iff the eigenvalues of 
+After removing cancellations between the AR and MA transfer functions, a minimal VARMA admits a causal covariance-stationary solution if and only if its AR poles lie outside the unit circle. Equivalently, the eigenvalues of
 \begin{equation}
 \underbrace{\Phi}_{np \times np} = \left[\begin{array}{cccc}
 \Phi_{1} & \Phi_{2} & \cdots & \Phi_{p}\\
@@ -305,7 +307,7 @@ I & 0 & \cdots & 0\\
 0 & 0 & I & 0\end{array}\right]
 (\#eq:matrixPHI)
 \end{equation}
-lie strictly within the unit circle. Hence, as is the case for univariate processes, the covariance-stationarity of a VARMA model depends only on the specification of its AR part.
+lie strictly inside the unit circle. This criterion concerns causal solutions of the minimal representation: cancelled AR roots do not create instability, and noncausal solutions depending on future shocks are excluded.
 
 Let's derive the first two unconditional moments of a (covariance-stationary) VARMA process.
 
@@ -313,7 +315,7 @@ Eq. \@ref(eq:VARMA2) gives $\mathbb{E}(\Phi(L)y_t)=c$, therefore $\Phi(1)\mathbb
 $$
 \mathbb{E}(y_t) = (I - \Phi_1 - \dots - \Phi_p)^{-1}c.
 $$
-The autocovariances of $y_t$ can be deduced from the infinite MA representation (Eq. \@ref(eq:InfMA)). We have:
+For $j\ge0$, the autocovariances of $y_t$ can be deduced from the infinite MA representation (Eq. \@ref(eq:InfMA)). We have:
 $$
 \gamma_j \equiv \mathbb{C}ov(y_t,y_{t-j}) = \sum_{i=j}^\infty \Psi_i \Psi_{i-j}'.
 $$
@@ -323,21 +325,21 @@ Indeed:
 &=& \mathbb{E}\left(\left[\sum_{i=0}^{j-1} \Psi_{i} \eta_{t-i}+\sum_{i=j}^\infty \Psi_{i} \eta_{t-i}\right]\left[\sum_{i=j}^\infty \Psi_{i-j} \eta_{t-i}\right]'\right)\\
 &=&\mathbb{E}\left(\sum_{i=j}^\infty \Psi_{i} \eta_{t-i}\eta_{t-i}'\Psi_{i-j}'\right)= \sum_{i=j}^\infty \Psi_i \Psi_{i-j}'.
 \end{eqnarray*}
-(Remark: This infinite sum exists as soon as Eq. \@ref(eq:condiInfiniteMA) is satisfied.)
+For negative lags, $\gamma_{-j}=\gamma_j\prime$, which generally differs from $\gamma_j$. Square summability already suffices for these covariance sums.
 
 Conditional means and autocovariances can also be deduced from Eq. \@ref(eq:InfMA). For $0 \le h$ and $0 \le h_1 \le h_2$:
 \begin{eqnarray*}
 \mathbb{E}_t(y_{t+h}) &=& \mu + \sum_{k=0}^\infty \Psi_{k+h} \eta_{t-k} \\
 \mathbb{C}ov_t(y_{t+1+h_1},y_{t+1+h_2}) &=& \sum_{k=0}^{h_1} \Psi_{k}\Psi_{k+h_2-h_1}',
 \end{eqnarray*}
-where $\mathbb{E}_t$ and $\mathbb{C}ov_t$ denote the expectation and covariance conditional on $\{\eta_t,\eta_{t-1},\dots\}$.^[For VAR models, this information set coincides with $\{y_t,y_{t-1},\ldots\}$. For VARMA models, this equivalence holds only if the model is fundamental, meaning that the moving-average operator $\Theta(L)$ is invertible—i.e., $\det(\Theta(z))\neq0$ for all $|z|\le1$, so that the innovations can be recovered from current and past $y_t$.]
+where $\mathbb{E}_t$ and $\mathbb{C}ov_t$ denote the expectation and covariance conditional on $\{\eta_t,\eta_{t-1},\dots\}$.^[For VAR models, this information set coincides with $\{y_t,y_{t-1},\ldots\}$. For VARMA models, it requires fundamentalness: recovery of the shocks from the observation history. The stable-invertibility condition $\det(\Theta(z))\neq0$ for all $|z|\le1$ is sufficient, but not necessary, for recovery in the closed linear span.]
 
 
 The previous formula implies in particular that the forecasting error $y_{t+h} - \mathbb{E}_t(y_{t+h})$ has a variance equal to:
 $$
 \boxed{\mathbb{V}ar_t(y_{t+h}) = \sum_{k=0}^{h-1} \Psi_{k}\Psi_{k}'.}
 $$
-Because the components of $\eta_t$ are mutually and serially independent (and therefore uncorrelated), we have:
+Because the components of $\eta_t$ are orthogonal with unit variance, and the shock vector is independent over time, we have:
 $$
 \mathbb{V}ar(\Psi_k \eta_{t-k}) = \mathbb{V}ar\left(\sum_{i=1}^n \psi_{k,i} \eta_{i,t-k}\right)  = \sum_{i=1}^n \psi_{k,i}\psi_{k,i}',
 $$
@@ -367,11 +369,11 @@ make.variance.decompo(Phi,B,maxHorizon=30)
 
 ## VAR estimation {#estimVAR}
 
-This section discusses the estimation of VAR models.^[The estimation of VARMA models is introduced in Appendix \@ref(AppEstimVARMA).] Eq. \@ref(eq:yVAR) can be written:
+This section discusses the estimation of VAR models.^[The estimation of VARMA models is introduced in Appendix \@ref(AppEstimVARMA).] Write the VAR as
 $$
-y_{t}=c+\Phi(L)y_{t-1}+\varepsilon_{t},
+y_t=c+\sum_{j=1}^p\Phi_jy_{t-j}+\varepsilon_t.
 $$
-with $\Phi(L) = \Phi_1 + \Phi_2 L + \dots + \Phi_p L^{p-1}$, and where the reduced-form shocks ($\varepsilon_{t}$) are white noise shocks.^[That is, these shocks are such that $\mathbb{E}(\varepsilon_{t})=0$, and $\mathbb{C}ov(\varepsilon_{t},\varepsilon_{t-k})=\Omega$ if $k=0$, and a zero matrix if $k \ne 0$.]
+For estimation below, the causal stable solution has i.i.d. innovations of mean zero and positive-definite covariance $\Omega$. These assumptions are stronger than mere serial uncorrelatedness. Condition on all required presample lags and count $T$ usable regression dates.
 
 Using @Hamilton_1994's notations, denote with $\Pi$ the matrix $\left[\begin{array}{ccccc}
 c & \Phi_{1} & \Phi_{2} & \ldots & \Phi_{p}\end{array}\right]'$ and with $x_{t}$ the vector $\left[\begin{array}{ccccc}
@@ -392,26 +394,26 @@ $$
 
 
 :::{.proposition #estimVARGaussian name="MLE of a Gaussian VAR"}
-If $y_t$ follows a covariance-stationary VAR($p$) (see Definition \@ref(def:SVAR)), and if $\varepsilon_t \sim \,i.i.d.\,\mathcal{N}(0,\Omega)$, then the ML estimate of $\Pi$, denoted by $\hat{\Pi}$ (see Eq. \@ref(eq:PIVAR)), is given by
+Assume a stable causal VAR($p$), i.i.d. Gaussian innovations with $\Omega>0$, and a full-column-rank design $X$. If the parameter space is constrained to stable VARs, also assume the unrestricted OLS solution belongs to that space. If these conditions hold, then, conditionally on the presample lags, the Gaussian ML estimate of $\Pi$, denoted by $\hat{\Pi}$ (see Eq. \@ref(eq:PIVAR)), is given by
 \begin{equation}
-\hat{\Pi}=\left[\sum_{t=1}^{T}x_{t}x'_{t}\right]^{-1}\left[\sum_{t=1}^{T}y_{t}'x_{t}\right]= (\bv{X}'\bv{X})^{-1}\bv{X}'\bv{y},
+\hat{\Pi}=\left[\sum_{t=1}^{T}x_{t}x'_{t}\right]^{-1}\left[\sum_{t=1}^{T}x_ty_t'\right]= (\bv{X}'\bv{X})^{-1}\bv{X}'\bv{y},
 (\#eq:Pi)
 \end{equation}
-where $\bv{X}$ is the $T \times (1+np)$ matrix whose $t^{th}$ row is $x_t$ and where $\bv{y}$ is the $T \times n$ matrix whose $t^{th}$ row is $y_{t}'$.
+where $\bv{X}$ is the $T \times (1+np)$ matrix whose $t^{th}$ row is $x_t'$ and where $\bv{y}$ is the $T \times n$ matrix whose $t^{th}$ row is $y_{t}'$.
 
 That is, the $i^{th}$ column of $\hat{\Pi}$ ($b_i$, say) is the OLS estimate of $\beta_i$, where:
 \begin{equation}
 y_{i,t} = \beta_i'x_t + \varepsilon_{i,t},
 (\#eq:betayx)
 \end{equation}
-(i.e., $\beta_i' = [c_i,\phi_{i,1}',\dots,\phi_{i,p}']'$).
+Here $\beta_i'=[c_i,\phi_{i,1}',\ldots,\phi_{i,p}']$, where $\phi_{i,j}'$ is row $i$ of $\Phi_j$.
 
-The ML estimate of $\Omega$, denoted by $\hat{\Omega}$, coincides with the sample covariance matrix of the $n$ series of the OLS residuals in Eq. \@ref(eq:betayx), i.e.:
+If the residual cross-product matrix is positive definite, the ML estimate of $\Omega$, denoted by $\hat{\Omega}$, is the average outer product of the $n$ series of the OLS residuals in Eq. \@ref(eq:betayx), i.e.:
 \begin{equation}
-\hat{\Omega} = \frac{1}{T} \sum_{i=1}^T \hat{\varepsilon}_t\hat{\varepsilon}_t',\quad\mbox{with } \hat{\varepsilon}_t= y_t - \hat{\Pi}'x_t.
+\hat{\Omega} = \frac{1}{T} \sum_{t=1}^T \hat{\varepsilon}_t\hat{\varepsilon}_t',\quad\mbox{with } \hat{\varepsilon}_t= y_t - \hat{\Pi}'x_t.
 \end{equation}
 
-The asymptotic distributions of these estimators are the ones resulting from standard OLS formula.
+The covariance divisor is $T$, not the regression degrees of freedom or the $T-1$ divisor of `var`. Stationarity enters the asymptotic results, not the algebra of conditional maximization. The exact stationary likelihood additionally includes the parameter-dependent presample density.
 :::
 :::{.proof}
 See Appendix \@ref(AppendixProof).
@@ -444,10 +446,10 @@ Under the null hypothesis ($H_0$: $p = p_0$), the LR statistic is given by
 \begin{equation}
 \xi^{LR} := 2(\hat{L}_1 - \hat{L}_0)
 = T \left( \log\left|\hat{\Omega}_1^{-1}\right| - \log\left|\hat{\Omega}_0^{-1}\right| \right)
-\sim \chi^2\left(n^2(p_1 - p_0)\right).
+\overset{d}{\longrightarrow} \chi^2\left(n^2(p_1 - p_0)\right).
 \end{equation}
 
-This statistic can be used to determine whether adding lags significantly improves the model fit.
+Use the same usable observations for both likelihoods. The chi-square reference is asymptotic and requires the regular stable Gaussian null, identifiable interior parameters and full-rank restrictions; it is not an exact finite-sample distribution.
 However, including too many lags quickly exhausts degrees of freedom: with $p$ lags, each of the $n$ equations in the VAR includes $n \times p$ coefficients plus an intercept term.
 While adding lags always improves the in-sample fit, it can lead to over-parameterization and deteriorate the model’s out-of-sample predictive performance.
 
@@ -460,12 +462,12 @@ In the Gaussian case (see Eq. \@ref(eq:optimzedLogL)), common criteria include:
 AIC & = & cst + \log\left|\hat{\Omega}\right| + \frac{2}{T}N \\
 BIC & = & cst + \log\left|\hat{\Omega}\right| + \frac{\log T}{T}N,
 \end{eqnarray*}
-where $N = p \times n^2$. In these expressions, $\log|\hat{\Omega}|$ captures the model’s goodness of fit (with smaller values indicating better fit), while the last term is a penalty that increases with the number of estimated parameters.
+where $N=n(1+np)+n(n+1)/2$ counts the estimated mean/dynamic and covariance parameters. Terms constant across the compared lag orders may be dropped, giving the familiar penalty based on $pn^2$; all orders must use a common sample. In these expressions, $\log|\hat{\Omega}|$ captures the model’s goodness of fit (with smaller values indicating better fit), while the last term is a penalty that increases with the number of estimated parameters.
 
 
 :::{.example #US3varselect name="Three-variable VAR model"}
 
-The following example illustrates how to estimate and analyze a three-variable VAR model using U.S. quarterly data on inflation, the output gap, and the short-term nominal interest rate.
+The following example illustrates how to estimate and analyze a three-variable VAR model using U.S. quarterly data on annualized GDP-deflator inflation, the output gap, and the federal funds rate. Both rates are in annual percent; the output gap is in percent.
 
 We begin by using the `VARselect` function from the `vars` package to determine the optimal lag length for the VAR specification.
 
@@ -483,15 +485,14 @@ Y <- as.matrix(data[c("infl", "y.gdp.gap", "r")])
 VARselect(Y, lag.max = 12)
 ```
 
-Next, we estimate the VAR model including an exogenous variable --- the commodity price index.
+Next, we estimate a pure three-variable VAR. Treating a contemporaneous commodity-price variable as exogenous would require additional identifying moment conditions, so it is not included in this basic illustration.
 
 ```{r estimUS3var, message=FALSE}
 p <- 6
-exogen <- matrix(data$commo, ncol = 1); colnames(exogen) <- "commo"
-estVAR <- VAR(Y, p = p, exogen = exogen) # estimate the VAR model
+estVAR <- VAR(Y, p = p) # estimate the VAR model
 Phi <- Acoef(estVAR)
 eps <- residuals(estVAR)
-Omega <- var(eps) # covariance matrix of OLS residuals
+Omega <- crossprod(eps)/nrow(eps) # conditional Gaussian covariance estimate
 B <- t(chol(Omega)) # Cholesky decomposition of Omega (lower triangular)
 ```
 
@@ -499,10 +500,14 @@ We can now verify whether the estimated VAR is stationary:
 
 ```{r checkstatio, message=FALSE}
 PHI <- make.PHI(Phi) # autoregressive matrix in companion form
-print(abs(eigen(PHI)$values)) # eigenvalues must be < 1 for stationarity
+print(Mod(eigen(PHI)$values)) # eigenvalues must be < 1 for stationarity
 ```
 
-All eigenvalues have moduli smaller than one, confirming that the system is stationary.
+The estimated companion eigenvalues must have moduli below one for this fitted model to be stable. This numerical check does not establish stationarity of the observed economy.
+
+```{r fitted-us-stability,include=FALSE}
+stopifnot(max(Mod(eigen(PHI)$values)) < 1)
+```
 
 We then compute and display the impulse response functions (IRFs) using the Cholesky identification approach (see Section \@ref(Cholesky)), where the impact matrix $B$ comes from the Cholesky factorization of $\Omega = \mathbb{V}ar(\varepsilon_t)$.
 
@@ -519,7 +524,7 @@ for (variable in 1:n) {
     eta0[shock] <- 1
     res.sim <- simul.VAR(c = NaN, Phi, B, nb.sim = 30, indic.IRF = 1,
                          u.shock = eta0)
-    plot(res.sim[, variable], type = "l", lwd = 2, las = 1,
+    plot(0:(nrow(res.sim)-1),res.sim[, variable], type = "l", lwd = 2, las = 1,
          xlab = "", ylab = ifelse(shock==1,
                                   paste("Resp. of ",
                                               names.var[variable],"...",sep=""),""),
@@ -545,44 +550,34 @@ make.variance.decompo(Phi, B, maxHorizon = 50,
 As stated by the following proposition, when the shocks $\varepsilon_t$ are not Gaussian, then the OLS regressions still provide consistent estimates of the model parameters. 
 
 :::{.proposition #OLSVAR name="Asymptotic distribution of the OLS estimate of VAR coefficients (for one variable)"}
-If $y_t$ follows a (covariance-stationary) VAR model, as defined in Definition \@ref(def:SVAR), we have:
+Assume a stable causal VAR with i.i.d. innovations of mean zero and finite positive-definite covariance, and $Q=\mathbb E(x_tx_t\prime)>0$. The causal process is ergodic. For $T$ usable dates, we have:
 $$
-\sqrt{T}(\bv{b}_i-\beta_i) =  \underbrace{\left[\frac{1}{T}\sum_{t=p}^T x_t x_t' \right]^{-1}}_{\overset{p}{\rightarrow} \bv{Q}^{-1}}
+\sqrt{T}(\bv{b}_i-\beta_i) =  \underbrace{\left[\frac{1}{T}\sum_{t=1}^T x_t x_t' \right]^{-1}}_{\overset{p}{\rightarrow} \bv{Q}^{-1}}
 \underbrace{\sqrt{T} \left[\frac{1}{T}\sum_{t=1}^T x_t\varepsilon_{i,t} \right]}_{\overset{d}{\rightarrow} \mathcal{N}(0,\sigma_i^2\bv{Q})},
 $$
-where $\sigma_i = \mathbb{V}ar(\varepsilon_{i,t})$ and where $\bv{Q} = \mbox{plim }\frac{1}{T}\sum_{t=p}^T x_t x_t'$ is given by:
+where $\sigma_i^2 = \mathbb{V}ar(\varepsilon_{i,t})$ and where $\bv{Q} = \mbox{plim }\frac{1}{T}\sum_{t=1}^T x_t x_t'$ has blocks
 \begin{equation}
-\bv{Q} = \left[
-\begin{array}{ccccc}
-1 & \mu' &\mu' & \dots & \mu' \\
-\mu & \gamma_0 + \mu\mu' & \gamma_1 + \mu\mu' & \dots & \gamma_{p-1} + \mu\mu'\\
-\mu & \gamma_1 + \mu\mu' & \gamma_0 + \mu\mu' & \dots & \gamma_{p-2} + \mu\mu'\\
-\vdots &\vdots &\vdots &\dots &\vdots \\
-\mu & \gamma_{p-1} + \mu\mu' & \gamma_{p-2} + \mu\mu' & \dots & \gamma_{0} + \mu\mu'
-\end{array}
-\right],
+Q_{00}=1,\qquad Q_{0j}=\mu',\qquad Q_{i0}=\mu,\qquad
+Q_{ij}=\gamma_{j-i}+\mu\mu',\quad 1\le i,j\le p.
 (\#eq:Qols)
 \end{equation}
-where $\gamma_j$ is the unconditional autocovariance matrix of order $j$ of $y_t$, i.e., $\gamma_i = \mathbb{C}ov(y_{t},y_{t-j})$.
+Here block zero is the intercept and $\gamma_j=\operatorname{Cov}(y_t,y_{t-j})$, with $\gamma_{-j}=\gamma_j'$. The transposes matter because cross-variable lag covariances are generally asymmetric.
 :::
 :::{.proof}
 See Appendix \@ref(AppendixProof).
 :::
 
-However, since $x_t$ correlates to $\varepsilon_s$ for $s<t$, the OLS estimator $\bv{b}_i$ of $\boldsymbol\beta_i$ is biased in small sample. (That is also the case for the ML estimator.) Indeed, denoting by $\boldsymbol\varepsilon_i$ the $T \times 1$ vector of $\varepsilon_{i,t}$'s, and using the notations of $b_i$ and $\beta_i$ introduced in Proposition \@ref(prp:estimVARGaussian), we have:
+Lagged outcomes are predetermined, so $\mathbb E(x_t\varepsilon_t')=0$, but future rows of the complete design depend on current innovations. Thus full-design strict exogeneity generally fails. Algebraically,
 \begin{equation}
-\bv{b}_i = \beta_i + (\bv{X}'\bv{X})^{-1}\bv{X}'\boldsymbol\varepsilon_i.
+b_i=\beta_i+(X'X)^{-1}X'\boldsymbol\varepsilon_i.
 (\#eq:olsar1)
 \end{equation}
-
-We have non-zero correlation between $x_t$ and $\varepsilon_{i,s}$ for $s<t$ and, therefore, $\mathbb{E}[(\bv{X}'\bv{X})^{-1}\bv{X}'\boldsymbol\varepsilon_i] \ne 0$.
-
-However, as stated by Proposition \@ref(prp:OLSVAR) when $y_t$ is covariance stationary, then $\frac{1}{n}\bv{X}'\bv{X}$ converges to a positive definite matrix $\bv{Q}$, and $\frac{1}{n}\bv{X}'\boldsymbol\varepsilon_i$ converges to 0. Hence $\bv{b}_i \overset{p}{\rightarrow} \beta_i$.
+A random inverse correlated with the score can create finite-sample bias. Correlation with earlier errors alone does not prove that every coefficient has nonzero bias. Under the conditions of Proposition \@ref(prp:OLSVAR), the ergodic LLN and martingale CLT establish consistency and the stated normal limit; covariance stationarity alone would not suffice.
 
 The next proposition extends Proposition \@ref(prp:OLSVAR) by incorporating the covariances between different $\beta_i$'s and by characterizing the asymptotic distribution of the ML estimator of $\Omega$. In other words, it delivers the full asymptotic distribution of the model parameters. This result is particularly useful for Monte Carlo procedures that require drawing from this asymptotic distribution (see Section \@ref(MonteCarlo)).
 
 :::{.proposition #OLSVAR2 name="Asymptotic distribution of the OLS estimates"}
-If $y_t$ follows a VAR model, as defined in Definition \@ref(def:SVAR), we have:
+Under the preceding stability and rank conditions, **with i.i.d. Gaussian innovations**, we have:
 \begin{equation}
 \sqrt{T}\left[
 \begin{array}{c}
@@ -590,7 +585,7 @@ vec(\hat\Pi - \Pi)\\
 vec(\hat\Omega - \Omega)
 \end{array}
 \right]
-\sim \mathcal{N}\left(0,
+\overset{d}{\longrightarrow} \mathcal{N}\left(0,
 \left[
 \begin{array}{cc}
 \Omega \otimes \bv{Q}^{-1} & 0\\
@@ -599,13 +594,15 @@ vec(\hat\Omega - \Omega)
 \right]\right),
 (\#eq:asymptPi)
 \end{equation}
-where the component of $\Sigma_{22}$ corresponding to the covariance between $\hat\sigma_{i,j}$ and $\hat\sigma_{k,l}$ (for $i,j,l,m \in \{1,\dots,n\}^4$) is equal to $\sigma_{i,l}\sigma_{j,m}+\sigma_{i,m}\sigma_{j,l}$.
+where the entry of $\Sigma_{22}$ corresponding to $\hat\omega_{ij}$ and $\hat\omega_{kl}$ is
+$\omega_{ik}\omega_{jl}+\omega_{il}\omega_{jk}$.
+For non-Gaussian i.i.d. innovations, fourth cumulants change this covariance, and nonzero third moments can also create a coefficient/covariance cross-block. The displayed Gaussian block-diagonal formula must not be transferred unchanged to that case.
 :::
 :::{.proof}
 See, e.g., @Hamilton_1994, Appendix of Chapter 11.
 :::
 
-In practice, to use the previous proposition (for instance to implement Monte-Carlo simulations), $\Omega$ is replaced with $\hat{\Omega}$, $\bv{Q}$ is replaced with $\hat{\bv{Q}} = \frac{1}{T}\sum_{t=p}^T x_t x_t'$ and $\Sigma$ with the matrix whose components are of the form $\hat\sigma_{i,l}\hat\sigma_{j,m}+\hat\sigma_{i,m}\hat\sigma_{j,l}$, where the $\hat\sigma_{i,l}$'s are the components of $\hat\Omega$.
+In practice, to use the previous proposition (for instance to implement Monte-Carlo simulations), $\Omega$ is replaced with $\hat{\Omega}$, $\bv{Q}$ is replaced with $\hat{\bv{Q}} = \frac{1}{T}\sum_{t=1}^T x_t x_t'$ and $\Sigma$ with the matrix whose components are of the form $\hat\sigma_{i,l}\hat\sigma_{j,m}+\hat\sigma_{i,m}\hat\sigma_{j,l}$, where the $\hat\sigma_{i,l}$'s are the components of $\hat\Omega$.
 
 
 
@@ -613,20 +610,20 @@ In practice, to use the previous proposition (for instance to implement Monte-Ca
 
 After estimating a VAR, it is important to check that the model assumptions hold. In particular, we verify:
 
-1. **Stationarity of the data** (often checked before estimation). If the variables are non-stationary and not cointegrated, the asymptotic distributions of the estimates are not valid and standard inference (including likelihood-based tests) breaks down. In practice, one typically inspects unit-root tests or relies on economic knowledge about integration and cointegration properties. $\Rightarrow$ Remedy: transform the data to make them stationary (removing deterministic trends, or using differences), or use Vector Error-Correction Models (VECM).
+1. **Stationarity of the data** (often checked before estimation). For integrated variables, even when they are cointegrated, the stationary joint limit displayed above need not apply. Some inference procedures remain valid for selected parameters under additional integration/cointegration conditions; blanket stationary Wald or likelihood references are not justified. In practice, one typically inspects unit-root tests or relies on economic knowledge about integration and cointegration properties. $\Rightarrow$ Remedy: transform the data to make them stationary (removing deterministic trends, or using differences), or use Vector Error-Correction Models (VECM).
 
-2. **Absence of residual autocorrelation**. If residuals are serially correlated, the dynamic specification of the VAR is inadequate (e.g., too few lags). This leads to biased estimates of the constant and the $\Phi_i$ matrices and, consequently, biased impulse response functions. $\Rightarrow$ Remedy: increase the lag length or reconsider the model specification (e.g., adding variables, or transforming the variables).
+2. **Absence of residual autocorrelation**. If residuals are serially correlated, the dynamic specification of the VAR is inadequate (e.g., too few lags). This can invalidate the innovation/regressor orthogonality conditions and lead to inconsistent dynamics and IRFs; the precise consequence depends on the misspecification. $\Rightarrow$ Remedy: increase the lag length or reconsider the model specification (e.g., adding variables, or transforming the variables).
 
-3. **Homoskedasticity**. If residuals exhibit heteroskedasticity, OLS estimates remain consistent under mild conditions, but they are no longer efficient, and standard errors become unreliable in finite samples in particular. If they are based on the asymptotic distribution, confidence intervals for coefficients and impulse responses may be misleading. $\Rightarrow$ Remedy: use heteroskedasticity-robust inference (e.g., bootstrapped inference methods, see Chapter \@ref(Inference)), or adopt models allowing for time-varying volatility (e.g., VAR-GARCH, stochastic-volatility VAR).
+3. **Homoskedasticity**. If residuals exhibit heteroskedasticity, OLS estimates remain consistent under mild conditions, but they are no longer efficient, and standard errors become unreliable in finite samples in particular. If they are based on the asymptotic distribution, confidence intervals for coefficients and impulse responses may be misleading. $\Rightarrow$ Remedy: use heteroskedasticity-robust covariance estimates or an appropriate wild/dependent bootstrap (ordinary i.i.d. residual resampling is not a general heteroskedasticity remedy; see Chapter \@ref(Inference)), or adopt models allowing for time-varying volatility (e.g., VAR-GARCH, stochastic-volatility VAR).
 
-4. **Normality of residuals**. Non-normality does not affect consistency of OLS estimates, but it weakens the validity of inference and ML-based tests, especially in small samples. Confidence bands for impulse responses may be distorted under heavy tails or skewness. $\Rightarrow$ Remedy: use bootstrap inference for hypothesis testing and IRFs.
+4. **Normality of residuals**. Non-normality need not invalidate consistent OLS or its coefficient CLT when the required moments and innovation assumptions hold. It does invalidate the Gaussian joint covariance formula above and can impair finite-sample inference. Confidence bands for impulse responses may be distorted under heavy tails or skewness. $\Rightarrow$ Remedy: use bootstrap inference for hypothesis testing and IRFs.
 
 
 :::{.example #BivariateVARCHE name="Bivariate model for Switzerland"}
 
 In this example, we consider a bivariate model capturing the joint dynamics of Swiss inflation and GDP growth rates.
 
-```{r US2varCHE, fig.align='left-aligned', out.width="95%", fig.cap="Inflation and GDP growth rates. Percent change from year ago."}
+```{r US2varCHE, fig.align='left-aligned', out.width="95%", fig.cap="Swiss annual CPI inflation (black) and quarterly real-GDP growth (grey), in arithmetic percent. The two series use different growth horizons."}
 First.date <- "1980-01-01"
 Last.date  <- "2025-01-01"
 data <- international[,c("date","CPI_CHE","GDP_CHE")]
@@ -660,20 +657,20 @@ p <- 2
 estVAR <- VAR(Y, p = p) # estimate the VAR model
 ```
 
-Check for residual autocorrelation (Portmanteau test) using the Portmanteau test or the one developed by @Breusch_1978 and @Godfrey_1978 (a high p-value indicates no evidence of serial correlation):
+Check for residual autocorrelation (Portmanteau test) using the Portmanteau test or the one developed by @Breusch_1978 and @Godfrey_1978 (a high p-value fails to reject the tested serial-correlation restrictions; it does not prove serial independence):
 
 ```{r}
 serial.test(estVAR, lags.pt = 20, type = "PT.asymptotic")
-serial.test(estVAR, lags.pt = 20, type = "BG")
+serial.test(estVAR, lags.bg = 4, type = "BG")
 ```
 
-Let us now test for heteroskedasticity that would take place in the form of ARCH (see @Engle_1982). For that, we ca use the `arch.test` function (a high p-value suggests no ARCH effects):
+Let us now test for heteroskedasticity that would take place in the form of ARCH (see @Engle_1982). For that, we can use the `arch.test` function (a high p-value fails to reject the tested ARCH restrictions):
 
 ```{r}
 arch.test(estVAR, lags.multi = 12, multivariate.only = TRUE)
 ```
 
-Normality test can be perform using function `normality.test` (a high p-value suggests residuals are consistent with normality):
+Normality test can be performed using function `normality.test` (a high p-value fails to reject the tested normality restrictions; it does not establish Gaussianity):
 
 ```{r}
 normality.test(estVAR)
@@ -709,11 +706,11 @@ Block exogeneity of $y^{(2)}_t$ (i.e., $y^{(2)}_t$ does not respond to past valu
 \[
 \Phi^{(2,1)} = 0.
 \]
-This restriction can be tested using a likelihood ratio test (see Def. \@ref(def:LR)). The same logic extends straightforwardly to a VAR($p$) model by imposing $\Phi^{(2,1)}_i = 0$ for all $i = 1,\dots,p$.
+A regular Gaussian LR test is possible when both models maximize the joint system likelihood on the same sample. The example below instead uses a system Wald test, because equation-by-equation restricted OLS need not maximize that joint likelihood when regressors differ across equations. The same logic extends straightforwardly to a VAR($p$) model by imposing $\Phi^{(2,1)}_i = 0$ for all $i = 1,\dots,p$.
 
 Consider a model of the joint dynamics of US and Korean GDP growth and inflation rates. Figure \@ref(fig:VARdataUSAKOR) shows the data used in the estimation. 
 
-```{r VARdataUSAKOR, fig.align='left-aligned', out.width="95%", fig.cap="GDP log growth rates and inflation rates for the US and Korea. Black lines are for Korea; grey lines are for the US. All series are year-on-year growth rates, expressed in percent."}
+```{r VARdataUSAKOR, fig.align='left-aligned', out.width="95%", fig.cap="Quarterly real-GDP growth and annual CPI inflation for the US and Korea, in arithmetic percent. Black: Korea; grey: US. GDP-growth fields are quarter-on-quarter changes; CPI-inflation fields are changes from a year earlier."}
 library(IdSS) # this package contains the data
 library(vars) # this package contains standard VAR estimation tools
 names.var <- c("GDP_USA","CPI_USA","GDP_KOR","CPI_KOR")
@@ -723,7 +720,7 @@ Y <- data[,c("GDP_USA","CPI_USA","GDP_KOR","CPI_KOR")]
 par(mfrow=c(1,2))
 par(plt=c(.15,.95,.15,.8))
 plot(data$date,data$GDP_KOR,type="l",lwd=2,las=1,
-     main="GDP growth rate (y-o-y)",xlab="",ylab="");grid()
+     main="GDP growth rate (q-o-q)",xlab="",ylab="");grid()
 lines(data$date,data$GDP_USA,col="grey",lwd=2,las=1)
 plot(data$date,data$CPI_KOR,type="l",lwd=2,las=1,
      main="Inflation (y-o-y)",xlab="",ylab="");grid()
@@ -739,56 +736,50 @@ estVAR <- VAR(Y, p = p) # estimate the VAR model
 L0 <- logLik(estVAR)
 ```
 
-The model log-likelihood is stored in `L0`. 
+Impose that Korean lags do not enter either US equation. The US block is ordered first, so the zero block here is $\Phi_i^{(1,2)}=0$.
 
-Let us now estimate a retricted model:
-
-```{r}
-n <- dim(Y)[2]
-restrict <- matrix(1,n,1+p*n) # 'restrict' specifies restrictions; last column = 'c'.
-for(i in 1:p){
-  restrict[1:(n/2),(n/2+n*(i-1)+1):(i*n)] <- 0
-}
-estVARrestr <- restrict(estVAR, method = "man", resmat = restrict)
-Lrestr <- logLik(estVARrestr)
+```{r block-restricted-fit}
+n <- ncol(Y)
+restrictions <- matrix(1,n,1+p*n)
+for(j in 1:p) restrictions[1:2,(3:4)+n*(j-1)] <- 0
+estVARrestr <- vars::restrict(estVAR,method="man",resmat=restrictions)
 ```
 
-The model log-likelihood is stored in `Lrestr`. We can perform a Likelihood Ratio (LR) test to see whether the data call for the exogeneity of the US variables. According to its definition (Def. \@ref(def:LR)), the LR test statistics is given by:
-$$
-\xi^{LR} =2 \times (\hat{L} - \hat{L}^*), 
-$$
-where $\hat{L}$ and $\hat{L}^*$ are, respectively, the unrestricted and restricted maximum log-likelihoods. Under the null hypothesis that the block exogeneity is satisfied, we have:
-$$
-\xi^{LR} \sim \chi^2\left[p\left(\frac{n}{2}\right)^2\right].
-$$
+This restricted OLS fit is useful for comparing dynamics, but its `logLik` value is not automatically the restricted system maximum. Test the restrictions using the unrestricted coefficient covariance instead:
 
-In our context, we can therefore apply the test as follows:
-
-```{r}
-LRstat <- 2*(L0 - Lrestr)
-df <- length(restrict)-sum(restrict)
-pvalue <- 1 - pchisq(LRstat,df=df)
-print(c(pvalue))
+```{r block-wald}
+X <- as.matrix(estVAR$datamat[,-(1:n),drop=FALSE])
+coef.matrix <- t(Bcoef(estVAR))
+resid.matrix <- residuals(estVAR)
+Omega.wald <- crossprod(resid.matrix)/nrow(resid.matrix)
+V <- kronecker(Omega.wald,solve(crossprod(X)))
 ```
 
-Hence, the test cannot reject the null hypothesis of block exogeneity since the p-value is larger than conventional thresholds. In terms or coding, we could have used, equivalently, the `lrtest` function to perform this test:
+Select the coefficients constrained to zero and form their joint Wald statistic:
 
-```{r}
-lrtest(estVAR,estVARrestr)
+```{r block-wald-statistic}
+indices <- unlist(lapply(1:2,function(i) (i-1)*ncol(X)+which(restrictions[i,]==0)))
+b.restricted <- as.vector(coef.matrix)[indices]
+Wald <- as.numeric(crossprod(b.restricted,solve(V[indices,indices],b.restricted)))
+df <- length(indices)
+pvalue <- pchisq(Wald,df=df,lower.tail=FALSE)
+c(Wald=Wald,df=df,p.value=pvalue)
 ```
 
-Let us compare the IRFs in both models (w/ and w/o block exogeneity). In Figure \@ref(fig:IRFblockexog), the grey lines correspond to a contrained model, where Korean variables do not affect US ones. (In other words, in the restricted model, US variables are exogenous.) Notice that, in the restricted model, the last two shocks ($\eta_{3,t}$ and $\eta_{4,t}$) do not affect US variables.
+Under the maintained stable i.i.d. innovation model and the null, this statistic converges to $\chi^2_{pn_1n_2}$. The sample p-value is `r signif(pvalue,3)`. A non-rejection does not prove block exogeneity. With conditional heteroskedasticity, a suitable robust system covariance is needed.
 
-```{r IRFblockexog, fig.align='left-aligned', out.width="95%", fig.cap="Impulse response functions in the context of VAR models depicting the joint dynamics of US and Korean GDP growth and inflation rates. Structural shocks are identified by using the Cholesky decomposition. The grey lines correspond to a contrained model, where Korean variables do not affect US ones. (In other words, in the restricted model, US variables are exogenous.)"}
+Let us compare the IRFs in both models (w/ and w/o block exogeneity). In Figure \@ref(fig:IRFblockexog), the grey lines correspond to a constrained model, where Korean variables do not affect US ones. (In other words, in the restricted model, US variables are exogenous.) The last two shocks have no impact on US variables because the example combines the dynamic zero block with a Cholesky ordering that places the US first. This is not a general consequence of a lag restriction alone.
+
+```{r IRFblockexog, fig.align='left-aligned', out.width="95%", fig.cap="Impulse response functions in the context of VAR models depicting the joint dynamics of US and Korean GDP growth and inflation rates. Structural shocks are identified by using the Cholesky decomposition. The grey lines correspond to a constrained model, where Korean variables do not affect US ones. (In other words, in the restricted model, US variables are exogenous.)"}
 # Unrestricted model:
 Phi <- Acoef(estVAR)
 eps <- residuals(estVAR)
-Omega <- var(eps) # covariance matrix of OLS residuals
+Omega <- crossprod(eps)/nrow(eps) # conditional Gaussian covariance estimate
 B <- t(chol(Omega)) # Cholesky decomposition of Omega (lower triangular)
 # Restricted model:
 Phi_restr <- Acoef(estVARrestr)
 eps_restr <- residuals(estVARrestr)
-Omega_restr <- var(eps_restr)
+Omega_restr <- crossprod(eps_restr)/nrow(eps_restr)
 B_restr <- t(chol(Omega_restr))
 
 par(mfrow = c(n, n))
@@ -802,25 +793,25 @@ for (shock in 1:n) {
   res.sim_restr <- simul.VAR(c = NaN, Phi_restr, B_restr, nb.sim = 30,
                              indic.IRF = 1,u.shock = eta0)
   for (variable in 1:n) {
-    plot(res.sim[, variable], type = "l", lwd = 2, las = 1,
+    plot(0:(nrow(res.sim)-1),res.sim[, variable], type = "l", lwd = 2, las = 1,
          ylab = if (variable==1) bquote("Shock "*eta[.(shock)]) else "",xlab="",
          main = ifelse(shock==1,
                        paste("Resp. of ", names.var[variable],sep = ""),""))
-    lines(res.sim_restr[, variable], type = "l", lwd = 2,col="grey")
+    lines(0:(nrow(res.sim_restr)-1),res.sim_restr[, variable], type = "l", lwd = 2,col="grey")
   }
 }
 ```
 
 Finally, let us compute the variance decomposition in both models. Let us start with the unrestricted model:
 
-```{r VARdecblockexogUS, fig.align='left-aligned', out.width="95%", fig.cap="Variance decomposition in the context of a VAR model depicting the joint dynamics of US and Korean GDP growth and inflation rates. Structural shocks are identified by using the Cholesky decomposition. The grey lines correspond to a contrained model, where Korean variables do not affect US ones. (In other words, in the restricted model, US variables are exogenous.)"}
+```{r VARdecblockexogUS, fig.align='left-aligned', out.width="95%", fig.cap="Variance decomposition in the context of a VAR model depicting the joint dynamics of US and Korean GDP growth and inflation rates. Structural shocks are identified by using the Cholesky decomposition. The plotted shares are for the unrestricted model with Cholesky ordering (US first)."}
 make.variance.decompo(Phi, B, maxHorizon = 50,
                       names.var = names(Y),mfrow = c(2,2))
 ```
 
 Figure \@ref(fig:VARdecblockexogCH) shows the variance decomposition in the context of the restricted model, that entails block exogeneity:
 
-```{r VARdecblockexogCH, fig.align='left-aligned', out.width="95%", fig.cap="Variance decomposition in the context of a VAR model depicting the joint dynamics of US and Korean GDP growth and inflation rates. Structural shocks are identified by using the Cholesky decomposition. The model is contrained in such a way that Korean variables do not affect US ones. (In other words, in this restricted model, US variables are exogenous.)"}
+```{r VARdecblockexogCH, fig.align='left-aligned', out.width="95%", fig.cap="Variance decomposition in the context of a VAR model depicting the joint dynamics of US and Korean GDP growth and inflation rates. Structural shocks are identified by using the Cholesky decomposition. The model is constrained in such a way that Korean variables do not affect US ones. (In other words, in this restricted model, US variables are exogenous.)"}
 make.variance.decompo(Phi_restr, B_restr, maxHorizon = 50,
                       names.var = names(Y),mfrow = c(2,2))
 ```
@@ -828,7 +819,7 @@ make.variance.decompo(Phi_restr, B_restr, maxHorizon = 50,
 
 ### Granger Causality
 
-@Granger_1969 developed a method to explore **causal relationships** among variables. The approach consists in determining whether the past values of $y_{1,t}$ can help explain the current $y_{2,t}$ (beyond the information already included in the past values of $y_{2,t}$).
+@Granger_1969 developed a method to study **predictive relationships** among variables. Granger causality is relative to the chosen information set and is not, by itself, economic or intervention-based causality. The approach consists in determining whether the past values of $y_{1,t}$ can help explain the current $y_{2,t}$ (beyond the information already included in the past values of $y_{2,t}$).
 
 Formally, let us denote three information sets:
 \begin{eqnarray*}
@@ -857,15 +848,15 @@ $$
 H_{0}: & \Phi_1^{(21)}=\Phi_2^{(21)}=\ldots=\Phi_p^{(21)}=0\\
 H_{1}: & \Phi_1^{(21)}\neq0\mbox{ or }\Phi_2^{(21)}\neq0\mbox{ or}\ldots\Phi_p^{(21)}\neq0.\end{cases}
 $$
-Loosely speaking, we reject $H_{0}$ if some of the coefficients on the lagged $y_{1,t}$'s are statistically significant. Formally, this can be tested using the $F$-test or asymptotic chi-square test. The $F$-statistic is
+The null is a joint restriction on all $p$ coefficients; separate individual significance tests are not equivalent. Formally, this can be tested using the $F$-test or asymptotic chi-square test. The $F$-statistic is
 $$
 F=\frac{(RSS-USS)/p}{USS/(T-2p-1)},
 $$
-where RSS is the Restricted sum of squared residuals and USS is the Unrestricted sum of squared residuals. Under $H_{0}$, the $F$-statistic is distributed as $\mathcal{F}(p,T-2p-1)$ (See Table \@ref(tab:Fstat)).^[We have $pF\underset{T \rightarrow \infty}{\rightarrow}\chi^{2}(p)$.]
+where RSS is the Restricted sum of squared residuals and USS is the Unrestricted sum of squared residuals. With lagged dependent variables, the familiar $\mathcal F(p,T-2p-1)$ reference is not an exact finite-sample law. Under the regular stable null, $pF$ has an asymptotic chi-square reference (see Table \@ref(tab:Fstat) for the conventional finite-sample approximation).^[We have $pF\underset{T \rightarrow \infty}{\rightarrow}\chi^{2}(p)$.]
 
-According to the following lines of code, the output gap Granger-causes inflation, but the reverse is not true:
+The following tests examine the two directional joint nulls at three lags. Their conclusions are conditional on this specification and its innovation assumptions:
 
 ```{r granger,message=FALSE}
-grangertest(x=as.matrix(US3var[,c("y.gdp.gap","infl")]),order=3)
-grangertest(x=as.matrix(US3var[,c("infl","y.gdp.gap")]),order=3)
+grangertest(infl ~ y.gdp.gap,order=3,data=US3var)
+grangertest(y.gdp.gap ~ infl,order=3,data=US3var)
 ```

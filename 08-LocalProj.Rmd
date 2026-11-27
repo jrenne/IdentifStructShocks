@@ -9,7 +9,7 @@ $$
 As seen in Section \@ref(IRFSVARMA), the entries $(i,j)$ of the sequence of the $\Psi_h$ matrices define the IRF of $\eta_{j,t}$ on $y_{i,t}$.
 
 
-Assume that you observe $\eta_{j,t}$, then a consistent estimate of $\Psi_{i,j,h}$ is simply obtained by the OLS regression of $y_{i,t+h}$ on $\eta_{j,t}$:^[Because the residuals $u_{i,j,t+h}$ are autocorrelated (for $h>0$), estimates of the covariance of the OLS estimators of the $\Psi_{i,j,h}$ would then have to be based on robust estimators (e.g. @Newey_West_1987).]
+If the unit-variance shock $\eta_{j,t}$ is observed, independent over time and orthogonal to the other shocks, its response is the population coefficient in the following projection. OLS consistently estimates it under an ergodic law of large numbers, sufficient moments and the appropriate score central limit theorem:^[Because the residuals $u_{i,j,t+h}$ are autocorrelated (for $h>0$), estimates of the covariance of the OLS estimators of the $\Psi_{i,j,h}$ would then have to be based on robust estimators (e.g. @Newey_West_1987).]
 \begin{equation}
 y_{i,t+h} = \mu_i + \Psi_{i,j,h}\eta_{j,t} + u_{i,j,t+h}.(\#eq:OLS1)
 \end{equation}
@@ -19,34 +19,32 @@ Now, how to proceed in the (usual) case where $\eta_{j,t}$ is not observed? We c
 
 ## Situation A: Without IV {#LPIVww}
 
-Assume that the structural shock of interest ($\eta_{1,t}$, say) can be consistently obtained as the residual of a regression of a variable $x_t$ on a set of control variables $w_t$ independent from $\eta_{1,t}$:
+Suppose that a scalar observable $x_t$ and controls $w_t$ satisfy
 \begin{equation}
-\eta_{1,t} = x_t - \mathbb{E}(x_t|w_t),(\#eq:xetaw)
+x_t=m(w_t)+b_x\eta_{1,t},\qquad b_x\ne0,\quad
+\mathbb E(\eta_{1,t}\mid w_t)=0,\quad \mathbb E\eta_{1,t}^2=1.
+(\#eq:xetaw)
 \end{equation}
-where $\mathbb{E}(x_t|w_t)$ is affine in $w_t$ and where $w_t$ is an affine transformation of $\eta_{2:n,t}$ and of past shocks $\eta_{t-1},\eta_{t-2},\dots$.
-
-Eq. \@ref(eq:xetaw) implies that, conditional on $w_t$, the additional knowledge of $x_t$ is useful only when it comes to forecast something that depends on $\eta_{1,t}$. Hence, given that $u_{i,1,t+h}$ (see Eq. \@ref(eq:OLS1)) is independent from $\eta_{1,t}$ (it depends on  $\eta_{t+h},\dots,\eta_{t+1},{\color{blue}\eta_{2:n,t}},\eta_{t-1},\eta_{t-2},\dots$), it comes that
+Assume that $m$ is affine and the outcome admits
+$y_{i,t+h}=\mu_i+\Psi_{i,1,h}\eta_{1,t}+u_{i,t+h}$ with
 \begin{equation}
-\mathbb{E}(u_{i,1,t+h}|x_t,w_t)= \mathbb{E}(u_{i,1,t+h}|w_t).(\#eq:uuuIV)
+\mathbb E(u_{i,t+h}\mid x_t,w_t)=\mathbb E(u_{i,t+h}\mid w_t),
+(\#eq:uuuIV)
 \end{equation}
-This is the *conditional mean independence* case.
+and an affine conditional mean on the right. Independence of $\eta_{1,t}$ from the other current and past shocks determining $w_t,u_{i,t+h}$ is sufficient. Mere contemporaneous zero correlation is not sufficient for this conditional-mean assertion.
 
-Using \@ref(eq:xetaw), one can rewrite Eq. \@ref(eq:OLS1) as follows:
-\begin{eqnarray*}
-y_{i,t+h} &=& \mu_i + \Psi_{i,1,h}\eta_{1,t} + u_{i,1,t+h}\\
-&=&  \mu_i + \Psi_{i,1,h}x_t  {\color{blue}-\Psi_{i,1,h}\mathbb{E}(x_t|w_t) + u_{i,1,t+h}},
-\end{eqnarray*}
+Substitution gives
+$$
+y_{i,t+h}=\alpha_i+\underbrace{\frac{\Psi_{i,1,h}}{b_x}}_{\theta_{i,h}}x_t
++\beta_i'w_t+v_{i,t+h},\qquad
+\mathbb E(v_{i,t+h}\mid x_t,w_t)=0.
+$$
+Thus the coefficient on $x_t$ is a **unit-effect** response, $\theta_{i,h}$, rather than the response to a unit-variance structural shock. Choose the sign convention $b_x>0$. The latter response is $b_x\theta_{i,h}$, where $b_x$ equals the standard deviation of the impact-regression residual $x_t-\widehat m(w_t)$. A single impact normalization must be used at **every** horizon; using the residual variance of each horizon's outcome changes the shock across horizons.
 
-Given Eq. \@ref(eq:uuuIV), it comes that, conditional on $x_t$ and $w_t$, the expectation of the blue term is a function of $w_t$. Assuming this expectation is linear, standard results in the conditional mean independence case imply that the OLS estimator in the regression of $y_{i,t+h}$ on $x_t$, controlling for $w_t$, provides a consistent estimate of $\Psi_{i,1,h}$:
-\begin{equation}
-y_{i,t+h} = \alpha_i + \Psi_{i,1,h}x_t + \beta'w_t + v_{i,t+h}.
-\end{equation}
+For example, for a correctly specified VAR(1) in $[\Delta GDP_t,\pi_t,i_t]'$, with a monetary shock ordered last, use $x_t=i_t$ and
+$w_t=[\Delta GDP_t,\pi_t,\Delta GDP_{t-1},\pi_{t-1},i_{t-1}]'$. More generally, for a recursive VAR($p$), take $x_t=y_{k,t}$ and controls $[y_{1,t},\ldots,y_{k-1,t},y_{t-1}',\ldots,y_{t-p}']'$. The normalized impact estimates then coincide with Cholesky responses when both regressions use the same sample and covariance divisor. If the finite-order VAR is the true conditional-mean model, the population LP and iterated VAR responses coincide at **all** horizons. Their finite-sample estimates can differ because LP estimates each horizon directly; outside that VAR model, recursive propagation and direct projections impose different restrictions.
 
-This is for instance consistent with the case where $[\Delta GDP_t, \pi_t,i_t]'$ follows a VAR(1) and the monetary-policy shock does not contemporaneously affect $\Delta GDP_t$ and $\pi_t$. The IRFs can then be estimated by LP, taking $x_t = i_t$ and $w_t = [\Delta GDP_t,\pi_t,\Delta GDP_{t-1}, \pi_{t-1},i_{t-1}]'$.
-
-This approach closely relates to the SVAR Cholesky-based identification approach. Specifically, if $w_t = [{\color{blue}y_{1,t},\dots,y_{k-1,t}}, y_{t-1}',\dots,y_{t-p}']'$, with $k\le n$, and $x_t = y_{k,t}$, then this approach corresponds, for $h=0$, to the SVAR($p$) Cholesky-based IRF (focusing on the responses to the $k^{th}$ structural shock). However, the two approaches differ for $h>0$, because the LP methodology does not assumes a VAR dynamics for $y_t$.[^FootnoteIteratedFcst]
-
-[^FootnoteIteratedFcst]: This is reminiscent of the distinction betweem direct forecasting---based on regressions of $y_{t+h}$ on $\{y_t,y_{t-1},\dots\}$---and iterated forecasting---based on a recursive model where $y_{t+1} = g(y_t,y_{t-1},\dots)+\varepsilon_{t+1}$, see @Marcellino_et_al_2006. 
+`make.jorda.irf` returns responses to one impact-residual standard deviation, with a fixed full impact-regression normalization. Its HAC bands are pointwise and treat that estimated normalization as fixed; they do not include its estimation uncertainty. Under serial dependence, the bandwidth must accommodate the score's dependence, rather than assuming that overlap is the only source of autocorrelation.
 
 In the following lines of code, we employ the @Jorda_2005's approach on the same dataset as the one used in Section \@ref(Cholesky). (We were then illustrating @Christiano_Eichenbaum_Evans_1996's methodology.)
 
@@ -71,7 +69,7 @@ res.jorda <- make.jorda.irf(y,posit.of.shock = 5,
 
 ### Instruments (proxies for structural shocks)
 
-Consider now that we have a valid instrument $z_t$ for $\eta_{1,t}$ (with $\mathbb{E}(z_t)=0$). That is:
+Consider a scalar instrument $z_t$ with $\mathbb E z_t=0$ and $0<\mathbb E z_t^2<\infty$, for a zero-mean unit-variance structural shock $\eta_{1,t}$. That is:
 \begin{equation}
 \left\{
 \begin{array}{llll}
@@ -101,7 +99,7 @@ i_{t,h} \approx \mathbb{E}_t\left(\frac{1}{h}\int_{0}^{h} i_{t+s} ds\right) = \f
 $$
 In general, changes in $\mathbb{E}_t(i_{t+s})$, for $s>0$, can be affected by all types of shocks that may trigger a reaction by the central bank.
 
-However, if a MP announcement takes place between $t$ and $t+\epsilon$, then most of $\mathbb{E}_{t+\epsilon}(i_{t+s})-\mathbb{E}_t(i_{t+s})$ is to be attributed to the MP shock (see Figure \@ref(fig:HighFreq), from @Gurkaynak_et_al_2005). Hence, a monthly time series of MP shocks can be obtained by summing, over each month, the changes $i_{t+ \epsilon,h} - i_{t,h}$ associated with a given interest rate (T-bills, futures, swaps) and a given maturity $h$.
+If a policy announcement takes place between $t$ and $t+\epsilon$, changes in $\mathbb{E}_{t+\epsilon}(i_{t+s})-\mathbb{E}_t(i_{t+s})$ reflect announcement news (see Figure \@ref(fig:HighFreq), from @Gurkaynak_et_al_2005). Hence, a monthly time series of MP shocks can be obtained by summing, over each month, the changes $i_{t+ \epsilon,h} - i_{t,h}$ associated with a given interest rate (T-bills, futures, swaps) and a given maturity $h$. An announcement may also reveal central-bank information about the economy, forward guidance or risk-premium news. A narrow window isolates announcement-related surprises; it does not by itself establish the proxy exclusion restriction.
 
 See among others: @KUTTNER2001523, @Cochrane_Piazzesi_2002, @Gurkaynak_et_al_2005, @Piazzesi_Swanson_2008, @Gertler_Karadi_2015. Replication series associated with these papers remain available from the original authors, notably through [Ramey's monetary-data archive](https://econweb.ucsd.edu/~vramey/research.html#mon), but they are not redistributed by `IdSS`.
 
@@ -119,7 +117,7 @@ knitr::include_graphics("images/GSS2005_HFI.png")
 a. derive a series for Federal Reserve intentions for the  federal  funds  rate (the explicit target of the Fed)  around  FOMC  meetings,
 b. control for Federal Reserve forecasts.
 
-This gives a measure of intended monetary policy actions not driven by information about future economic developments.
+The residual is intended to remove the component explained by the included forecasts. Its interpretation as an exogenous policy shock additionally requires that omitted policy-relevant information is not correlated with the residual; the regression alone does not prove this.
 
 a. "intentions" are measured as a combination of narrative and quantitative evidence. Sources: (among others) Minutes of FOMC and "Blue Books".
 b. Controls = variables spanning the information the Federal Reserve has about future developments. Data: Federal Reserve's internal forecasts (inflation, real output and unemployment), "Greenbook's forecasts" -- usually issued 6 days before the FOMC meeting.
@@ -156,7 +154,7 @@ b. The LP-IV approach, where $y_t$'s DGP is left unspecified  (Subsection \@ref(
 
 The LP-IV approach is based on a set of IV regressions (for each variable of interest, one for each forecast horizon). The SVAR-IV approach is based on IV regressions of VAR innovations only (one for each series of VAR innovations).
 
-If the VAR adequately captures the DGP, then the IV-SVAR is optimal for all horizons. However, if the VAR is misspecified, then specification errors are compounded at each horizon and a local projection method would lead to better results.
+A correctly specified finite-order VAR can improve efficiency by imposing valid cross-horizon restrictions, under the relevant strong-instrument conditions. Under misspecification, those restrictions can propagate specification error. LP-IV avoids that finite-order dynamic restriction but requires its own moment, control and lead-lag exogeneity assumptions. Neither method uniformly dominates the other.
 
 
 
@@ -175,7 +173,10 @@ Combined with the estimated VAR (the $\Phi_k$ matrices), this provides consisten
 $$
 \tilde{B}_{1} = \frac{1}{b_{1,1}} {B}_{1},
 $$
-where $B_{1}$ denotes the $1^{st}$ column of $B$ and $\tilde{B}_{1}=[1,\tilde{B}_{2,1},\dots,\tilde{B}_{n,1}]'$.
+Here $b_{1,1}\ne0$ is required and $B_1$ is the first column of $B$. The normalized vector is
+$$
+\widetilde B_1=(1,\widetilde B_{2,1},\ldots,\widetilde B_{n,1})'.
+$$
 
 Eq. \@ref(eq:epsrho) gives:
 \begin{eqnarray*}
@@ -184,7 +185,13 @@ Eq. \@ref(eq:epsrho) gives:
 \end{eqnarray*}
 This suggests that $\tilde{B}_{i,1}$ can be estimated by regressing $\varepsilon_{i,t}$ on $\varepsilon_{1,t}$ (or $\hat\varepsilon_{i,t}$ on $\hat\varepsilon_{1,t}$ in practice), using $z_t$ as an instrument.
 
-What about inference? Once cannot use the usual TSLS standard deviations because the $\varepsilon_{i,t}$'s are not directly observed. Bootstrap procedures can be resorted to. @Stock_Watson_2018 propose, in particular, a Gaussian parametric bootstrap:
+The proxy covariance vector $m=\mathbb E(\varepsilon_tz_t)=B_1\mathbb E(\eta_{1,t}z_t)$ identifies the impact direction. With nonsingular square $B$, $\Omega=BB'>0$ and orthogonal unit-variance shocks, it also yields a one-standard-deviation normalization:
+$$
+B_1=\pm\frac{m}{\sqrt{m'\Omega^{-1}m}},
+$$
+since $B_1'\Omega^{-1}B_1=1$. The sign still requires a convention. Unit-effect normalization instead divides by $m_1$ and requires $m_1\ne0$.
+
+For inference, account for the joint estimation of VAR dynamics, covariance and proxy moments, and any relevant serial dependence. A TSLS covariance formula that ignores generated residuals is not automatically justified; its validity requires a joint asymptotic argument. One option is a parametric bootstrap under an explicitly maintained joint model, re-estimating all stages in every replication. For example, @Stock_Watson_2018 discuss a Gaussian VAR/AR bootstrap:
 
 Assume you have estimated $\{\widehat{\Phi}_1,\dots,\widehat{\Phi}_p,\widehat{B}_1\}$ using the SVAR-IV approach based on a size-$T$ sample. Generate $N$ (where $N$ is large) size-$T$ samples from the following VAR:
 $$
@@ -222,9 +229,9 @@ S_{\varepsilon,e}& \sigma^2_{e}
 $$
 where $\widehat{\rho}(L)$ and $\sigma^2_{e}$ result from the estimation of an AR process for $z_t$, and where $\Omega$ and $S_{\varepsilon,e}$ are sample covariances for the VAR/AR residuals.
 
-For each simulated sample (of $\tilde{y}_t$ and $\tilde{z}_t$, say), estimate $\{\widetilde{\widehat{\Phi}}_1,\dots,\widetilde{\widehat{\Phi}}_p,\widetilde{\widehat{B}}_1\}$ and associated $\widetilde{\Psi}_{i,1,h}$. This provides e.g. a sequence of $N$ estimates of $\Psi_{i,1,h}$, from which quantiles and conf. intervals can be deduced.
+For each simulated sample (of $\tilde{y}_t$ and $\tilde{z}_t$, say), estimate $\{\widetilde{\widehat{\Phi}}_1,\dots,\widetilde{\widehat{\Phi}}_p,\widetilde{\widehat{B}}_1\}$ and associated $\widetilde{\Psi}_{i,1,h}$. This provides e.g. a sequence of $N$ estimates of $\Psi_{i,1,h}$, from which a suitably calibrated pointwise bootstrap interval can be constructed. This procedure relies on the specified joint dynamics and distribution; it does not cure weak-instrument identification. The simulation must include fitted intercepts or work with consistently centered data.
 
-In the following lines of code, we use this approach to estimate the response of macroeconomic variables to a monetary-policy shock. The instrument is the monthly BRW shock of Bu, Rogers, and Wu, distributed by the Board of Governors and included in `USmonthly`.
+The empirical calculation below uses the monthly BRW proxy of Bu, Rogers, and Wu, distributed by the Board of Governors and included in `USmonthly`. In this particular sample and specification, its first stage is very weak. The calculation illustrates why a published shock proxy must still be checked for relevance in the chosen application; the conventional bands below are not reliable confidence statements here.
 
 ```{r essaiIV0, warning=FALSE,message=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Monthly BRW monetary-policy shock over the 1994--2012 estimation sample. The measure is due to Bu, Rogers, and Wu and is distributed by the Board of Governors of the Federal Reserve System."}
 library(vars);library(IdSS)
@@ -239,14 +246,20 @@ plot(USmonthly$DATES,Z[,1],type="l",xlab="",ylab="",lwd=2)
 ```
 
 
-```{r essaiIV1, warning=FALSE,message=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Reponses to a monetary-policy shock, SVAR-IV approach."}
+```{r essaiIV1, warning=FALSE,message=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Empirical SVAR-IV calculation with a weak proxy. Conventional bootstrap bands are shown for diagnosis; their nominal coverage is not warranted here."}
 considered.variables <- c("GS1","LIP","LCPI","EBP")
 Y <- as.matrix(USmonthly[,considered.variables])
 keep <- complete.cases(Y,Z)
+# Deleting interior missing months would silently change the lag spacing.
+stopifnot(all(diff(which(keep))==1L))
 Y <- Y[keep,,drop=FALSE]
 Z <- Z[keep,,drop=FALSE]
 n <- length(considered.variables)
 colnames(Y) <- considered.variables
+policy.residual <- residuals(VAR(Y,p=4))[,1]
+proxy.stage <- lm(policy.residual~Z[-(1:4),1])
+proxy.F <- unname(summary(proxy.stage)$fstatistic[1])
+proxy.F # conventional first-stage diagnostic, not an exclusion test
 par(plt=c(.15,.95,.15,.8))
 res.svar.iv <- 
   svar.iv(Y,Z,p = 4,names.of.variables=considered.variables,
@@ -262,6 +275,8 @@ res.svar.iv <-
 
 
 
+The conventional first-stage F statistic for this SVAR calculation is `r round(proxy.F,2)`, indicating very little proxy relevance in this sample. A fitted curve or narrow parametric band cannot establish identification. The controlled example at the end of this chapter separates method implementation from this empirical weakness.
+
 ### Situation B.2: LP-IV  {#LPIVa}
 
 If you do not want to posit a VAR-type dynamics for $y_t$ --e.g., because you suspect that the true generating model may be a non-invertible VARMA model-- you can directly proceed by IV-projection methods to obtain the $\tilde\Psi_{i,1,h}\equiv \Psi_{i,1,h}/b_{1,1}$ (that are the IRFs of $\tilde\eta_{1,t}$ on $y_{i,t}$).
@@ -269,7 +284,7 @@ If you do not want to posit a VAR-type dynamics for $y_t$ --e.g., because you su
 However, Assumptions (IV.i) and (IV.ii) (Eq. \@ref(eq:IV1)) have to be complemented with (IV.iii):
 \begin{equation*}
 \begin{array}{llll}
-(IV.iii) & \mathbb{E}(z_t \eta_{j,t+h}) &= 0 \, \mbox{ for } h \ne 0 & \mbox{(lead-lag exogeneity)}
+(IV.iii) & \mathbb{E}(z_t \eta_{j,t+h}) &= 0 \, \mbox{ for every } j \mbox{ and } h \ne 0 & \mbox{(lead-lag exogeneity)}
 \end{array}
 \end{equation*}
 
@@ -288,32 +303,45 @@ where the $v_{i,t+h}$'s are uncorrelated to $z_t$ under (IV.i), (IV.ii) and (IV.
 
 Note again that, for $h>0$, the $v_{i,t+h}$ (and $\nu_{i,t+h}$) are auto-correlated. Newey-West corrections therefore have to be used to compute std errors of the $\tilde\Psi_{i,1,h}$'s estimates. 
 
-Consider the linear regression:
+For completeness, consider $Y=X\beta+u$, with $T$ rows, $k$ regressors (including deterministic controls) and $\ell\ge k$ instruments $Z$. Assume $\mathbb E(z_tu_t)=0$, $Q_{zz}=\mathbb E(z_tz_t')>0$ and $\operatorname{rank}(Q_{zx})=k$, with $Q_{zx}=\mathbb E(z_tx_t')$. These are rank and exogeneity conditions; the scalar statement $\mathbb E(X'Z)\ne0$ is not sufficient for a multivariate regression.
+
+With $P_Z=Z(Z'Z)^{-1}Z'$, TSLS regresses the **fitted projections** $\widehat Y=P_ZY$ on $\widehat X=P_ZX$, not their residuals:
 $$
-\bv{Y} = \bv{X}\boldsymbol\beta + \boldsymbol\varepsilon,
+\hat\beta_{IV}=(X'P_ZX)^{-1}X'P_ZY.
 $$
-where $\mathbb{E}(\boldsymbol\varepsilon)=0$, but where the explicative variables $\bv{X}$ can be correlated to the residuals $\boldsymbol\varepsilon$. Moreover, the $\boldsymbol\varepsilon$'s may feature heteroskedasticity and be auto-correlated. We denote by $\bv{Z}$ the matrix of instruments, with $\mathbb{E}(\bv{X}'\bv{Z}) \ne 0$ but $\mathbb{E}(\boldsymbol\varepsilon'\bv{Z}) = 0$.
+Under a stationary LLN, a score CLT and strong instruments,
+$$
+\sqrt T(\hat\beta_{IV}-\beta)\ \overset d\longrightarrow\
+\mathcal N(0,ASA'),\qquad
+A=(Q_{xz}Q_{zz}^{-1}Q_{zx})^{-1}Q_{xz}Q_{zz}^{-1},
+$$
+where $Q_{xz}=Q_{zx}'$ and $S$ is the long-run covariance of $g_t=z_tu_t$. The coefficient covariance is estimated by $\hat A\hat S\hat A'/T$. For a Bartlett/Newey--West estimate,
+$$
+\hat S=\hat\Gamma_0+\sum_{j=1}^q
+\left(1-\frac{j}{q+1}\right)(\hat\Gamma_j+\hat\Gamma_j'),\qquad
+\hat\Gamma_j=\frac1T\sum_{t=j+1}^T\hat g_t\hat g_{t-j}'.
+$$
+The transpose is essential: vector score autocovariances need not be symmetric. Consistent HAC estimation requires an appropriate bandwidth rule and moment/dependence conditions. With weak instruments, the normal approximation and conventional Wald bands can be unreliable.
 
-The IV estimator of $\boldsymbol\beta$ is obtained by regressing $\hat{\bv{Y}}$ on $\hat{\bv{X}}$, where $\hat{\bv{Y}}$ and $\hat{\bv{X}}$ are the respective residuals of the regressions of $\bv{Y}$ and $\bv{X}$ on $\bv{Z}$.
-\begin{eqnarray*}
-\bv{b}_{iv} &=& [\bv{X}'\bv{Z}(\bv{Z}'\bv{Z})^{-1}\bv{Z}'\bv{X}]^{-1}\bv{X}'\bv{Z}(\bv{Z}'\bv{Z})^{-1}\bv{Z}'\bv{Y}\\
-\bv{b}_{iv} &=& \boldsymbol\beta + \frac{1}{\sqrt{T}}\underbrace{T[\bv{X}'\bv{Z}(\bv{Z}'\bv{Z})^{-1}\bv{Z}'\bv{X}]^{-1}\bv{X}'\bv{Z}(\bv{Z}'\bv{Z})^{-1}}_{=Q(\bv{X},\bv{Z}) \overset{p}{\rightarrow} \bv{Q}_{xz}}\underbrace{\sqrt{T}\left(\frac{1}{T}\bv{Z}'\boldsymbol\varepsilon\right)}_{\overset{d}{\rightarrow} \mathcal{N}(0,S)},
-\end{eqnarray*}
-where $\bv{S}$ is the long-run variance of $\bv{z}_t\varepsilon_t$.^[That is the sum of the covariance matrices of $\bv{z}_t\varepsilon_t$, for orders from $-\infty$ to $+\infty$.] The asymptotic covariance matrix of $\sqrt{T}\bv{b}_{iv}$ is $\bv{Q}_{xz} \bv{S} \bv{Q}_{xz}'$. Therefore, the covariance matrix of $\bv{b}_{iv}$ can be approximated by $\frac{1}{T}Q(\bv{X},\bv{Z})\hat{\bv{S}}Q(\bv{X},\bv{Z})'$ where $\hat{\bv{S}}$ is the Newey-West estimator of $\bv{S}$.^[That is: $\hat{\bv{S}}=\hat\gamma_0 + 2 \sum_{\nu=1}^{q}\left(1-\frac{\nu}{q+1}\right) \hat\gamma_\nu$, where the $\hat\gamma_j$'s are sample auto-covariances of $\bv{z}_t\varepsilon_t$, see @Newey_West_1987]
+Lead-lag exogeneity is substantive. A dated announcement does not alone rule out news about future structural shocks or correlation with earlier shocks. Controls can help only if the corresponding **residualized** instrument and treatment satisfy the required moments and relevance. A finite number of lags of $y_t$ does not automatically span all past shocks; imposing that recovery can reintroduce invertibility restrictions. When past proxy values explain the proxy's predictable component, their lags may be useful controls, but validity must still be argued for the resulting residualized instrument.
 
+The next example uses four lags of both outcomes and proxy. It illustrates LP-IV conditional on those moment assumptions, with a unit contemporaneous effect on `GS1` (one percentage point). HAC bands are pointwise; they do not establish proxy validity or provide weak-instrument-robust inference. Compare the first-stage relevance statistic as a diagnostic, rather than interpreting a response plot as evidence of a valid instrument.
 
-Assumption (IV.iii) is usually not restrictive for $h>0$ ($z_t$ is usually not affected by future shocks). By contrast, it may be restrictive for $h<0$. This can be solved by adding controls in Regression \@ref(eq:regIV1). These controls should span the space of $\{\eta_{t-1},\eta_{t-2},\dots\}$.
+```{r lpiv-relevance,results='asis'}
+lags.iv <- 4
+iv.dates <- (lags.iv+1):nrow(Y)
+controls.iv <- cbind(1,do.call(cbind,lapply(1:lags.iv,function(j)
+  cbind(Y[iv.dates-j,,drop=FALSE],Z[iv.dates-j,,drop=FALSE]))))
+x.iv <- lm.fit(controls.iv,Y[iv.dates,1])$residuals
+z.iv <- lm.fit(controls.iv,Z[iv.dates,1])$residuals
+first.stage <- lm(x.iv~z.iv)
+cat(sprintf("First-stage conventional F statistic: %.2f. This diagnostic uses an i.i.d. reference and is not a validity test.\n",
+            unname(summary(first.stage)$fstatistic[1])))
+```
 
-If $z_t$ is  suspected to be correlated to past values of $\eta_{1,t}$ but not to the $\eta_{j,t}$'s, $j>1$, then one can add lags of $z_t$ as controls (method e.g. advocated by Ramey, 2016, p.108, considering the instrument by @Gertler_Karadi_2015).
+In this sample the displayed F statistic is below one. The proxy explains very little of the residualized policy variable, so the usual strong-instrument normal approximation is not credible. Treat the following plot as a diagnostic calculation; its sign and size should not be read as precise estimates of monetary-policy effects. Credible empirical inference would require an appropriate weak-instrument-robust procedure and a separate defense of exclusion.
 
-In the general case, one can use lags of $y_t$ as controls. Note that, even if (IV.iii) holds, adding controls may reduce the variance of the regression error.
-
-<!-- As noted by @Stock_Watson_2018, the relevant variance is the long-run variance of the instrument-times-error term. They also recommend (p.926) using leads and lags of $z_t$ to improve efficiency. -->
-
-
-
-
-```{r essaiIV, warning=FALSE,message=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Reponses to a monetary-policy shock, LP-IV approach.",eval=FALSE}
+```{r essaiIV, warning=FALSE,message=FALSE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Empirical LP-IV calculation with a weak proxy. Conventional 90% HAC bands do not provide reliable weak-instrument inference."}
 res.LP.IV <- make.LPIV.irf(Y,Z,
                            nb.periods.IRF = 20,
                            nb.lags.Y.4.control=4,
@@ -322,3 +350,45 @@ res.LP.IV <- make.LPIV.irf(Y,Z,
                            confidence.interval = 0.90)
 ```
 
+
+
+### Controlled example: a known shock and a strong proxy
+
+A simulation makes the identification assumptions transparent. Let
+$$
+y_t=\begin{pmatrix}.5&.1\\.1&.6\end{pmatrix}y_{t-1}
++\begin{pmatrix}1&.3\\.7&1\end{pmatrix}\eta_t,
+\qquad z_t=\eta_{1,t}+.6\xi_t,
+$$
+with mutually independent i.i.d. standard normal components of $\eta_t$ and $\xi_t$. The VAR is stable; the proxy is relevant and orthogonal to all other shocks at every lead and lag by construction. The impact on the first variable is one, so its unit-effect responses are $\Phi^hB_1$. A discarded initialization segment approximates the stationary experiment.
+
+```{r lpiv-known-shock,fig.width=8,fig.height=4.2,fig.cap="Controlled LP-IV example: estimated responses (black), true responses (blue dashed) and conventional pointwise 90 percent HAC bands (grey). Here proxy validity and strong relevance follow from the constructed experiment.",message=FALSE}
+Phi.true <- list(matrix(c(.5,.1,.1,.6),2))
+B.true <- matrix(c(1,.7,.3,1),2)
+eta.true <- matrix(rnorm(600*2),600,2)
+z.true <- eta.true[,1]+.6*rnorm(600)
+y.true <- simul.VAR(c(0,0),Phi.true,B.true,nb.sim=600,
+  y0.star=c(0,0),eta=eta.true)
+keep.true <- 201:600
+y.true <- y.true[keep.true,]
+z.true <- matrix(z.true[keep.true],ncol=1)
+colnames(y.true) <- c("Policy variable","Outcome")
+fit.true <- make.LPIV.irf(y.true,z.true,nb.periods.IRF=12,
+  nb.lags.Y.4.control=1,nb.lags.Z.4.control=1,indic.plot=0)
+irf.true <- simul.VAR(c(0,0),Phi.true,B.true,nb.sim=13,
+  y0.star=c(0,0),indic.IRF=1,u.shock=c(1,0))
+stopifnot(abs(fit.true$IRFs[1,1]-1)<1e-10)
+par(mfrow=c(1,2),mar=c(4,4,3,1))
+for(i in 1:2) {
+  low <- fit.true$IRFs[,i]-qnorm(.95)*fit.true$all.stdv.IRFs[,i]
+  high <- fit.true$IRFs[,i]+qnorm(.95)*fit.true$all.stdv.IRFs[,i]
+  plot(0:12,fit.true$IRFs[,i],type="l",lwd=2,
+    ylim=range(low,high,irf.true[,i]),xlab="Horizon",
+    ylab="Response",main=colnames(y.true)[i])
+  lines(0:12,low,col="grey45");lines(0:12,high,col="grey45")
+  lines(0:12,irf.true[,i],col="blue",lty=2,lwd=2)
+  abline(h=0,col="grey")
+}
+```
+
+The true curve is known in this experiment; it is not a fit used to label an unknown economic shock. Pointwise bands describe repeated-sample uncertainty under these maintained assumptions and do not guarantee simultaneous coverage of the whole path.

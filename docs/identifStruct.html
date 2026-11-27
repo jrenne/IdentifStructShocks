@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-26" />
+<meta name="date" content="2026-11-27" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -231,6 +231,7 @@ div.csl-indent {
 <li class="chapter" data-level="8.3.1" data-path="Projections.html"><a href="Projections.html#instruments-proxies-for-structural-shocks"><i class="fa fa-check"></i><b>8.3.1</b> Instruments (proxies for structural shocks)</a></li>
 <li class="chapter" data-level="8.3.2" data-path="Projections.html"><a href="Projections.html#SVARIVa"><i class="fa fa-check"></i><b>8.3.2</b> Situation B.1: SVAR-IV approach</a></li>
 <li class="chapter" data-level="8.3.3" data-path="Projections.html"><a href="Projections.html#LPIVa"><i class="fa fa-check"></i><b>8.3.3</b> Situation B.2: LP-IV</a></li>
+<li class="chapter" data-level="8.3.4" data-path="Projections.html"><a href="Projections.html#controlled-example-a-known-shock-and-a-strong-proxy"><i class="fa fa-check"></i><b>8.3.4</b> Controlled example: a known shock and a strong proxy</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="9" data-path="PanelVARs.html"><a href="PanelVARs.html"><i class="fa fa-check"></i><b>9</b> Panel VARs</a>
@@ -281,7 +282,7 @@ div.csl-indent {
 <h1><span class="header-section-number">Chapter 2</span> Identification problem and standard identification techniques<a href="identifStruct.html#identifStruct" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="IdentifPbm" class="section level2 hasAnchor" number="2.1">
 <h2><span class="header-section-number">2.1</span> The identification problem<a href="identifStruct.html#IdentifPbm" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>In Section <a href="basics.html#estimVAR">1.4</a>, we have seen how to estimate <span class="math inline">\(\mathbb{V}ar(\varepsilon_t) =\Omega\)</span> and the <span class="math inline">\(\Phi_k\)</span> matrices in the context of a VAR model. But the IRFs are functions of <span class="math inline">\(B\)</span> and of the <span class="math inline">\(\Phi_k\)</span>’s, not of <span class="math inline">\(\Omega\)</span> the <span class="math inline">\(\Phi_k\)</span>’s (see Section <a href="basics.html#IRFSVARMA">1.2</a>). We have <span class="math inline">\(\Omega = BB&#39;\)</span>, which provides some restrictions on the components of <span class="math inline">\(B\)</span>, but this is not sufficient to fully identify <span class="math inline">\(B\)</span>. Indeed, seen a system of equations whose unknowns are the <span class="math inline">\(b_{i,j}\)</span>’s (components of <span class="math inline">\(B\)</span>), the system <span class="math inline">\(\Omega = BB&#39;\)</span> contains only <span class="math inline">\(n(n+1)/2\)</span> linearly independent equations. For instance, for <span class="math inline">\(n=2\)</span>:
+<p>In Section <a href="basics.html#estimVAR">1.4</a>, we have seen how to estimate <span class="math inline">\(\mathbb{V}ar(\varepsilon_t) =\Omega\)</span> and the <span class="math inline">\(\Phi_k\)</span> matrices in the context of a VAR model. But the IRFs are functions of <span class="math inline">\(B\)</span> and of the <span class="math inline">\(\Phi_k\)</span>’s, not of <span class="math inline">\(\Omega\)</span> the <span class="math inline">\(\Phi_k\)</span>’s (see Section <a href="basics.html#IRFSVARMA">1.2</a>). We have <span class="math inline">\(\Omega = BB&#39;\)</span>, which provides some restrictions on the components of <span class="math inline">\(B\)</span>, but this is not sufficient to fully identify <span class="math inline">\(B\)</span>. Indeed, seen a system of equations whose unknowns are the <span class="math inline">\(b_{i,j}\)</span>’s (components of <span class="math inline">\(B\)</span>), the symmetric covariance matrix <span class="math inline">\(\Omega=BB\prime\)</span> supplies <span class="math inline">\(n(n+1)/2\)</span> distinct equations. Their nonlinearity means that counting equations is not a sufficient identification proof. For instance, for <span class="math inline">\(n=2\)</span>:
 <span class="math display">\[\begin{eqnarray*}
 &amp;&amp;\left[
 \begin{array}{cc}
@@ -311,7 +312,7 @@ b_{11}^2+b_{12}^2 &amp; {\color{red}b_{11}b_{21}+b_{12}b_{22}} \\
 \end{array}
 \right].
 \end{eqnarray*}\]</span></p>
-<p>We then have 3 linearly independent equations but 4 unknowns. Therefore, <span class="math inline">\(B\)</span> is not identified based on second-order moments. Additional restrictions are required to identify <span class="math inline">\(B\)</span>. This section covers two standard identification schemes: <strong>short-run</strong> and <strong>long-run</strong> restrictions.</p>
+<p>We then have 3 distinct nonlinear equations but 4 unknowns. Therefore, <span class="math inline">\(B\)</span> is not identified based on second-order moments. Additional restrictions are required to identify <span class="math inline">\(B\)</span>. This section covers two standard identification schemes: <strong>short-run</strong> and <strong>long-run</strong> restrictions.</p>
 <ol style="list-style-type: decimal">
 <li>A <strong>short-run restriction (SRR)</strong> prevents a structural shock from affecting an endogenous variable contemporaneously.</li>
 </ol>
@@ -331,12 +332,12 @@ b_{11}^2+b_{12}^2 &amp; {\color{red}b_{11}b_{21}+b_{12}b_{22}} \\
 </div>
 <div id="a-stylized-example-motivating-short-run-restrictions" class="section level2 hasAnchor" number="2.2">
 <h2><span class="header-section-number">2.2</span> A stylized example motivating short-run restrictions<a href="identifStruct.html#a-stylized-example-motivating-short-run-restrictions" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Let us consider a simple example that could motivate short-run restrictions. Consider the following stylized macro model:
+<p>Consider an explicitly backward-looking example. Lagged inflation proxies expected inflation in the IS relation, and the policy rule reacts to current inflation. This specification makes the recursive impact restrictions transparent:
 <span class="math display" id="eq:systemI">\[\begin{equation}
 \begin{array}{clll}
-g_{t}&amp;=&amp; \bar{g}-\lambda(i_{t-1}-\mathbb{E}_{t-1}\pi_{t})+ \underbrace{{\color{blue}\sigma_d \eta_{d,t}}}_{\mbox{demand shock}}&amp; (\mbox{IS curve})\\
+g_{t}&amp;=&amp; \bar{g}-\lambda(i_{t-1}-\pi_{t-1})+ \underbrace{{\color{blue}\sigma_d \eta_{d,t}}}_{\mbox{demand shock}}&amp; (\mbox{IS curve})\\
 \Delta \pi_{t} &amp; = &amp; \beta (g_{t} - \bar{g})+ \underbrace{{\color{blue}\sigma_{\pi} \eta_{\pi,t}}}_{\mbox{cost push shock}} &amp; (\mbox{Phillips curve})\\
-i_{t} &amp; = &amp; \rho i_{t-1} + \left[ \gamma_\pi \mathbb{E}_{t}\pi_{t+1}  + \gamma_g (g_{t} - \bar{g}) \right]\\
+i_{t} &amp; = &amp; \rho i_{t-1} + \left[ \gamma_\pi \pi_t  + \gamma_g (g_{t} - \bar{g}) \right]\\
 &amp;&amp; \qquad \qquad+\underbrace{{\color{blue}\sigma_{mp} \eta_{mp,t}}}_{\mbox{Mon. Pol. shock}} &amp; (\mbox{Taylor rule}),
 \end{array}\tag{2.1}
 \end{equation}\]</span>
@@ -365,11 +366,11 @@ g_t\\
 \pi_t\\
 i_t
 \end{array}\right]
-= \Phi(L)
+= c+\Phi_1
 \left[\begin{array}{c}
 g_{t-1}\\
 \pi_{t-1}\\
-i_{t-1} +
+i_{t-1}
 \end{array}\right] +\underbrace{\underbrace{
 \left[
 \begin{array}{ccc}
@@ -379,7 +380,7 @@ i_{t-1} +
 \end{array}
 \right]}_{=B} \eta_t.}_{=\varepsilon_t}\tag{2.3}
 \end{equation}\]</span></p>
-<p>This is the <strong>reduced-form</strong> of the model. This representation suggests three additional restrictions on the entries of <span class="math inline">\(B\)</span>; the latter matrix is therefore identified as soon as <span class="math inline">\(\Omega = BB&#39;\)</span> is known (up to the signs of its columns).</p>
+<p>The constant vector <span class="math inline">\(c\)</span> and lag coefficients depend on the structural parameters; the plus sign separates the lag vector and current innovations. A forward-looking expectations model would require solving its expectations and equilibrium conditions before claiming a finite VAR representation. This is the <strong>reduced form</strong> of the backward-looking example. This representation suggests three additional restrictions on the entries of <span class="math inline">\(B\)</span>; the latter matrix is therefore identified as soon as <span class="math inline">\(\Omega = BB&#39;\)</span> is known (up to the signs of its columns).</p>
 </div>
 <div id="Cholesky" class="section level2 hasAnchor" number="2.3">
 <h2><span class="header-section-number">2.3</span> Cholesky: a specific short-run-restriction situation<a href="identifStruct.html#Cholesky" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -396,11 +397,11 @@ i_{t-1} +
 <li>that column <span class="math inline">\(n_1\)</span> of <span class="math inline">\(B\)</span> has only 1 non-zero entry (this is the <span class="math inline">\(n_1^{th}\)</span> entry),</li>
 <li>that column <span class="math inline">\(n_2\)</span> of <span class="math inline">\(B\)</span> has 2 non-zero entries (the <span class="math inline">\(n_1^{th}\)</span> and the <span class="math inline">\(n_2^{th}\)</span> ones), etc.</li>
 </ol>
-<p>Without loss of generality, we can set <span class="math inline">\(n_1=n\)</span>, <span class="math inline">\(n_2=n-1\)</span>, etc. In this context, matrix <span class="math inline">\(B\)</span> is lower triangular. The Cholesky decomposition of <span class="math inline">\(\Omega_{\varepsilon}\)</span> then provides an appropriate estimate of <span class="math inline">\(B\)</span>, since this matrix decomposition yields to a lower triangular matrix satisfying:
+<p>Without loss of generality, we can set <span class="math inline">\(n_1=n\)</span>, <span class="math inline">\(n_2=n-1\)</span>, etc. In this context, matrix <span class="math inline">\(B\)</span> is lower triangular. Reordering the variables and shocks consistently produces a lower-triangular system. For positive-definite <span class="math inline">\(\Omega\)</span>, its Cholesky factor with positive diagonal fixes the remaining column signs and provides an appropriate estimate of <span class="math inline">\(B\)</span>, since this matrix decomposition yields to a lower triangular matrix satisfying:
 <span class="math display">\[
 \Omega_\varepsilon = BB&#39;.
 \]</span></p>
-<p>For instance, <span class="citation">Dedola and Lippi (<a href="#ref-DEDOLA20051543">2005</a>)</span> estimate 5 structural VAR models for the US, the UK, Germany, France and Italy to analyse the monetary-policy transmission mechanisms. They estimate SVAR(5) models over the period 1975-1997. The shock-identification scheme is based on Cholesky decompositions, the ordering of the endogenous variables being: (1) the industrial production, (2) the consumer price index, (3) a commodity price index, (4) the short-term rate, (5) monetary aggregate and (6) the effective exchange rate (except for the US). This ordering implies that monetary policy (i.e., the short-term rate) reacts to the shocks affecting the first three variables but that the latter react to monetary policy shocks with a one-period lag only.</p>
+<p>For instance, <span class="citation">Dedola and Lippi (<a href="#ref-DEDOLA20051543">2005</a>)</span> estimate 5 structural VAR models for the US, the UK, Germany, France and Italy to analyse the monetary-policy transmission mechanisms. They estimate SVAR(5) models over the period 1975-1997. The shock-identification scheme is based on Cholesky decompositions, the ordering of the endogenous variables being: (1) the industrial production, (2) the consumer price index, (3) a commodity price index, (4) the short-term rate, (5) monetary aggregate and (6) the effective exchange rate (except for the US). This ordering implies that monetary policy (i.e., the short-term rate) reacts to the shocks affecting the first three variables but that the latter react to monetary policy shocks only from the next period onward.</p>
 <p>Consider again the small structural example discussed above, whose reduced-form VAR representation is given in Eq. <a href="identifStruct.html#eq:BBBB">(2.3)</a>. If we reorder the structural shocks as <span class="math inline">\(\eta_t = (\eta_{d,t},\eta_{\pi,t},\eta_{mp,t})&#39;\)</span> (the order being arbitrary), the impact matrix <span class="math inline">\(B\)</span> can be written as
 <span class="math display">\[
 B = \begin{bmatrix}
@@ -444,54 +445,54 @@ B_{FS} &amp; B_{Fr} &amp; B_{FF}
 where <span class="math inline">\(S\)</span>, <span class="math inline">\(r\)</span> and <span class="math inline">\(F\)</span> respectively correspond to <em>slow-moving variables</em>, the policy variable (short-term rate) and <em>fast-moving variables</em>. While <span class="math inline">\(\eta_{r,t}\)</span> is scalar, <span class="math inline">\(\boldsymbol\eta_{S,t}\)</span> and <span class="math inline">\(\boldsymbol\eta_{F,t}\)</span> may be vectors. The space spanned by <span class="math inline">\(\boldsymbol\varepsilon_{S,t}\)</span> is the same as that spanned by <span class="math inline">\(\boldsymbol\eta_{S,t}\)</span>. As a result, because <span class="math inline">\(\varepsilon_{r,t}\)</span> is a linear combination of <span class="math inline">\(\eta_{r,t}\)</span> and <span class="math inline">\(\boldsymbol\eta_{S,t}\)</span> (which are <span class="math inline">\(\perp\)</span>), it comes that the <span class="math inline">\(B_{rr}\eta_{r,t}\)</span>’s are the (population) residuals in the regression of <span class="math inline">\(\varepsilon_{r,t}\)</span> on <span class="math inline">\(\boldsymbol\varepsilon_{S,t}\)</span>. Because <span class="math inline">\(\mathbb{V}ar(\eta_{r,t})=1\)</span>, <span class="math inline">\(B_{rr}\)</span> is given by the square root of the variance of <span class="math inline">\(B_{rr}\eta_{r,t}\)</span>. <span class="math inline">\(B_{F,r}\)</span> is finally obtained by regressing the components of <span class="math inline">\(\boldsymbol\varepsilon_{F,t}\)</span> on the estimates of <span class="math inline">\(\eta_{r,t}\)</span>.</p>
 <p>A critical observation is that all matrices <span class="math inline">\(B\)</span> with the block form in Eq. (<a href="identifStruct.html#eq:BCEE">(2.4)</a>) (with <span class="math inline">\(B_{rr}&gt;0\)</span>) and satisfying <span class="math inline">\(\Omega=BB&#39;\)</span> share the same intermediate column (that is, the same <span class="math inline">\(B_{rr}\)</span> and <span class="math inline">\(B_{Fr}\)</span>). One such <span class="math inline">\(B\)</span> is obtained directly from the Cholesky decomposition of <span class="math inline">\(\Omega=BB&#39;\)</span>.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="identifStruct.html#cb48-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
-<span id="cb48-2"><a href="identifStruct.html#cb48-2" tabindex="-1"></a><span class="fu">library</span>(vars)</span>
-<span id="cb48-3"><a href="identifStruct.html#cb48-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
-<span id="cb48-4"><a href="identifStruct.html#cb48-4" tabindex="-1"></a><span class="co"># Select sample period:</span></span>
-<span id="cb48-5"><a href="identifStruct.html#cb48-5" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span>;Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
-<span id="cb48-6"><a href="identifStruct.html#cb48-6" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
-<span id="cb48-7"><a href="identifStruct.html#cb48-7" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
-<span id="cb48-8"><a href="identifStruct.html#cb48-8" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
-<span id="cb48-9"><a href="identifStruct.html#cb48-9" tabindex="-1"></a>considered.variables <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
-<span id="cb48-10"><a href="identifStruct.html#cb48-10" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
-<span id="cb48-11"><a href="identifStruct.html#cb48-11" tabindex="-1"></a>res.svar.ordering <span class="ot">&lt;-</span> <span class="fu">svar.ordering</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
-<span id="cb48-12"><a href="identifStruct.html#cb48-12" tabindex="-1"></a>                                   <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
-<span id="cb48-13"><a href="identifStruct.html#cb48-13" tabindex="-1"></a>                                   <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
-<span id="cb48-14"><a href="identifStruct.html#cb48-14" tabindex="-1"></a>                                   <span class="at">inference =</span> <span class="dv">1</span>,</span>
-<span id="cb48-15"><a href="identifStruct.html#cb48-15" tabindex="-1"></a>                                   <span class="at">nb.draws =</span> <span class="dv">100</span>,                  </span>
-<span id="cb48-16"><a href="identifStruct.html#cb48-16" tabindex="-1"></a>                                   <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
-<span id="cb48-17"><a href="identifStruct.html#cb48-17" tabindex="-1"></a>                                   <span class="at">indic.plot =</span> <span class="dv">1</span> <span class="co"># Plots are displayed if = 1.</span></span>
-<span id="cb48-18"><a href="identifStruct.html#cb48-18" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb47"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb47-1"><a href="identifStruct.html#cb47-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
+<span id="cb47-2"><a href="identifStruct.html#cb47-2" tabindex="-1"></a><span class="fu">library</span>(vars)</span>
+<span id="cb47-3"><a href="identifStruct.html#cb47-3" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
+<span id="cb47-4"><a href="identifStruct.html#cb47-4" tabindex="-1"></a><span class="co"># Select sample period:</span></span>
+<span id="cb47-5"><a href="identifStruct.html#cb47-5" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span>;Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
+<span id="cb47-6"><a href="identifStruct.html#cb47-6" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
+<span id="cb47-7"><a href="identifStruct.html#cb47-7" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
+<span id="cb47-8"><a href="identifStruct.html#cb47-8" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
+<span id="cb47-9"><a href="identifStruct.html#cb47-9" tabindex="-1"></a>considered.variables <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
+<span id="cb47-10"><a href="identifStruct.html#cb47-10" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
+<span id="cb47-11"><a href="identifStruct.html#cb47-11" tabindex="-1"></a>res.svar.ordering <span class="ot">&lt;-</span> <span class="fu">svar.ordering</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
+<span id="cb47-12"><a href="identifStruct.html#cb47-12" tabindex="-1"></a>                                   <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
+<span id="cb47-13"><a href="identifStruct.html#cb47-13" tabindex="-1"></a>                                   <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
+<span id="cb47-14"><a href="identifStruct.html#cb47-14" tabindex="-1"></a>                                   <span class="at">inference =</span> <span class="dv">1</span>,</span>
+<span id="cb47-15"><a href="identifStruct.html#cb47-15" tabindex="-1"></a>                                   <span class="at">nb.draws =</span> <span class="dv">100</span>,                  </span>
+<span id="cb47-16"><a href="identifStruct.html#cb47-16" tabindex="-1"></a>                                   <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
+<span id="cb47-17"><a href="identifStruct.html#cb47-17" tabindex="-1"></a>                                   <span class="at">indic.plot =</span> <span class="dv">1</span> <span class="co"># Plots are displayed if = 1.</span></span>
+<span id="cb47-18"><a href="identifStruct.html#cb47-18" tabindex="-1"></a>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:CEE"></span>
-<img src="IdentifStructShocks_files/figure-html/CEE-1.png" alt="Response to a monetary-policy shock. Identification approach of Christiano, Eichenbaum and Evans (1996). Confidence intervals are obtained by boostrapping the estimated VAR model (see inference section)." width="95%" />
+<img src="IdentifStructShocks_files/figure-html/CEE-1.png" alt="Response to a monetary-policy shock. Identification approach of Christiano, Eichenbaum and Evans (1996). Confidence intervals are obtained by bootstrapping the estimated VAR model (see inference section)." width="95%" />
 <p class="caption">
-Figure 2.1: Response to a monetary-policy shock. Identification approach of Christiano, Eichenbaum and Evans (1996). Confidence intervals are obtained by boostrapping the estimated VAR model (see inference section).
+Figure 2.1: Response to a monetary-policy shock. Identification approach of Christiano, Eichenbaum and Evans (1996). Confidence intervals are obtained by bootstrapping the estimated VAR model (see inference section).
 </p>
 </div>
 </div>
 <div id="LRrestr" class="section level2 hasAnchor" number="2.5">
 <h2><span class="header-section-number">2.5</span> Long-run restrictions<a href="identifStruct.html#LRrestr" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Let us now turn to <strong>long-run restrictions</strong>. Such a restriction concerns the long-run influence of a shock on an endogenous variable. Let us consider for instance a structural shock that is assumed to have no “long-run influence” on GDP. How to express this? The long-run change in GDP can be expressed as <span class="math inline">\(GDP_{t+h} - GDP_t\)</span>, with <span class="math inline">\(h\)</span> large. Note further that:
+<p>Let us now turn to <strong>long-run restrictions</strong>. Such a restriction concerns the long-run influence of a shock on an endogenous variable. Let us consider for instance a structural shock that is assumed to have no “long-run influence” on GDP. How to express this? The long-run change in GDP can be expressed as <span class="math inline">\(GDP_{t+h} - GDP_t\)</span>, with <span class="math inline">\(h\)</span> large, but the correct baseline for a date-<span class="math inline">\(t\)</span> shock is <span class="math inline">\(GDP_{t-1}\)</span>, before its impact. Thus:
 <span class="math display">\[
-GDP_{t+h} - GDP_t = \Delta GDP_{t+h} +\Delta GDP_{t+h-1} + \dots + \Delta GDP_{t+1}.
+GDP_{t+h}-GDP_{t-1}=\sum_{k=0}^h\Delta GDP_{t+k}.
 \]</span>
 Hence, the fact that a given structural shock (<span class="math inline">\(\eta_{i,t}\)</span>, say) has no long-run influence on GDP means that
 <span class="math display">\[
-\lim_{h\rightarrow\infty}\frac{\partial GDP_{t+h}}{\partial \eta_{i,t}} = \lim_{h\rightarrow\infty} \frac{\partial}{\partial \eta_{i,t}}\left(\sum_{k=1}^h \Delta  GDP_{t+k}\right)= 0.
+\lim_{h\rightarrow\infty}\frac{\partial GDP_{t+h}}{\partial \eta_{i,t}} = \lim_{h\rightarrow\infty} \frac{\partial}{\partial \eta_{i,t}}\left(\sum_{k=0}^h \Delta GDP_{t+k}\right)= 0.
 \]</span></p>
 <p>As shown in the following sections, this long-run effect can be formulated as a function of <span class="math inline">\(B\)</span> and of the matrices <span class="math inline">\(\Phi_i\)</span> when <span class="math inline">\(y_t\)</span> (including <span class="math inline">\(\Delta GDP_t\)</span>) follows a VAR process.</p>
 <div id="the-var1-case" class="section level3 hasAnchor" number="2.5.1">
 <h3><span class="header-section-number">2.5.1</span> The VAR(1) case<a href="identifStruct.html#the-var1-case" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p>Let us start with the VAR(1) case. We have:
+<p>Assume a stable causal VAR, with the variables in the VAR stationary. The same cumulative-response argument applies to log output if its first difference is included. For VAR(1):
 <span class="math display">\[\begin{eqnarray*}
 y_{t} &amp;=&amp; c+\Phi y_{t-1}+\varepsilon_{t}\\
 &amp; = &amp; c+\varepsilon_{t}+\Phi(c+\varepsilon_{t-1})+\ldots+\Phi^{k}(c+\varepsilon_{t-k})+\ldots \\
 &amp; = &amp; \mu +\varepsilon_{t}+\Phi\varepsilon_{t-1}+\ldots+\Phi^{k}\varepsilon_{t-k}+\ldots \\
 &amp; = &amp; \mu +B\eta_{t}+\Phi B\eta_{t-1}+\ldots+\Phi^{k}B\eta_{t-k}+\ldots,
 \end{eqnarray*}\]</span>
-which is the Wold representation of <span class="math inline">\(y_t\)</span>.</p>
-<p>The sequence of shocks <span class="math inline">\(\{\eta_t\}\)</span> determines the sequence <span class="math inline">\(\{y_t\}\)</span>. What if <span class="math inline">\(\{\eta_t\}\)</span> is replaced with <span class="math inline">\(\{\tilde{\eta}_t\}\)</span>, where <span class="math inline">\(\tilde{\eta}_t=\eta_t\)</span> if <span class="math inline">\(t \ne s\)</span> and <span class="math inline">\(\tilde{\eta}_s=\eta_s + \gamma\)</span>? Assume <span class="math inline">\(\{\tilde{y}_t\}\)</span> is the associated “perturbated” sequence. We have <span class="math inline">\(\tilde{y}_t = y_t\)</span> if <span class="math inline">\(t&lt;s\)</span>. For <span class="math inline">\(t \ge s\)</span>, the Wold decomposition of <span class="math inline">\(\{\tilde{y}_t\}\)</span> implies:
+which is a structural rotation of the Wold innovation representation of this stable VAR.</p>
+<p>The sequence of shocks <span class="math inline">\(\{\eta_t\}\)</span> determines the sequence <span class="math inline">\(\{y_t\}\)</span>. What if <span class="math inline">\(\{\eta_t\}\)</span> is replaced with <span class="math inline">\(\{\tilde{\eta}_t\}\)</span>, where <span class="math inline">\(\tilde{\eta}_t=\eta_t\)</span> if <span class="math inline">\(t \ne s\)</span> and <span class="math inline">\(\tilde{\eta}_s=\eta_s + \gamma\)</span>? Assume <span class="math inline">\(\{\tilde{y}_t\}\)</span> is the associated “perturbed” sequence. We have <span class="math inline">\(\tilde{y}_t = y_t\)</span> if <span class="math inline">\(t&lt;s\)</span>. For <span class="math inline">\(t \ge s\)</span>, the Wold decomposition of <span class="math inline">\(\{\tilde{y}_t\}\)</span> implies:
 <span class="math display">\[
 \tilde{y}_t = y_t + \Phi^{t-s} B \gamma.
 \]</span>
@@ -514,7 +515,7 @@ which is the first column of the <span class="math inline">\(n \times n\)</span>
 \Theta_{ij}=0,
 \]</span>
 where <span class="math inline">\(\Theta_{ij}\)</span> is the element <span class="math inline">\((i,j)\)</span> of <span class="math inline">\(\Theta\)</span>.</p>
-<p>If <span class="math inline">\(n(n-1)/2\)</span> restrictions of this type can be made, then <span class="math inline">\(B\)</span> is identified. In particular, in the case case where <span class="math inline">\(\Theta\)</span> is lower-triangular, the problem admits an analytical solution. Indeed, let <span class="math inline">\(J = (I - \Phi)^{-1}\)</span> (assumed to be invertible). We want <span class="math inline">\(\Theta = JB\)</span> to be lower triangular and <span class="math inline">\(\Omega = BB&#39;\)</span>. Since <span class="math inline">\(B = J^{-1} \Theta\)</span>, we have
+<p>The count <span class="math inline">\(n(n-1)/2\)</span> is necessary for a generic exactly identified rotation, but is not sufficient by itself: the restrictions must have adequate rank and deliver uniqueness up to specified column signs. In particular, in the case where <span class="math inline">\(\Theta\)</span> is lower-triangular, the problem admits an analytical solution. Indeed, let <span class="math inline">\(J = (I - \Phi)^{-1}\)</span> (assumed to be invertible). We want <span class="math inline">\(\Theta = JB\)</span> to be lower triangular and <span class="math inline">\(\Omega = BB&#39;\)</span>. Since <span class="math inline">\(B = J^{-1} \Theta\)</span>, we have
 <span class="math display">\[
 \Omega = BB&#39; = J^{-1} \Theta \Theta&#39; (J^{-1})&#39; \;\Rightarrow\; J\Omega J&#39; = \Theta \Theta&#39;.
 \]</span>
@@ -544,21 +545,9 @@ y_{t-1}^{*}+
 \end{equation}\]</span>
 where matrices <span class="math inline">\(\Phi\)</span> and <span class="math inline">\(\Omega^*:= \mathbb{V}ar(\varepsilon_t^*)\)</span> are of dimension <span class="math inline">\(np \times np\)</span>. Matrix <span class="math inline">\(\Phi\)</span> had been introduced in Eq. <a href="basics.html#eq:matrixPHI">(1.9)</a>, and
 <span class="math display">\[
-\Omega^* := \mathbb{V}ar(\varepsilon_t^*)=
-\left[\begin{array}{c}
-B \\
-0_{n \times n}  \\
-\vdots \\
-0_{n \times n}
-\end{array}\right]\left[\begin{array}{cccc}
-B &amp; 0_{n \times n} &amp; \dots &amp; 0_{n \times n}
-\end{array}\right]
-= \left[\begin{array}{cccc}
-\Omega &amp; 0_{n \times n} &amp; \dots &amp; 0_{n \times n} \\
-0_{n \times n} &amp; 0_{n \times n} \\
-\vdots &amp;&amp;\ddots\\
-0_{n \times n} &amp; \dots &amp;&amp;0_{n \times n}
-\end{array}\right].
+\Omega^*=B^*B^{*&#39;},\qquad
+B^*=\begin{pmatrix}B\\0_{n(p-1)\times n}\end{pmatrix},\qquad
+\Omega^*=\begin{pmatrix}\Omega&amp;0\\0&amp;0_{n(p-1)\times n(p-1)}\end{pmatrix}.
 \]</span>
 In that context, the long-run effect on <span class="math inline">\(y_t^*+y_{t+1}^*+y_{t+2}^*+\dots\)</span> of a change in <span class="math inline">\(\eta_t\)</span> by <span class="math inline">\(\gamma\)</span> (that happens on date <span class="math inline">\(t\)</span>) is given by:
 <span class="math display">\[
@@ -569,8 +558,8 @@ B \\
 0_{n \times n}
 \end{array}\right]\gamma.
 \]</span>
-In particular, the cumulated effect of this shock on <span class="math inline">\(y_t\)</span> (and not <span class="math inline">\(y_t^*\)</span> anymore) is <span class="math inline">\(J B \gamma\)</span>, where <span class="math inline">\(J\)</span> is the upper-left <span class="math inline">\(n \times n\)</span> submatrix of <span class="math inline">\((I - \Phi)^{-1}\)</span>. Let us denote the matrix <span class="math inline">\(J B\)</span> by <span class="math inline">\(\Theta\)</span>. With these notations, the long-run restriction: <em>the <span class="math inline">\(j^{th}\)</span> structural shock has no cumulative impact on the <span class="math inline">\(i^{th}\)</span> endogenous variable</em> is equivalent to the fact that the component <span class="math inline">\((i,j)\)</span> of <span class="math inline">\(\Theta\)</span> is equal to zero.</p>
-<p>If <span class="math inline">\(n(n-1)/2\)</span> restrictions of this type can be made, then <span class="math inline">\(B\)</span> is identified. In particular, in the case where <span class="math inline">\(\Theta\)</span> is lower triangular, the problem admits an analytical solution. Using <span class="math inline">\(B = J^{-1} \Theta\)</span>, we get
+In particular, the cumulated effect of this shock on <span class="math inline">\(y_t\)</span> (and not <span class="math inline">\(y_t^*\)</span> anymore) is <span class="math inline">\(J B \gamma\)</span>, where <span class="math inline">\(J\)</span> is the upper-left <span class="math inline">\(n \times n\)</span> submatrix of <span class="math inline">\((I - \Phi)^{-1}\)</span>. The equivalent identity is <span class="math inline">\(J=(I-\sum_{j=1}^p\Phi_j)^{-1}\)</span>. Let us denote <span class="math inline">\(JB\)</span> by <span class="math inline">\(\Theta\)</span>. With these notations, the long-run restriction: <em>the <span class="math inline">\(j^{th}\)</span> structural shock has no cumulative impact on the <span class="math inline">\(i^{th}\)</span> endogenous variable</em> is equivalent to the fact that the component <span class="math inline">\((i,j)\)</span> of <span class="math inline">\(\Theta\)</span> is equal to zero.</p>
+<p>The count <span class="math inline">\(n(n-1)/2\)</span> is necessary for a generic exactly identified rotation, but is not sufficient by itself: the restrictions must have adequate rank and deliver uniqueness up to specified column signs. In particular, in the case where <span class="math inline">\(\Theta\)</span> is lower triangular, the problem admits an analytical solution. Using <span class="math inline">\(B = J^{-1} \Theta\)</span>, we get
 <span class="math display">\[
 \Omega = B B&#39; = J^{-1} \Theta \Theta&#39; (J^{-1})&#39; \;\Rightarrow\; J \Omega J&#39; = \Theta \Theta&#39;.
 \]</span>
@@ -578,16 +567,16 @@ Since <span class="math inline">\(\Omega\)</span> is positive definite, <span cl
 </div>
 <div id="blanchard-and-quah-1989" class="section level3 hasAnchor" number="2.5.3">
 <h3><span class="header-section-number">2.5.3</span> Blanchard and Quah (1989)<a href="identifStruct.html#blanchard-and-quah-1989" class="anchor-section" aria-label="Anchor link to header"></a></h3>
-<p><span class="citation">Blanchard and Quah (<a href="#ref-Blanchard_Quah_1989">1989</a>)</span> have implemented such long-run restrictions in a small-scale VAR. Two variables are considered: GDP and unemployment. Consequently, the VAR is affected by two types of shocks. Specifically, authors want to identify <strong>supply shocks</strong> (that can have a permanent effect on output) and <strong>demand shocks</strong> (that cannot have a permanent effect on output).<a href="#fn7" class="footnote-ref" id="fnref7"><sup>7</sup></a></p>
+<p><span class="citation">Blanchard and Quah (<a href="#ref-Blanchard_Quah_1989">1989</a>)</span> have implemented such long-run restrictions in a small-scale VAR. The application considers real-GNP growth and unemployment. Consequently, the VAR is affected by two types of shocks. Specifically, authors want to identify <strong>supply shocks</strong> (that can have a permanent effect on output) and <strong>demand shocks</strong> (that cannot have a permanent effect on output).<a href="#fn5" class="footnote-ref" id="fnref5"><sup>5</sup></a></p>
 <p>The original dataset of <span class="citation">Blanchard and Quah (<a href="#ref-Blanchard_Quah_1989">1989</a>)</span> is quarterly and their VAR features eight lags. For this teaching application, <code>IdSS</code> provides an open reconstruction over 1948 Q2–1987 Q4 based on public BEA real-GNP and BLS unemployment series, transformed in the same spirit as the original variables.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="identifStruct.html#cb49-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
-<span id="cb49-2"><a href="identifStruct.html#cb49-2" tabindex="-1"></a><span class="fu">data</span>(BQ)</span>
-<span id="cb49-3"><a href="identifStruct.html#cb49-3" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
-<span id="cb49-4"><a href="identifStruct.html#cb49-4" tabindex="-1"></a><span class="fu">plot</span>(BQ<span class="sc">$</span>Date,BQ<span class="sc">$</span>Dgdp,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">main=</span><span class="st">&quot;(a) Quarterly real-GNP growth&quot;</span>,</span>
-<span id="cb49-5"><a href="identifStruct.html#cb49-5" tabindex="-1"></a>     <span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
-<span id="cb49-6"><a href="identifStruct.html#cb49-6" tabindex="-1"></a><span class="fu">plot</span>(BQ<span class="sc">$</span>Date,BQ<span class="sc">$</span>unemp,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>,<span class="dv">6</span>),<span class="at">main=</span><span class="st">&quot;(b) Unemployment-rate gap&quot;</span>,</span>
-<span id="cb49-7"><a href="identifStruct.html#cb49-7" tabindex="-1"></a>     <span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb48"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb48-1"><a href="identifStruct.html#cb48-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
+<span id="cb48-2"><a href="identifStruct.html#cb48-2" tabindex="-1"></a><span class="fu">data</span>(BQ)</span>
+<span id="cb48-3"><a href="identifStruct.html#cb48-3" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb48-4"><a href="identifStruct.html#cb48-4" tabindex="-1"></a><span class="fu">plot</span>(BQ<span class="sc">$</span>Date,BQ<span class="sc">$</span>Dgdp,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">main=</span><span class="st">&quot;(a) Quarterly real-GNP growth&quot;</span>,</span>
+<span id="cb48-5"><a href="identifStruct.html#cb48-5" tabindex="-1"></a>     <span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb48-6"><a href="identifStruct.html#cb48-6" tabindex="-1"></a><span class="fu">plot</span>(BQ<span class="sc">$</span>Date,BQ<span class="sc">$</span>unemp,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">3</span>,<span class="dv">6</span>),<span class="at">main=</span><span class="st">&quot;(b) Detrended unemployment&quot;</span>,</span>
+<span id="cb48-7"><a href="identifStruct.html#cb48-7" tabindex="-1"></a>     <span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:BQ1"></span>
 <img src="IdentifStructShocks_files/figure-html/BQ1-1.png" alt="Open reconstruction of the quarterly U.S. variables used in the Blanchard--Quah long-run-restriction example: (a) demeaned real-GNP log growth and (b) linearly detrended unemployment. Sample: 1948 Q2--1987 Q4. Sources: U.S. Bureau of Economic Analysis and Bureau of Labor Statistics via FRED." width="95%" />
@@ -597,138 +586,137 @@ Figure 2.2: Open reconstruction of the quarterly U.S. variables used in the Blan
 </div>
 <p>Estimate a reduced-form VAR(8) model:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="identifStruct.html#cb50-1" tabindex="-1"></a><span class="fu">library</span>(vars)</span>
-<span id="cb50-2"><a href="identifStruct.html#cb50-2" tabindex="-1"></a>y <span class="ot">&lt;-</span> BQ[,<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>]</span>
-<span id="cb50-3"><a href="identifStruct.html#cb50-3" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">dim</span>(y)[<span class="dv">2</span>]</span>
-<span id="cb50-4"><a href="identifStruct.html#cb50-4" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">8</span></span>
-<span id="cb50-5"><a href="identifStruct.html#cb50-5" tabindex="-1"></a>est.VAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(y,<span class="at">p=</span>p)</span>
-<span id="cb50-6"><a href="identifStruct.html#cb50-6" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">var</span>(<span class="fu">residuals</span>(est.VAR))</span></code></pre></div>
+<div class="sourceCode" id="cb49"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb49-1"><a href="identifStruct.html#cb49-1" tabindex="-1"></a><span class="fu">library</span>(vars)</span>
+<span id="cb49-2"><a href="identifStruct.html#cb49-2" tabindex="-1"></a>y <span class="ot">&lt;-</span> BQ[,<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>]</span>
+<span id="cb49-3"><a href="identifStruct.html#cb49-3" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">dim</span>(y)[<span class="dv">2</span>]</span>
+<span id="cb49-4"><a href="identifStruct.html#cb49-4" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">8</span></span>
+<span id="cb49-5"><a href="identifStruct.html#cb49-5" tabindex="-1"></a>est.VAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(y,<span class="at">p=</span>p)</span>
+<span id="cb49-6"><a href="identifStruct.html#cb49-6" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(<span class="fu">residuals</span>(est.VAR))<span class="sc">/</span><span class="fu">nrow</span>(<span class="fu">residuals</span>(est.VAR))</span></code></pre></div>
 </details>
 <p>Let us employ the approach described above:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb51"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb51-1"><a href="identifStruct.html#cb51-1" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(est.VAR)</span>
-<span id="cb51-2"><a href="identifStruct.html#cb51-2" tabindex="-1"></a>PHI <span class="ot">&lt;-</span> <span class="fu">make.PHI</span>(Phi)</span>
-<span id="cb51-3"><a href="identifStruct.html#cb51-3" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">diag</span>(n<span class="sc">*</span>p) <span class="sc">-</span> PHI</span>
-<span id="cb51-4"><a href="identifStruct.html#cb51-4" tabindex="-1"></a>J <span class="ot">&lt;-</span> <span class="fu">solve</span>(A)[<span class="dv">1</span><span class="sc">:</span>n,<span class="dv">1</span><span class="sc">:</span>n]</span>
-<span id="cb51-5"><a href="identifStruct.html#cb51-5" tabindex="-1"></a>Sigma <span class="ot">&lt;-</span> J <span class="sc">%*%</span> Omega <span class="sc">%*%</span> <span class="fu">t</span>(J)</span>
-<span id="cb51-6"><a href="identifStruct.html#cb51-6" tabindex="-1"></a>L <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Sigma))</span>
-<span id="cb51-7"><a href="identifStruct.html#cb51-7" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">solve</span>(J) <span class="sc">%*%</span> L</span>
-<span id="cb51-8"><a href="identifStruct.html#cb51-8" tabindex="-1"></a><span class="fu">print</span>(B)</span></code></pre></div>
+<div class="sourceCode" id="cb50"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb50-1"><a href="identifStruct.html#cb50-1" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(est.VAR)</span>
+<span id="cb50-2"><a href="identifStruct.html#cb50-2" tabindex="-1"></a>PHI <span class="ot">&lt;-</span> <span class="fu">make.PHI</span>(Phi)</span>
+<span id="cb50-3"><a href="identifStruct.html#cb50-3" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">diag</span>(n<span class="sc">*</span>p) <span class="sc">-</span> PHI</span>
+<span id="cb50-4"><a href="identifStruct.html#cb50-4" tabindex="-1"></a>J <span class="ot">&lt;-</span> <span class="fu">solve</span>(A)[<span class="dv">1</span><span class="sc">:</span>n,<span class="dv">1</span><span class="sc">:</span>n]</span>
+<span id="cb50-5"><a href="identifStruct.html#cb50-5" tabindex="-1"></a>Sigma <span class="ot">&lt;-</span> J <span class="sc">%*%</span> Omega <span class="sc">%*%</span> <span class="fu">t</span>(J)</span>
+<span id="cb50-6"><a href="identifStruct.html#cb50-6" tabindex="-1"></a>Theta.long <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Sigma))[,<span class="dv">2</span><span class="sc">:</span><span class="dv">1</span>]</span>
+<span id="cb50-7"><a href="identifStruct.html#cb50-7" tabindex="-1"></a>B.hat <span class="ot">&lt;-</span> <span class="fu">solve</span>(J,Theta.long)</span>
+<span id="cb50-8"><a href="identifStruct.html#cb50-8" tabindex="-1"></a><span class="cf">if</span> (B.hat[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">&lt;</span><span class="dv">0</span>) B.hat[,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="sc">-</span>B.hat[,<span class="dv">1</span>]</span>
+<span id="cb50-9"><a href="identifStruct.html#cb50-9" tabindex="-1"></a><span class="cf">if</span> ((J<span class="sc">%*%</span>B.hat)[<span class="dv">1</span>,<span class="dv">2</span>]<span class="sc">&lt;</span><span class="dv">0</span>) B.hat[,<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="sc">-</span>B.hat[,<span class="dv">2</span>]</span>
+<span id="cb50-10"><a href="identifStruct.html#cb50-10" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">Mod</span>(<span class="fu">eigen</span>(PHI)<span class="sc">$</span>values))<span class="sc">&lt;</span><span class="dv">1</span>,</span>
+<span id="cb50-11"><a href="identifStruct.html#cb50-11" tabindex="-1"></a>          <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">tcrossprod</span>(B.hat)<span class="sc">-</span>Omega))<span class="sc">&lt;</span><span class="fl">1e-9</span>,</span>
+<span id="cb50-12"><a href="identifStruct.html#cb50-12" tabindex="-1"></a>          <span class="fu">abs</span>((J<span class="sc">%*%</span>B.hat)[<span class="dv">1</span>,<span class="dv">1</span>])<span class="sc">&lt;</span><span class="fl">1e-9</span>)</span>
+<span id="cb50-13"><a href="identifStruct.html#cb50-13" tabindex="-1"></a>B.hat</span></code></pre></div>
 </details>
-<pre><code>##           [,1]       [,2]
-## [1,] 0.1606729 -0.8790664
-## [2,] 0.1765941  0.2270600</code></pre>
-<p>Alternatively, one may adopt a numerical approach by defining a loss function (<code>loss</code>) that equals zero when both conditions are satisfied: (a) <span class="math inline">\(BB&#39; = \Omega\)</span>, and (b) the <span class="math inline">\((1,1)\)</span> element of <span class="math inline">\(\Theta = (I - \Phi)^{-1}B\)</span> is equal to zero.</p>
+<pre><code>##          [,1]    [,2]
+## [1,]  0.87615 0.16014
+## [2,] -0.22631 0.17601</code></pre>
+<p>The column swap places <strong>demand first</strong>, with zero long-run output response, and <strong>supply second</strong>, with a positive long-run output response. A positive demand impact on output fixes its sign. These economic names rely on the maintained neutrality restriction.</p>
+<p>A numerical implementation can instead search over an angle while preserving <span class="math inline">\(BB&#39;=\Omega\)</span> exactly:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="identifStruct.html#cb53-1" tabindex="-1"></a><span class="co"># Compute (Id - Phi)^{-1}:</span></span>
-<span id="cb53-2"><a href="identifStruct.html#cb53-2" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(est.VAR)</span>
-<span id="cb53-3"><a href="identifStruct.html#cb53-3" tabindex="-1"></a>PHI <span class="ot">&lt;-</span> <span class="fu">make.PHI</span>(Phi)</span>
-<span id="cb53-4"><a href="identifStruct.html#cb53-4" tabindex="-1"></a>sum.PHI.k <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">diag</span>(<span class="fu">dim</span>(PHI)[<span class="dv">1</span>]) <span class="sc">-</span> PHI)[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>]</span>
-<span id="cb53-5"><a href="identifStruct.html#cb53-5" tabindex="-1"></a>loss <span class="ot">&lt;-</span> <span class="cf">function</span>(param){</span>
-<span id="cb53-6"><a href="identifStruct.html#cb53-6" tabindex="-1"></a>  B <span class="ot">&lt;-</span> <span class="fu">matrix</span>(param,<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb53-7"><a href="identifStruct.html#cb53-7" tabindex="-1"></a>  X <span class="ot">&lt;-</span> Omega <span class="sc">-</span> B <span class="sc">%*%</span> <span class="fu">t</span>(B)</span>
-<span id="cb53-8"><a href="identifStruct.html#cb53-8" tabindex="-1"></a>  Theta <span class="ot">&lt;-</span> sum.PHI.k[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>] <span class="sc">%*%</span> B</span>
-<span id="cb53-9"><a href="identifStruct.html#cb53-9" tabindex="-1"></a>  loss <span class="ot">&lt;-</span> <span class="dv">10000</span> <span class="sc">*</span> ( X[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> X[<span class="dv">2</span>,<span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> X[<span class="dv">2</span>,<span class="dv">2</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> Theta[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span> )</span>
-<span id="cb53-10"><a href="identifStruct.html#cb53-10" tabindex="-1"></a>  <span class="fu">return</span>(loss)</span>
-<span id="cb53-11"><a href="identifStruct.html#cb53-11" tabindex="-1"></a>}</span>
-<span id="cb53-12"><a href="identifStruct.html#cb53-12" tabindex="-1"></a>res.opt <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>),loss,<span class="at">method=</span><span class="st">&quot;BFGS&quot;</span>,<span class="at">hessian=</span><span class="cn">FALSE</span>)</span>
-<span id="cb53-13"><a href="identifStruct.html#cb53-13" tabindex="-1"></a><span class="fu">print</span>(res.opt<span class="sc">$</span>par)</span></code></pre></div>
+<div class="sourceCode" id="cb52"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb52-1"><a href="identifStruct.html#cb52-1" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega))</span>
+<span id="cb52-2"><a href="identifStruct.html#cb52-2" tabindex="-1"></a>rotation <span class="ot">&lt;-</span> <span class="cf">function</span>(angle) <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fu">cos</span>(angle),<span class="fu">sin</span>(angle),<span class="sc">-</span><span class="fu">sin</span>(angle),<span class="fu">cos</span>(angle)),<span class="dv">2</span>)</span>
+<span id="cb52-3"><a href="identifStruct.html#cb52-3" tabindex="-1"></a>a <span class="ot">&lt;-</span> (J<span class="sc">%*%</span>P)[<span class="dv">1</span>,]</span>
+<span id="cb52-4"><a href="identifStruct.html#cb52-4" tabindex="-1"></a>root.angle <span class="ot">&lt;-</span> <span class="fu">atan2</span>(a[<span class="dv">2</span>],a[<span class="dv">1</span>])<span class="sc">+</span>pi<span class="sc">/</span><span class="dv">2</span></span>
+<span id="cb52-5"><a href="identifStruct.html#cb52-5" tabindex="-1"></a>B.numeric <span class="ot">&lt;-</span> P<span class="sc">%*%</span><span class="fu">rotation</span>(root.angle)</span>
+<span id="cb52-6"><a href="identifStruct.html#cb52-6" tabindex="-1"></a><span class="cf">if</span> (B.numeric[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">&lt;</span><span class="dv">0</span>) B.numeric[,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="sc">-</span>B.numeric[,<span class="dv">1</span>]</span>
+<span id="cb52-7"><a href="identifStruct.html#cb52-7" tabindex="-1"></a><span class="cf">if</span> ((J<span class="sc">%*%</span>B.numeric)[<span class="dv">1</span>,<span class="dv">2</span>]<span class="sc">&lt;</span><span class="dv">0</span>) B.numeric[,<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="sc">-</span>B.numeric[,<span class="dv">2</span>]</span>
+<span id="cb52-8"><a href="identifStruct.html#cb52-8" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">abs</span>(B.numeric<span class="sc">-</span>B.hat))<span class="sc">&lt;</span><span class="fl">1e-8</span>)</span></code></pre></div>
 </details>
-<pre><code>## [1]  0.8790657 -0.2270598  0.1606735  0.1765915</code></pre>
-<p>(Note: one can use that type of approach, based on a loss function, to mix short- and long-run restrictions.)</p>
-<p>Figure <a href="identifStruct.html#fig:BQ4">2.3</a> displays the resulting IRFs. Note that, for GDP, we cumulate the GDP growth IRF, so as to have the response of the GDP in level.</p>
+<p>The data are <span class="math inline">\(100\Delta\log(GNP_t)\)</span>, so cumulating their IRF gives <strong>100 times the response of the log level of real GNP</strong>, approximately a percentage response. It does not give a change in the raw GNP level. Unemployment is measured in percentage points.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="identifStruct.html#cb55-1" tabindex="-1"></a>B.hat <span class="ot">&lt;-</span> <span class="fu">matrix</span>(res.opt<span class="sc">$</span>par,<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb55-2"><a href="identifStruct.html#cb55-2" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">cbind</span>(Omega,B.hat <span class="sc">%*%</span> <span class="fu">t</span>(B.hat)))</span></code></pre></div>
-</details>
-<pre><code>##             Dgdp       unemp                       
-## Dgdp   0.7985735 -0.17122692  0.7985725 -0.17122692
-## unemp -0.1712269  0.08274171 -0.1712269  0.08274071</code></pre>
-<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="identifStruct.html#cb57-1" tabindex="-1"></a>nb.sim <span class="ot">&lt;-</span> <span class="dv">40</span></span>
-<span id="cb57-2"><a href="identifStruct.html#cb57-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>));<span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">15</span>,.<span class="dv">8</span>))</span>
-<span id="cb57-3"><a href="identifStruct.html#cb57-3" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c=</span><span class="fu">matrix</span>(<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">1</span>),Phi,B.hat,nb.sim,<span class="at">y0.star=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">2</span><span class="sc">*</span><span class="dv">8</span>),</span>
-<span id="cb57-4"><a href="identifStruct.html#cb57-4" tabindex="-1"></a>               <span class="at">indic.IRF =</span> <span class="dv">1</span>,<span class="at">u.shock =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>))</span>
-<span id="cb57-5"><a href="identifStruct.html#cb57-5" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">cumsum</span>(Y[,<span class="dv">1</span>]),<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">main=</span><span class="st">&quot;Demand shock on GDP&quot;</span>)</span>
-<span id="cb57-6"><a href="identifStruct.html#cb57-6" tabindex="-1"></a><span class="fu">plot</span>(Y[,<span class="dv">2</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">main=</span><span class="st">&quot;Demand shock on UNEMP&quot;</span>)</span>
-<span id="cb57-7"><a href="identifStruct.html#cb57-7" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c=</span><span class="fu">matrix</span>(<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">1</span>),Phi,B.hat,nb.sim,<span class="at">y0.star=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">2</span><span class="sc">*</span><span class="dv">8</span>),</span>
-<span id="cb57-8"><a href="identifStruct.html#cb57-8" tabindex="-1"></a>               <span class="at">indic.IRF =</span> <span class="dv">1</span>,<span class="at">u.shock =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>))</span>
-<span id="cb57-9"><a href="identifStruct.html#cb57-9" tabindex="-1"></a><span class="fu">plot</span>(<span class="fu">cumsum</span>(Y[,<span class="dv">1</span>]),<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">main=</span><span class="st">&quot;Supply shock on GDP&quot;</span>)</span>
-<span id="cb57-10"><a href="identifStruct.html#cb57-10" tabindex="-1"></a><span class="fu">plot</span>(Y[,<span class="dv">2</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">main=</span><span class="st">&quot;Supply shock on UNEMP&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb53"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb53-1"><a href="identifStruct.html#cb53-1" tabindex="-1"></a>nb.sim <span class="ot">&lt;-</span> <span class="dv">40</span>;horizons <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span>(nb.sim<span class="dv">-1</span>)</span>
+<span id="cb53-2"><a href="identifStruct.html#cb53-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>),<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">18</span>,.<span class="dv">95</span>,.<span class="dv">22</span>,.<span class="dv">80</span>),<span class="at">mgp=</span><span class="fu">c</span>(<span class="fl">1.3</span>,.<span class="dv">35</span>,<span class="dv">0</span>),<span class="at">cex.axis=</span>.<span class="dv">85</span>,<span class="at">cex.lab=</span>.<span class="dv">85</span>)</span>
+<span id="cb53-3"><a href="identifStruct.html#cb53-3" tabindex="-1"></a><span class="cf">for</span> (shock <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
+<span id="cb53-4"><a href="identifStruct.html#cb53-4" tabindex="-1"></a>  Y <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">2</span>),Phi,B.hat,nb.sim,<span class="at">y0.star=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">2</span><span class="sc">*</span><span class="dv">8</span>),</span>
+<span id="cb53-5"><a href="identifStruct.html#cb53-5" tabindex="-1"></a>                 <span class="at">indic.IRF=</span><span class="dv">1</span>,<span class="at">u.shock=</span><span class="fu">diag</span>(<span class="dv">2</span>)[,shock])</span>
+<span id="cb53-6"><a href="identifStruct.html#cb53-6" tabindex="-1"></a>  label <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Demand&quot;</span>,<span class="st">&quot;Supply&quot;</span>)[shock]</span>
+<span id="cb53-7"><a href="identifStruct.html#cb53-7" tabindex="-1"></a>  <span class="fu">plot</span>(horizons,<span class="fu">cumsum</span>(Y[,<span class="dv">1</span>]),<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;Quarters&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;100 x log response&quot;</span>,<span class="at">main=</span><span class="fu">paste</span>(label,<span class="st">&quot;shock: real GNP&quot;</span>))</span>
+<span id="cb53-8"><a href="identifStruct.html#cb53-8" tabindex="-1"></a>  <span class="fu">plot</span>(horizons,Y[,<span class="dv">2</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;Quarters&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;Percentage points&quot;</span>,<span class="at">main=</span><span class="fu">paste</span>(label,<span class="st">&quot;shock: unemployment&quot;</span>))</span>
+<span id="cb53-9"><a href="identifStruct.html#cb53-9" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:BQ4"></span>
-<img src="IdentifStructShocks_files/figure-html/BQ4-1.png" alt="IRF of GDP and unemployment to demand and supply shocks." width="95%" />
+<img src="IdentifStructShocks_files/figure-html/BQ4-1.png" alt="Real-GNP log-level and unemployment responses to demand and supply shocks. GNP responses are 100 times log changes; unemployment responses are percentage points. The impact date is horizon zero." width="95%" />
 <p class="caption">
-Figure 2.3: IRF of GDP and unemployment to demand and supply shocks.
+Figure 2.3: Real-GNP log-level and unemployment responses to demand and supply shocks. GNP responses are 100 times log changes; unemployment responses are percentage points. The impact date is horizon zero.
 </p>
 </div>
 </div>
 </div>
 <div id="Mixing" class="section level2 hasAnchor" number="2.6">
 <h2><span class="header-section-number">2.6</span> Mixing short- and long-run restrictions<a href="identifStruct.html#Mixing" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>We have seen above that the matrix <span class="math inline">\(B\)</span> can be identified by imposing <span class="math inline">\(n(n-1)/2\)</span> restrictions on the short-run or long-run impacts of the shocks. It is also possible to combine short-run and long-run restrictions, provided that their total number still equals <span class="math inline">\(n(n-1)/2\)</span>.</p>
+<p>Short- and long-run restrictions can be combined. Counting <span class="math inline">\(n(n-1)/2\)</span> restrictions is only a starting point: independence, feasibility and uniqueness of the restrictions must also be checked. The example below makes its required rank condition explicit.</p>
 <p>In practice, such hybrid identification schemes often need to be implemented numerically, as closed-form expressions are not always available. To illustrate, consider a three-variable model including the first difference of log GDP, inflation, and a short-term interest rate. We aim to identify three structural shocks. We assume the existence of a supply shock, which is the only shock with a long-run effect on GDP, and two demand shocks (this provides two restrictions). Among the latter, one is a monetary policy shock, identified by imposing that it has no contemporaneous impact on GDP.</p>
-<p>The following code chunk implements this identification strategy using Canadian data:</p>
+<p>The Canadian <code>GDP_</code> field is a quarter-on-quarter arithmetic percentage change, not a log change. We convert it to <span class="math inline">\(100\Delta\log(GDP)\)</span> using <code>100*log1p(growth/100)</code> before cumulating responses. CPI inflation is an annual percentage change, and the short-term rate is in annual percent. This is a conditional teaching specification, not a test that the economic restrictions are true:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="identifStruct.html#cb58-1" tabindex="-1"></a><span class="fu">library</span>(vars)   <span class="co"># provides &#39;VARselect&#39; function</span></span>
-<span id="cb58-2"><a href="identifStruct.html#cb58-2" tabindex="-1"></a><span class="fu">library</span>(IdSS)   <span class="co"># dataset is included here</span></span>
-<span id="cb58-3"><a href="identifStruct.html#cb58-3" tabindex="-1"></a><span class="co"># Make dataset: ----------------------------------------------------------------</span></span>
-<span id="cb58-4"><a href="identifStruct.html#cb58-4" tabindex="-1"></a>ctry <span class="ot">&lt;-</span> <span class="st">&quot;CAN&quot;</span> <span class="co"># select country in the &quot;international&quot; dataset</span></span>
-<span id="cb58-5"><a href="identifStruct.html#cb58-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> international[,<span class="fu">c</span>(<span class="st">&quot;date&quot;</span>,</span>
-<span id="cb58-6"><a href="identifStruct.html#cb58-6" tabindex="-1"></a>                         <span class="fu">paste</span>(<span class="st">&quot;GDP_&quot;</span>,ctry,<span class="at">sep=</span><span class="st">&quot;&quot;</span>),</span>
-<span id="cb58-7"><a href="identifStruct.html#cb58-7" tabindex="-1"></a>                         <span class="fu">paste</span>(<span class="st">&quot;CPI_&quot;</span>,ctry,<span class="at">sep=</span><span class="st">&quot;&quot;</span>),</span>
-<span id="cb58-8"><a href="identifStruct.html#cb58-8" tabindex="-1"></a>                         <span class="fu">paste</span>(<span class="st">&quot;STR_&quot;</span>,ctry,<span class="at">sep=</span><span class="st">&quot;&quot;</span>))]</span>
-<span id="cb58-9"><a href="identifStruct.html#cb58-9" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[<span class="fu">complete.cases</span>(data),] <span class="co"># remove missing data</span></span>
-<span id="cb58-10"><a href="identifStruct.html#cb58-10" tabindex="-1"></a>TT <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>] <span class="co"># sample length</span></span>
-<span id="cb58-11"><a href="identifStruct.html#cb58-11" tabindex="-1"></a>data<span class="sc">$</span>dy <span class="ot">&lt;-</span> data<span class="sc">$</span>GDP_</span>
-<span id="cb58-12"><a href="identifStruct.html#cb58-12" tabindex="-1"></a>data<span class="sc">$</span>pi <span class="ot">&lt;-</span> data<span class="sc">$</span>CPI_</span>
-<span id="cb58-13"><a href="identifStruct.html#cb58-13" tabindex="-1"></a>data<span class="sc">$</span>str <span class="ot">&lt;-</span> data<span class="sc">$</span>STR_</span>
-<span id="cb58-14"><a href="identifStruct.html#cb58-14" tabindex="-1"></a>Y <span class="ot">&lt;-</span> data[<span class="fu">c</span>(<span class="st">&quot;dy&quot;</span>,<span class="st">&quot;pi&quot;</span>,<span class="st">&quot;str&quot;</span>)]</span>
-<span id="cb58-15"><a href="identifStruct.html#cb58-15" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">dim</span>(Y)[<span class="dv">2</span>]</span>
-<span id="cb58-16"><a href="identifStruct.html#cb58-16" tabindex="-1"></a><span class="co"># VAR estimation: --------------------------------------------------------------</span></span>
-<span id="cb58-17"><a href="identifStruct.html#cb58-17" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">4</span></span>
-<span id="cb58-18"><a href="identifStruct.html#cb58-18" tabindex="-1"></a>estVAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(Y, <span class="at">p =</span> p) <span class="co"># estimate the VAR model</span></span>
-<span id="cb58-19"><a href="identifStruct.html#cb58-19" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(estVAR)</span>
-<span id="cb58-20"><a href="identifStruct.html#cb58-20" tabindex="-1"></a>eps <span class="ot">&lt;-</span> <span class="fu">residuals</span>(estVAR)</span>
-<span id="cb58-21"><a href="identifStruct.html#cb58-21" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">var</span>(eps) <span class="co"># covariance matrix of OLS residuals</span></span>
-<span id="cb58-22"><a href="identifStruct.html#cb58-22" tabindex="-1"></a><span class="co"># Indentify B using mixed approach: --------------------------------------------</span></span>
-<span id="cb58-23"><a href="identifStruct.html#cb58-23" tabindex="-1"></a><span class="co"># Compute (Id - Phi)^{-1}:</span></span>
-<span id="cb58-24"><a href="identifStruct.html#cb58-24" tabindex="-1"></a>PHI <span class="ot">&lt;-</span> <span class="fu">make.PHI</span>(Phi)</span>
-<span id="cb58-25"><a href="identifStruct.html#cb58-25" tabindex="-1"></a>sum.PHI.k <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">diag</span>(<span class="fu">dim</span>(PHI)[<span class="dv">1</span>]) <span class="sc">-</span> PHI)[<span class="dv">1</span><span class="sc">:</span>n,<span class="dv">1</span><span class="sc">:</span>n]</span>
-<span id="cb58-26"><a href="identifStruct.html#cb58-26" tabindex="-1"></a><span class="co"># Define loss function:</span></span>
-<span id="cb58-27"><a href="identifStruct.html#cb58-27" tabindex="-1"></a>loss <span class="ot">&lt;-</span> <span class="cf">function</span>(param){</span>
-<span id="cb58-28"><a href="identifStruct.html#cb58-28" tabindex="-1"></a>  B <span class="ot">&lt;-</span> <span class="fu">matrix</span>(param,n,n)</span>
-<span id="cb58-29"><a href="identifStruct.html#cb58-29" tabindex="-1"></a>  X <span class="ot">&lt;-</span> Omega <span class="sc">-</span> B <span class="sc">%*%</span> <span class="fu">t</span>(B)</span>
-<span id="cb58-30"><a href="identifStruct.html#cb58-30" tabindex="-1"></a>  Theta <span class="ot">&lt;-</span> sum.PHI.k[<span class="dv">1</span><span class="sc">:</span>n,<span class="dv">1</span><span class="sc">:</span>n] <span class="sc">%*%</span> B</span>
-<span id="cb58-31"><a href="identifStruct.html#cb58-31" tabindex="-1"></a>  loss <span class="ot">&lt;-</span> <span class="dv">100000</span> <span class="sc">*</span> ( <span class="fu">sum</span>(X<span class="sc">^</span><span class="dv">2</span>) <span class="sc">+</span> Theta[<span class="dv">1</span>,<span class="dv">2</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> Theta[<span class="dv">1</span>,<span class="dv">3</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> B[<span class="dv">1</span>,<span class="dv">3</span>]<span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb58-32"><a href="identifStruct.html#cb58-32" tabindex="-1"></a>  <span class="fu">return</span>(loss)</span>
-<span id="cb58-33"><a href="identifStruct.html#cb58-33" tabindex="-1"></a>}</span>
-<span id="cb58-34"><a href="identifStruct.html#cb58-34" tabindex="-1"></a>res.opt <span class="ot">&lt;-</span> <span class="fu">optim</span>(<span class="fu">c</span>(<span class="fu">diag</span>(n)),loss,<span class="at">method=</span><span class="st">&quot;BFGS&quot;</span>,<span class="at">hessian=</span><span class="cn">FALSE</span>)</span>
-<span id="cb58-35"><a href="identifStruct.html#cb58-35" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">matrix</span>(res.opt<span class="sc">$</span>par,n,n)</span>
-<span id="cb58-36"><a href="identifStruct.html#cb58-36" tabindex="-1"></a><span class="co"># Make IRFs: -------------------------------------------------------------------</span></span>
-<span id="cb58-37"><a href="identifStruct.html#cb58-37" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">dim</span>(Y)[<span class="dv">2</span>] <span class="co"># number of endogenous variables</span></span>
-<span id="cb58-38"><a href="identifStruct.html#cb58-38" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(n, n))</span>
-<span id="cb58-39"><a href="identifStruct.html#cb58-39" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt =</span> <span class="fu">c</span>(.<span class="dv">3</span>, .<span class="dv">95</span>, .<span class="dv">2</span>, .<span class="dv">75</span>))</span>
-<span id="cb58-40"><a href="identifStruct.html#cb58-40" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">c =</span> c, <span class="at">Phi =</span> Phi, <span class="at">B =</span> B)</span>
-<span id="cb58-41"><a href="identifStruct.html#cb58-41" tabindex="-1"></a>names.var <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;log(GDP)&quot;</span>, <span class="st">&quot;Inflation&quot;</span>, <span class="st">&quot;Interest rate&quot;</span>)</span>
-<span id="cb58-42"><a href="identifStruct.html#cb58-42" tabindex="-1"></a><span class="cf">for</span> (variable <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
-<span id="cb58-43"><a href="identifStruct.html#cb58-43" tabindex="-1"></a>  <span class="cf">for</span> (shock <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
-<span id="cb58-44"><a href="identifStruct.html#cb58-44" tabindex="-1"></a>    eta0 <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, n)</span>
-<span id="cb58-45"><a href="identifStruct.html#cb58-45" tabindex="-1"></a>    eta0[shock] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb58-46"><a href="identifStruct.html#cb58-46" tabindex="-1"></a>    res.sim <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c =</span> <span class="cn">NaN</span>, Phi, B, <span class="at">nb.sim =</span> <span class="dv">60</span>, <span class="at">indic.IRF =</span> <span class="dv">1</span>,</span>
-<span id="cb58-47"><a href="identifStruct.html#cb58-47" tabindex="-1"></a>                         <span class="at">u.shock =</span> eta0)</span>
-<span id="cb58-48"><a href="identifStruct.html#cb58-48" tabindex="-1"></a>    <span class="cf">if</span>(variable<span class="sc">==</span><span class="dv">1</span>){<span class="co"># For GDP, show cumulated growth rates (i.e., log(GDP)):</span></span>
-<span id="cb58-49"><a href="identifStruct.html#cb58-49" tabindex="-1"></a>      irf <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(res.sim[, variable])</span>
-<span id="cb58-50"><a href="identifStruct.html#cb58-50" tabindex="-1"></a>    }<span class="cf">else</span>{</span>
-<span id="cb58-51"><a href="identifStruct.html#cb58-51" tabindex="-1"></a>      irf <span class="ot">&lt;-</span> res.sim[, variable]</span>
-<span id="cb58-52"><a href="identifStruct.html#cb58-52" tabindex="-1"></a>    }</span>
-<span id="cb58-53"><a href="identifStruct.html#cb58-53" tabindex="-1"></a>    <span class="fu">plot</span>(irf, <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">las =</span> <span class="dv">1</span>,</span>
-<span id="cb58-54"><a href="identifStruct.html#cb58-54" tabindex="-1"></a>         <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="fu">ifelse</span>(shock<span class="sc">==</span><span class="dv">1</span>,</span>
-<span id="cb58-55"><a href="identifStruct.html#cb58-55" tabindex="-1"></a>                                  <span class="fu">paste</span>(<span class="st">&quot;Resp. of &quot;</span>,</span>
-<span id="cb58-56"><a href="identifStruct.html#cb58-56" tabindex="-1"></a>                                        names.var[variable],<span class="st">&quot;...&quot;</span>,<span class="at">sep=</span><span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>),</span>
-<span id="cb58-57"><a href="identifStruct.html#cb58-57" tabindex="-1"></a>         <span class="at">main =</span> <span class="cf">if</span> (variable<span class="sc">==</span><span class="dv">1</span>) <span class="fu">bquote</span>(<span class="st">&quot;... to shock &quot;</span><span class="sc">*</span>eta[.(shock)]) <span class="cf">else</span> <span class="st">&quot;&quot;</span>)}}</span></code></pre></div>
+<div class="sourceCode" id="cb54"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb54-1"><a href="identifStruct.html#cb54-1" tabindex="-1"></a><span class="fu">library</span>(vars)   <span class="co"># provides &#39;VARselect&#39; function</span></span>
+<span id="cb54-2"><a href="identifStruct.html#cb54-2" tabindex="-1"></a><span class="fu">library</span>(IdSS)   <span class="co"># dataset is included here</span></span>
+<span id="cb54-3"><a href="identifStruct.html#cb54-3" tabindex="-1"></a><span class="co"># Make dataset: ----------------------------------------------------------------</span></span>
+<span id="cb54-4"><a href="identifStruct.html#cb54-4" tabindex="-1"></a>ctry <span class="ot">&lt;-</span> <span class="st">&quot;CAN&quot;</span> <span class="co"># select country in the &quot;international&quot; dataset</span></span>
+<span id="cb54-5"><a href="identifStruct.html#cb54-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> international[,<span class="fu">c</span>(<span class="st">&quot;date&quot;</span>,</span>
+<span id="cb54-6"><a href="identifStruct.html#cb54-6" tabindex="-1"></a>                         <span class="fu">paste</span>(<span class="st">&quot;GDP_&quot;</span>,ctry,<span class="at">sep=</span><span class="st">&quot;&quot;</span>),</span>
+<span id="cb54-7"><a href="identifStruct.html#cb54-7" tabindex="-1"></a>                         <span class="fu">paste</span>(<span class="st">&quot;CPI_&quot;</span>,ctry,<span class="at">sep=</span><span class="st">&quot;&quot;</span>),</span>
+<span id="cb54-8"><a href="identifStruct.html#cb54-8" tabindex="-1"></a>                         <span class="fu">paste</span>(<span class="st">&quot;STR_&quot;</span>,ctry,<span class="at">sep=</span><span class="st">&quot;&quot;</span>))]</span>
+<span id="cb54-9"><a href="identifStruct.html#cb54-9" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[<span class="fu">complete.cases</span>(data),] <span class="co"># remove missing data</span></span>
+<span id="cb54-10"><a href="identifStruct.html#cb54-10" tabindex="-1"></a>TT <span class="ot">&lt;-</span> <span class="fu">dim</span>(data)[<span class="dv">1</span>] <span class="co"># sample length</span></span>
+<span id="cb54-11"><a href="identifStruct.html#cb54-11" tabindex="-1"></a>data<span class="sc">$</span>dy <span class="ot">&lt;-</span> <span class="dv">100</span><span class="sc">*</span><span class="fu">log1p</span>(data[[<span class="fu">paste0</span>(<span class="st">&quot;GDP_&quot;</span>,ctry)]]<span class="sc">/</span><span class="dv">100</span>)</span>
+<span id="cb54-12"><a href="identifStruct.html#cb54-12" tabindex="-1"></a>data<span class="sc">$</span>pi <span class="ot">&lt;-</span> data[[<span class="fu">paste0</span>(<span class="st">&quot;CPI_&quot;</span>,ctry)]]</span>
+<span id="cb54-13"><a href="identifStruct.html#cb54-13" tabindex="-1"></a>data<span class="sc">$</span>str <span class="ot">&lt;-</span> data[[<span class="fu">paste0</span>(<span class="st">&quot;STR_&quot;</span>,ctry)]]</span>
+<span id="cb54-14"><a href="identifStruct.html#cb54-14" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(data<span class="sc">$</span>dy)),<span class="fu">all</span>(<span class="fu">diff</span>(<span class="fu">as.numeric</span>(data<span class="sc">$</span>date)) <span class="sc">%in%</span> <span class="dv">89</span><span class="sc">:</span><span class="dv">92</span>))</span>
+<span id="cb54-15"><a href="identifStruct.html#cb54-15" tabindex="-1"></a>Y <span class="ot">&lt;-</span> data[<span class="fu">c</span>(<span class="st">&quot;dy&quot;</span>,<span class="st">&quot;pi&quot;</span>,<span class="st">&quot;str&quot;</span>)]</span>
+<span id="cb54-16"><a href="identifStruct.html#cb54-16" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">dim</span>(Y)[<span class="dv">2</span>]</span>
+<span id="cb54-17"><a href="identifStruct.html#cb54-17" tabindex="-1"></a><span class="co"># VAR estimation: --------------------------------------------------------------</span></span>
+<span id="cb54-18"><a href="identifStruct.html#cb54-18" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb54-19"><a href="identifStruct.html#cb54-19" tabindex="-1"></a>estVAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(Y, <span class="at">p =</span> p) <span class="co"># estimate the VAR model</span></span>
+<span id="cb54-20"><a href="identifStruct.html#cb54-20" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(estVAR)</span>
+<span id="cb54-21"><a href="identifStruct.html#cb54-21" tabindex="-1"></a>eps <span class="ot">&lt;-</span> <span class="fu">residuals</span>(estVAR)</span>
+<span id="cb54-22"><a href="identifStruct.html#cb54-22" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">var</span>(eps) <span class="co"># covariance matrix of OLS residuals</span></span>
+<span id="cb54-23"><a href="identifStruct.html#cb54-23" tabindex="-1"></a><span class="co"># Indentify B using mixed approach: --------------------------------------------</span></span>
+<span id="cb54-24"><a href="identifStruct.html#cb54-24" tabindex="-1"></a><span class="co"># Compute (Id - Phi)^{-1}:</span></span>
+<span id="cb54-25"><a href="identifStruct.html#cb54-25" tabindex="-1"></a>PHI <span class="ot">&lt;-</span> <span class="fu">make.PHI</span>(Phi)</span>
+<span id="cb54-26"><a href="identifStruct.html#cb54-26" tabindex="-1"></a>sum.PHI.k <span class="ot">&lt;-</span> <span class="fu">solve</span>(<span class="fu">diag</span>(<span class="fu">dim</span>(PHI)[<span class="dv">1</span>]) <span class="sc">-</span> PHI)[<span class="dv">1</span><span class="sc">:</span>n,<span class="dv">1</span><span class="sc">:</span>n]</span>
+<span id="cb54-27"><a href="identifStruct.html#cb54-27" tabindex="-1"></a><span class="co"># Exact rotation: supply is the unique direction with a long-run output effect.</span></span>
+<span id="cb54-28"><a href="identifStruct.html#cb54-28" tabindex="-1"></a>P <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega))</span>
+<span id="cb54-29"><a href="identifStruct.html#cb54-29" tabindex="-1"></a>a <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(sum.PHI.k[<span class="dv">1</span>,]<span class="sc">%*%</span>P)</span>
+<span id="cb54-30"><a href="identifStruct.html#cb54-30" tabindex="-1"></a>cross3 <span class="ot">&lt;-</span> <span class="cf">function</span>(a,b) <span class="fu">c</span>(a[<span class="dv">2</span>]<span class="sc">*</span>b[<span class="dv">3</span>]<span class="sc">-</span>a[<span class="dv">3</span>]<span class="sc">*</span>b[<span class="dv">2</span>],a[<span class="dv">3</span>]<span class="sc">*</span>b[<span class="dv">1</span>]<span class="sc">-</span>a[<span class="dv">1</span>]<span class="sc">*</span>b[<span class="dv">3</span>],a[<span class="dv">1</span>]<span class="sc">*</span>b[<span class="dv">2</span>]<span class="sc">-</span>a[<span class="dv">2</span>]<span class="sc">*</span>b[<span class="dv">1</span>])</span>
+<span id="cb54-31"><a href="identifStruct.html#cb54-31" tabindex="-1"></a>q1 <span class="ot">&lt;-</span> a<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">sum</span>(a<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb54-32"><a href="identifStruct.html#cb54-32" tabindex="-1"></a>q3 <span class="ot">&lt;-</span> <span class="fu">cross3</span>(a,P[<span class="dv">1</span>,])</span>
+<span id="cb54-33"><a href="identifStruct.html#cb54-33" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">sum</span>(q3<span class="sc">^</span><span class="dv">2</span>)<span class="sc">&gt;</span><span class="fl">1e-12</span>) <span class="co"># independent long-run and impact restrictions</span></span>
+<span id="cb54-34"><a href="identifStruct.html#cb54-34" tabindex="-1"></a>q3 <span class="ot">&lt;-</span> q3<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">sum</span>(q3<span class="sc">^</span><span class="dv">2</span>))</span>
+<span id="cb54-35"><a href="identifStruct.html#cb54-35" tabindex="-1"></a>q2 <span class="ot">&lt;-</span> <span class="fu">cross3</span>(q3,q1)</span>
+<span id="cb54-36"><a href="identifStruct.html#cb54-36" tabindex="-1"></a>Q <span class="ot">&lt;-</span> <span class="fu">cbind</span>(q1,q2,q3)</span>
+<span id="cb54-37"><a href="identifStruct.html#cb54-37" tabindex="-1"></a>B <span class="ot">&lt;-</span> P<span class="sc">%*%</span>Q</span>
+<span id="cb54-38"><a href="identifStruct.html#cb54-38" tabindex="-1"></a><span class="cf">if</span> (B[<span class="dv">1</span>,<span class="dv">2</span>]<span class="sc">&lt;</span><span class="dv">0</span>) B[,<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="sc">-</span>B[,<span class="dv">2</span>]</span>
+<span id="cb54-39"><a href="identifStruct.html#cb54-39" tabindex="-1"></a><span class="cf">if</span> (B[<span class="dv">3</span>,<span class="dv">3</span>]<span class="sc">&lt;</span><span class="dv">0</span>) B[,<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="sc">-</span>B[,<span class="dv">3</span>]</span>
+<span id="cb54-40"><a href="identifStruct.html#cb54-40" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">Mod</span>(<span class="fu">eigen</span>(PHI)<span class="sc">$</span>values))<span class="sc">&lt;</span><span class="dv">1</span>,</span>
+<span id="cb54-41"><a href="identifStruct.html#cb54-41" tabindex="-1"></a>          <span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">tcrossprod</span>(B)<span class="sc">-</span>Omega))<span class="sc">&lt;</span><span class="fl">1e-8</span>,</span>
+<span id="cb54-42"><a href="identifStruct.html#cb54-42" tabindex="-1"></a>          <span class="fu">max</span>(<span class="fu">abs</span>((sum.PHI.k<span class="sc">%*%</span>B)[<span class="dv">1</span>,<span class="dv">2</span><span class="sc">:</span><span class="dv">3</span>]))<span class="sc">&lt;</span><span class="fl">1e-8</span>,</span>
+<span id="cb54-43"><a href="identifStruct.html#cb54-43" tabindex="-1"></a>          <span class="fu">abs</span>(B[<span class="dv">1</span>,<span class="dv">3</span>])<span class="sc">&lt;</span><span class="fl">1e-8</span>)</span>
+<span id="cb54-44"><a href="identifStruct.html#cb54-44" tabindex="-1"></a><span class="co"># Make IRFs: -------------------------------------------------------------------</span></span>
+<span id="cb54-45"><a href="identifStruct.html#cb54-45" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">dim</span>(Y)[<span class="dv">2</span>] <span class="co"># number of endogenous variables</span></span>
+<span id="cb54-46"><a href="identifStruct.html#cb54-46" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(n, n))</span>
+<span id="cb54-47"><a href="identifStruct.html#cb54-47" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt =</span> <span class="fu">c</span>(.<span class="dv">3</span>, .<span class="dv">95</span>, .<span class="dv">2</span>, .<span class="dv">75</span>))</span>
+<span id="cb54-48"><a href="identifStruct.html#cb54-48" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">c =</span> c, <span class="at">Phi =</span> Phi, <span class="at">B =</span> B)</span>
+<span id="cb54-49"><a href="identifStruct.html#cb54-49" tabindex="-1"></a>names.var <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;log(GDP)&quot;</span>, <span class="st">&quot;Inflation&quot;</span>, <span class="st">&quot;Interest rate&quot;</span>)</span>
+<span id="cb54-50"><a href="identifStruct.html#cb54-50" tabindex="-1"></a><span class="cf">for</span> (variable <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
+<span id="cb54-51"><a href="identifStruct.html#cb54-51" tabindex="-1"></a>  <span class="cf">for</span> (shock <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
+<span id="cb54-52"><a href="identifStruct.html#cb54-52" tabindex="-1"></a>    eta0 <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, n)</span>
+<span id="cb54-53"><a href="identifStruct.html#cb54-53" tabindex="-1"></a>    eta0[shock] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb54-54"><a href="identifStruct.html#cb54-54" tabindex="-1"></a>    res.sim <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c =</span> <span class="cn">NaN</span>, Phi, B, <span class="at">nb.sim =</span> <span class="dv">60</span>, <span class="at">indic.IRF =</span> <span class="dv">1</span>,</span>
+<span id="cb54-55"><a href="identifStruct.html#cb54-55" tabindex="-1"></a>                         <span class="at">u.shock =</span> eta0)</span>
+<span id="cb54-56"><a href="identifStruct.html#cb54-56" tabindex="-1"></a>    <span class="cf">if</span>(variable<span class="sc">==</span><span class="dv">1</span>){<span class="co"># For GDP, show cumulated growth rates (i.e., log(GDP)):</span></span>
+<span id="cb54-57"><a href="identifStruct.html#cb54-57" tabindex="-1"></a>      irf <span class="ot">&lt;-</span> <span class="fu">cumsum</span>(res.sim[, variable])</span>
+<span id="cb54-58"><a href="identifStruct.html#cb54-58" tabindex="-1"></a>    }<span class="cf">else</span>{</span>
+<span id="cb54-59"><a href="identifStruct.html#cb54-59" tabindex="-1"></a>      irf <span class="ot">&lt;-</span> res.sim[, variable]</span>
+<span id="cb54-60"><a href="identifStruct.html#cb54-60" tabindex="-1"></a>    }</span>
+<span id="cb54-61"><a href="identifStruct.html#cb54-61" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">length</span>(irf)<span class="sc">-</span><span class="dv">1</span>),irf, <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">las =</span> <span class="dv">1</span>,</span>
+<span id="cb54-62"><a href="identifStruct.html#cb54-62" tabindex="-1"></a>         <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="fu">ifelse</span>(shock<span class="sc">==</span><span class="dv">1</span>,</span>
+<span id="cb54-63"><a href="identifStruct.html#cb54-63" tabindex="-1"></a>                                  <span class="fu">paste</span>(<span class="st">&quot;Resp. of &quot;</span>,</span>
+<span id="cb54-64"><a href="identifStruct.html#cb54-64" tabindex="-1"></a>                                        names.var[variable],<span class="st">&quot;...&quot;</span>,<span class="at">sep=</span><span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>),</span>
+<span id="cb54-65"><a href="identifStruct.html#cb54-65" tabindex="-1"></a>         <span class="at">main =</span> <span class="cf">if</span> (variable<span class="sc">==</span><span class="dv">1</span>) <span class="fu">bquote</span>(<span class="st">&quot;... to shock &quot;</span><span class="sc">*</span>eta[.(shock)]) <span class="cf">else</span> <span class="st">&quot;&quot;</span>)}}</span></code></pre></div>
 </details>
-<p><img src="IdentifStructShocks_files/figure-html/unnamed-chunk-11-1.png" width="672" /></p>
+<p><img src="IdentifStructShocks_files/figure-html/unnamed-chunk-8-1.png" width="95%" /></p>
 
 </div>
 </div>
@@ -776,8 +764,8 @@ Sims, Christopher A. 1986. <span>“<span class="nocase">Are forecasting models 
 </div>
 <div class="footnotes">
 <hr />
-<ol start="7">
-<li id="fn7"><p>The motivation of the authors regarding their long-run restrictions can be obtained from a traditional Keynesian view of fluctuations. The authors propose a variant of a model from <span class="citation">Fischer (<a href="#ref-Fischer_1977">1977</a>)</span>.
+<ol start="5">
+<li id="fn5"><p>The motivation of the authors regarding their long-run restrictions can be obtained from a traditional Keynesian view of fluctuations. The authors propose a variant of a model from <span class="citation">Fischer (<a href="#ref-Fischer_1977">1977</a>)</span>.
 <!-- \begin{eqnarray} -->
 <!-- Y_{t} & = & M_{t}-P_{t}+a.\theta_{t}(\#eq:demand)\\ -->
 <!-- Y_{t} & = & N_{t}+\theta_{t}(\#eq:prodfunct)\\ -->
@@ -794,7 +782,7 @@ Sims, Christopher A. 1986. <span>“<span class="nocase">Are forecasting models 
 <!-- \Delta Y_{t} & = & (\varepsilon_{t}^{d}-\varepsilon_{t-1}^{d})+a.(\varepsilon_{t}^{s}-\varepsilon_{t-1}^{s})+\varepsilon_{t}^{s}\\ -->
 <!-- u_{t} & = & -\varepsilon_{t}^{d}-a\varepsilon_{t}^{s} -->
 <!-- \end{eqnarray*} -->
-<!-- Then, it appears that the demand shocks have no long-run cumulative impact on $\Delta Y_{t}$, the GDP growth, i.e. no long-term impact on output $Y_t$. The vector of endogenous variables is $y_t = [\Delta Y_{t} \quad u_{t}]'$ where $\Delta Y_{t}$ denotes the GDP growth. --><a href="identifStruct.html#fnref7" class="footnote-back">↩︎</a></p></li>
+<!-- Then, it appears that the demand shocks have no long-run cumulative impact on $\Delta Y_{t}$, the GDP growth, i.e. no long-term impact on output $Y_t$. The vector of endogenous variables is $y_t = [\Delta Y_{t} \quad u_{t}]'$ where $\Delta Y_{t}$ denotes the GDP growth. --><a href="identifStruct.html#fnref5" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
             </section>

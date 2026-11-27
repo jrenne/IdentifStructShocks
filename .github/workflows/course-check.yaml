@@ -18,9 +18,13 @@ jobs:
         run: Rscript --vanilla scripts/setup.R
       - name: Verify companion package and integrity guard
         run: Rscript --vanilla scripts/check-companion.R
+      - name: Verify scientific identities
+        run: Rscript --vanilla scripts/check-science.R
       - name: Rebuild HTML and PDF
         run: Rscript --vanilla scripts/build.R all
       - uses: actions/upload-artifact@v4
         with:
           name: course-html-pdf
-          path: docs/
+          path: |
+            docs/
+            IdentifStructShocks.log

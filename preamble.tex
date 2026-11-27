@@ -30,3 +30,15 @@
 
 % Practice prompts, exercise statements, and chapter recaps.
 \input{pdf-boxes.tex}
+
+% Wrap code and printed output within the current example/text width.
+\usepackage{fvextra}
+\RecustomVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\},
+  breaklines=true,breakanywhere=true,fontsize=\small}
+\RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines=true,
+  breakanywhere=true,fontsize=\small}
+% Captions follow the local theorem/list width after geometry is configured.
+\AtBeginEnvironment{longtable}{\setlength{\LTcapwidth}{\linewidth}}
+
+% Let Verbatim perform its own page breaks rather than nesting framed boxes.
+\renewenvironment{Shaded}{}{}

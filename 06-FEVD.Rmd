@@ -6,66 +6,41 @@ The approach presented in this section exploits the derivations of @Uhlig_2004.
 
 Consider a process $\{y_t\}$ that admits the infinite MA representation of Eq. \@ref(eq:InfMA). Let $Q$ be an orthogonal matrix, an alternative decomposition of $y_t$ is:
 \begin{eqnarray}
-y_t&=&\sum_{h=0}^{+\infty}\Psi_h\underbrace{\eta_{t-h}}_{Q\tilde \eta_{t-h}} = \sum_{h=0}^{+\infty}\underbrace{\Psi_hQ}_{\tilde\Psi_h}\tilde
+y_t-\mu&=&\sum_{h=0}^{+\infty}\Psi_h\underbrace{\eta_{t-h}}_{Q\tilde \eta_{t-h}} = \sum_{h=0}^{+\infty}\underbrace{\Psi_hQ}_{\tilde\Psi_h}\tilde
 \eta_{t-h} = \sum_{h=0}^{+\infty}\tilde\Psi_h\tilde \eta_{t-h},
 \end{eqnarray}
-where $\tilde \eta_{t-h}=Q'\eta_{t-h}$ are the white-noise shocks associated with the new MA representation, $Q$ being an orthgonal matrix. (They also satisfy $\mathbb{V}ar(\tilde\eta_t)=Id$.)
+where $\tilde \eta_{t-h}=Q'\eta_{t-h}$ are the white-noise shocks associated with the new MA representation, $Q$ being an orthogonal matrix. (They also satisfy $\mathbb{V}ar(\tilde\eta_t)=Id$.)
 
-The $h$-step ahead prediction error of $y_{t+h}$, given all the data up to, and including, $t-1$ is given by
+For a forecast made at date $t$, an $H$-step-ahead error contains $H$ future innovations:
 $$
-e_{t+h}(h)=y_{t+h}-\mathbb{E}_{t-1}(y_{t+h})=\sum_{j=0}^h\tilde \Psi_h\tilde \eta_{t+h-j}.
+e_{t+H\mid t}=\sum_{j=0}^{H-1}\widetilde\Psi_j\widetilde\eta_{t+H-j},
+\qquad \Omega^{(H)}=\sum_{j=0}^{H-1}\Psi_j\Psi_j'.
 $$
+The contribution of shock $l$ is
+$$
+\Omega_l^{(H)}(Q)=\sum_{j=0}^{H-1}(\Psi_jq_l)(\Psi_jq_l)',
+\qquad \Omega^{(H)}=\sum_{l=1}^n\Omega_l^{(H)}(Q).
+$$
+These finite-horizon conditional error covariances only require the stated innovation model; they do not require an unconditional variance for an integrated level series.
 
-The variance-covariance matrix of $e_{t+h}(h)$ is
+For target variable $i$, choose a unit vector $q$ maximizing its total forecast-error-variance contribution over forecast steps $H_1,\ldots,H_2$:
 $$
-\Omega^{(h)}=\sum_{j=0}^h\tilde \Psi_j\tilde \Psi_j'=\sum_{j=0}^h \Psi_j \Psi_j'.
+\begin{aligned}
+V(q)&=\sum_{H=H_1}^{H_2}\sum_{j=0}^{H-1}q'\Psi_j'E_{ii}\Psi_jq=q'Sq,\\
+S&=\sum_{j=0}^{H_2-1}\{H_2+1-\max(H_1,j+1)\}\Psi_j'E_{ii}\Psi_j.
+\end{aligned}
 $$
+Here $E_{ii}$ selects variable $i$. Responses at $j<H_1-1$ still contribute to every forecast in the window; they must not be discarded. The Lagrangian $q'Sq-\lambda(q'q-1)$ gives $Sq=\lambda q$. Thus a leading eigenvector maximizes the objective. A distinct largest eigenvalue gives uniqueness up to sign; ties leave a set of maximizing directions, and nearly tied eigenvalues can make inference unstable.
 
-We can decompose $\Omega^{(h)}$ into the contribution of each shock $l$ ($l^{th}$ component of $\tilde{\eta}_t$):
-$$
-\Omega^{(h)}=\sum_{l=1}^n\Omega_l^{(h)}(Q)
-$$
-with
-$$
-\Omega_l^{(h)}(Q) =\sum_{j=0}^h(\Psi_jq_l)(\Psi_jq_l)',
-$$
-where $q_l$ is the $l^{th}$ column of $Q$.
+Previously identified shocks or zero restrictions are imposed by working in their orthogonal complement and solving the projected eigenproblem. The maximizing direction is a statistical description of the chosen variable and horizons; calling it news, sentiment or technology requires further economic assumptions.
 
-This decomposition can be used with the objective of finding the **impulse vector** $b$ that is s.t. that it explains as much as possible of the sum of the $h$-step ahead prediction error variance of some variable $i$, say, for prediction horizons $h \in [\underline{h} , \overline{h}]$.
+In `svar.fevmax`, `H1` and `H2` count forecast steps. IRF arrays instead start at index 1 for impact: `norm=15` selects response horizon 14. `variance.decomp(...)[,,20,...]` uses responses at horizons 0 through 19, the 20-step forecast error. Positive sign normalization is separate from shock-size normalization.
 
-Formally, the task is to explain as much as possible of the variance
-$$
-\sigma^2(\underline{h},\overline{h},q_1)=\sum_{h=\underline{h}}^{\overline{h}} \sum_{j=0}^h\left[(\Psi_jq_1)(\Psi_jq_1)'\right]_{i,i}
-$$
-with a single impulse vector $q_1$.
-
-Denote by $E_{ii}$ the matrix that is filled with zeros, except for its ($i,i$) entry, set to 1. We have:
-\begin{eqnarray*}
-\sigma^2(\underline{h},\overline{h},q_1)&=&\sum_{h=\underline{h}}^{\overline{h}} \sum_{j=0}^h\left[(\Psi_jq_1)(\Psi_jq_1)'\right]_{i,i}=\sum_{h=\underline{h}}^{\overline{h}} \sum_{j=0}^h Tr\left[E_{ii}(\Psi_jq_1)(\Psi_jq_1)'\right]\\
-&=&\sum_{h=\underline{h}}^{\overline{h}} \sum_{j=0}^h Tr\left[q_1'\Psi_j'E_{ii}\Psi_j q_1\right]\\
-&=& q_1'Sq_1,
-\end{eqnarray*}
-where
-\begin{eqnarray*}
-\begin{array}{lll}S&=&\sum_{h=\underline{h}}^{\overline{h}}\sum_{j=0}^{h}\Psi_j'E_{ii}\Psi_j\\
-&=&\sum_{j=0}^{\overline{h}}(\overline{h}+1-max(\underline{h},j))\Psi_j'E_{ii}\Psi_j\\
-&=&\sum_{j=0}^{\overline{h}}(\overline{h}+1-max(\underline{h},j))\Psi_{j,i}'\Psi_{j,i}\\
-\end{array}
-\end{eqnarray*}
-where $\Psi_{j,i}$ denotes row $i$ of $\Psi_{j}$, i.e., the response of variable $i$ at horizon $j$ (when $Q=Id$).
-
-The maximization problem subject to the side constraint $q_1'q_1=1$ can be written as a Lagrangian: $$
-L=q_1'Sq_1-\lambda(q_1'q_1-1),
-$$
-with the first-order condition $Sq_1=\lambda q_1$ (the side constraint is $q_1'q_1=1$). From this equation, we see that the solution $q_1$ is an eigenvector of $S$, the one associated with eigenvalue $\lambda$. We also see that $\sigma^2(\underline{h},\overline{h},q_1)=\lambda$. Thus, to maximize this variance, we need to find the eigenvector of $S$ that is associated with the maximal eigenvalue $\lambda$. That defines the first principal component (see Section \@ref(PCAapp)). That is, if $S$ admits the following spectral decomposition:
-$$
-S = \mathcal{P}D\mathcal{P}',
-$$
-where $D$ is diagonal matrix whose entries are the (ordered) eigenvalues: $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n \ge 0$, then $\sigma^2(\underline{h},\overline{h},q_1)$ is maximized for $q_1 = p_1$, where $p_1$ is the first column of $\mathcal{P}$.
+The following applications fit VARs to log-level macroeconomic series. They report conditional finite-horizon **point estimates**, not a claim that the levels are covariance stationary. Generic stationary bootstrap bands from Chapter \@ref(Inference) are not automatically valid for integrated or cointegrated levels; a suitable treatment of integration and estimation uncertainty is needed for inference.
 
 The following code identifies a ``main GDP shock'' using Uhlig's method.
 
-```{r uhlig, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Main GDP shock.",warning=FALSE,message=FALSE}
+```{r uhlig, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Main GDP direction: fitted responses, without confidence bands.",warning=FALSE,message=FALSE}
 library(IdSS)
 library(vars)
 library(Matrix)
@@ -93,25 +68,25 @@ res.svar.fevmax <- svar.fevmax(y,p=2,
                                variable,
                                norm,
                                nb.periods.IRF = 20,
-                               bootstrap.replications = 100, # This is used in
-                               #the parametric bootstrap only
+                               bootstrap.replications = 1, # point estimate; no bootstrap confidence claim
                                confidence.interval = 0.90, # expressed in pp.
                                indic.plot = 1 # Plots are displayed if = 1.
 )
 # Compute variance decomposition:
 Variance.decomp <- variance.decomp(res.svar.fevmax$simulated.IRFs)
 vardecomp <- Variance.decomp$vardecomp
-mean(vardecomp[2,2,20,,1]) # mean contribution (across all simulated IRFs)
+mean(vardecomp[2,2,20,1]) # fitted contribution (single point-estimate draw)
 # of 1st shock to variance of second variable, horizon 20.
-mean(vardecomp[1,2,10,,1]) # mean contribution of 1st shock 
-# to covariance between 1st and 2nd variable, horizon 10.
+mean(vardecomp[1,2,10,1]) # fitted contribution of 1st shock
+# to covariance between variables 1 and 2 at forecast step 10.
+# Off-diagonal covariance shares may be negative or undefined near zero total covariance.
 ```
 
-The ``main GDP shock'' explains `r round(100*mean(vardecomp[2,2,20,,1]))`\% of the variance of GDP at horizon 20.
+The fitted ``main GDP shock'' accounts for `r round(100*mean(vardecomp[2,2,20,1]))`\% of GDP's 20-step **forecast-error variance** in this model. This is a fitted share, not an independently established economic fact.
 
-@BARSKY2011273 exploit this approach to identify a "TFP news shock", that they define as the shock (a) that is orthogonal to the innovation in current utilization-adjusted TFP and (b) that best explains variation in future TFP. @Levchenko_Pandalai-Nayar_2018 add a "sentiment shock" that they define as the shock (a) that is orthogonal to both the innovation in current utilization-adjusted TFP and to the TFP news shock, and (b) that best explains variation in expectations or sentiment. The following code provides a teaching reconstruction inspired by their application. It uses the independently reconstructed `USsentiment` dataset: current-vintage public U.S. macroeconomic series, Fernald's utilization-adjusted TFP, and a one-quarter-ahead Greenbook/Tealbook real-GDP-growth forecast. It is therefore close to, but not an exact replication of, the authors' estimates. As above, FEVD maximization is used to impose the zero restrictions.
+@BARSKY2011273 exploit this approach to identify a "TFP news shock", that they define as the shock (a) that is orthogonal to the innovation in current utilization-adjusted TFP and (b) that best explains variation in future TFP. @Levchenko_Pandalai-Nayar_2018 add a "sentiment shock" that they define as the shock (a) that is orthogonal to both the innovation in current utilization-adjusted TFP and to the TFP news shock, and (b) that best explains variation in expectations or sentiment. The following code provides a teaching reconstruction inspired by their application. It uses the independently reconstructed `USsentiment` dataset: current-vintage public U.S. macroeconomic series, Fernald's utilization-adjusted TFP, and a one-quarter-ahead Greenbook/Tealbook real-GDP-growth forecast. It is therefore close to, but not an exact replication of, the authors' estimates. The first shock maximizes impact TFP variance. Orthogonality to that direction then gives the remaining shocks zero TFP impact; the news and sentiment directions maximize their respective projected variance objectives.
 
-```{r levchenko, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Impulse responses in a teaching reconstruction of the Levchenko and Pandalai-Nayar (2020) identification: TFP surprise, TFP news, and sentiment shocks identified through FEVD maximization and zero restrictions.",warning=FALSE,message=FALSE}
+```{r levchenko, fig.align = 'left-aligned', out.width = "95%", fig.cap = paste(c("TFP-surprise direction.","TFP-news direction.","Sentiment direction."),"Teaching reconstruction inspired by Levchenko and Pandalai-Nayar (2020). Fitted responses under FEVD maximization and zero restrictions, without confidence bands."),warning=FALSE,message=FALSE}
 names.of.shocks <- c("TFP surprise","TFP news","Sentiment")
 #define horizons for FEVM
 H1 <- array(0,c(1,3))
@@ -135,18 +110,17 @@ res.svar.fevmax <-
               variable,
               norm,
               nb.periods.IRF = 40,
-              bootstrap.replications = 100, # This is used in the
-              #parametric bootstrap only
+              bootstrap.replications = 1, # point estimate for the levels VAR
               confidence.interval = 0.90, # expressed in pp.
               indic.plot = 1 # Plots are displayed if = 1.
   )
 Variance.decomp <- variance.decomp(res.svar.fevmax$simulated.IRFs)
 vardecomp <- Variance.decomp$vardecomp
-mean(vardecomp[2,2,40,,3])# mean contribution (across all simulated IRFs)
+mean(vardecomp[2,2,40,3])# fitted contribution (single point-estimate draw)
 # of 3rd shock to variance of second variable, horizon 40.
 ```
 
-Sentiment shocks explain `r round(100*mean(vardecomp[2,2,40,,3]))`\% of the variance of GDP at horizon 40. TFP-news shocks explain `r round(100*mean(vardecomp[2,2,40,,2]))`\%, and the two shocks jointly explain `r round(100*mean(vardecomp[2,2,40,,2]+vardecomp[2,2,40,,3]))`\%.
+The fitted sentiment direction accounts for `r round(100*mean(vardecomp[2,2,40,3]))`\% of GDP's 40-step forecast-error variance. TFP-news shocks explain `r round(100*mean(vardecomp[2,2,40,2]))`\%, and the two shocks jointly explain `r round(100*mean(vardecomp[2,2,40,2]+vardecomp[2,2,40,3]))`\%.
 
 ## Restrictions based on narrative historical decomposition {#NarrativeHistDecomp}
 

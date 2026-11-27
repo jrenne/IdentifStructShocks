@@ -1,0 +1,148 @@
+SCIENTIFIC REVIEW — STRUCTURAL SHOCKS — 27 NOVEMBER 2026
+
+Scope and method
+All ten substantive chapters, the active appendix, displayed statements,
+assumptions, derivations, empirical interpretations and executable teaching
+applications were reviewed. Commented archival material was excluded from
+published-content claims. No separate exercise collection is contained in
+this book: its worked applications provide the practical material reviewed.
+The work combines mathematical derivations, checks against primary sources,
+numerical counterexamples, independent regression tests, execution of the R
+applications, and inspection of the rebuilt book. This is an error-correction
+review, not a claim that economic identifying assumptions have been verified
+in the data or that every possible scientific error has been ruled out.
+
+1. VARs, VARMA, impulse responses and estimation
+Distinguish causal stability from stationarity of arbitrary/noncausal
+solutions; distinguish square summability from absolute summability and
+fundamental structural shocks from Wold innovations. Separate orthogonality
+from component independence. Correct the orientation of covariance blocks,
+OLS products, parameter rows and Gaussian joint asymptotic covariances.
+State the conditions for conditional Gaussian MLE, rank and covariance
+positive definiteness, and distinguish conditional and stationary likelihoods.
+Use common estimation samples for lag comparisons. Replace the purported
+system LR test based on restricted equationwise OLS by a system Wald test.
+Correct GDP-growth versus annual-inflation units and interpretations.
+
+2. Short-run, long-run and mixed identification
+Replace an unsolved forward-looking illustration by an explicit backward-
+looking model with the stated recursive impact restrictions. Explain why
+restriction counts alone do not establish rank or global uniqueness. Include
+the impact-period response in cumulative effects. Construct the Blanchard-
+Quah impact matrix analytically while preserving BB'=Omega, and check it
+against an orthogonal-angle calculation. Distinguish GNP log responses from
+changes in output levels. Convert Canadian quarterly arithmetic growth to
+100 times log growth before cumulation. Check mixed restrictions, covariance
+factorization and the required rank condition numerically.
+
+3. Inference and bootstrap
+Correct VAR(p) IRF matrix multiplication order. Clarify estimator limits,
+Monte Carlo plug-in scaling, admissibility of covariance draws and the delta
+method. Distinguish pointwise repeated-sampling coverage from simultaneous
+bands and from quantiles over rotations. Preserve joint residual vectors.
+Correct mean-bias estimation, intercept handling and stability shrinkage in
+bootstrap-after-bootstrap, including preservation of the fitted mean.
+
+4–5. Sign and zero restrictions
+Distinguish O(n) from rotations SO(n), use Haar QR signs and centered
+spherical draws, and use null-space rank rather than the number of zero
+rows. Check every separate sign inequality and all bootstrap groups. Correct
+the per-shock summaries. Describe conditional rotation quantiles without
+claiming sampling coverage or a complete identified set. Explain the
+selection and tradeoffs of penalty-function identification.
+
+6. Forecast-error variance maximization
+Use an H-step forecast convention consistently. Correct the window weights
+when H1>1: responses before H1 still contribute. State eigenvalue uniqueness
+conditions and distinguish a maximizing statistical direction from an
+economic label. Report the levels-VAR examples as finite-horizon point
+estimates, avoiding unsupported stationary-bootstrap coverage claims.
+
+7. Non-Gaussian identification
+Recompute density illustrations from normalized distributions, standardize
+the Student innovation, and correct the Gaussian-independence interpretation.
+State independent-component assumptions and sign/permutation ambiguity.
+Qualify consistency under misspecified pseudo-densities and numerical local
+optima. Correct Student log-density derivatives; replace a nonintegrable
+purported density by a normalized, unit-variance quartic density. Use a
+converged multistart ICA example and avoid automatic economic labels from
+column numbers. Explain why a common stochastic-variance regime generally
+induces unconditional dependence and need not satisfy ICA assumptions.
+
+8. Local projections and external instruments
+Distinguish unit-effect from one-standard-deviation normalization, keeping
+one fixed impact scale over horizons. Correct HAC sample scaling and the
+matrix autocovariance transpose. Explain that TSLS uses fitted projections,
+not regression residuals. State multivariate rank and lead-lag exclusion
+conditions and the limits of finite lag controls. Distinguish announcement
+news from an automatically valid policy instrument, and distinguish strong-
+instrument inference from weak-identification robustness. Activate and
+execute the LP-IV application; add first-stage diagnostics. The empirical
+SVAR-IV and LP-IV specifications have F statistics below one, so their
+conventional bands are explicitly not presented as reliable confidence
+statements. Add a controlled, strongly instrumented example with known IRFs.
+
+9. Panel VARs
+Correct the within-transformed lag mean. Replace finite-sample unbiasedness
+claims for GMM by conditional consistency statements. State the asymptotic
+target and cross-sectional conditions for mean-group estimates. Explain why
+block-diagonal reduced-form covariance does not imply block-diagonal B or
+absence of contemporaneous structural spillovers.
+
+10. PCA and FAVAR
+Use sample centering and positive-semidefinite PCA algebra; clarify factor
+spaces and arbitrary signs. Fix the slow-variable column selection, retain
+K cleaned factors before the K+M state VAR, and correct simulation dimensions.
+Use the policy rate in levels explicitly, preserve contiguous monthly dates,
+restore original standard deviations and undo each series transformation
+correctly. Distinguish percentage points, 100-log responses and the second
+difference of log prices. Normalize the tightening to 25 basis points.
+
+Appendix
+Correct the covariance transpose, LR maximization and asymptotic reference,
+Gaussian covariance-MLE derivative and the OLS CLT argument. Qualify VARMA
+OLS/IV claims. Correct the normal-CDF table's row/column allocation and
+caption; use page-breaking statistical tables with repeated headers.
+
+Companion package
+The course pins IdSS 0.3.1 through a source archive and SHA-256 manifest.
+The library changes fix shared implementations instead of introducing
+course-specific substitutes. No datasets, exports or dependencies are added.
+International-data metadata now distinguishes quarterly arithmetic growth,
+annual arithmetic growth and annual CPI inflation.
+
+Primary sources consulted where needed
+Arias, Rubio-Ramirez and Waggoner (2018), Econometrica:
+https://doi.org/10.3982/ECTA14468
+Authors' working paper: https://documentos.fedea.net/documento/dt-2013-24/texto
+Stock and Watson (2018), Economic Journal:
+https://www.princeton.edu/~mwatson/papers/Stock_et_al-2018-The_Economic_Journal.pdf
+Bernanke, Boivin and Eliasz (2005), Quarterly Journal of Economics:
+https://faculty.wcas.northwestern.edu/lchrist/finc520/QJE.pdf
+Additional results are derived and checked directly; bibliographic citations
+already present in the book remain attached to their relevant claims.
+
+Validation
+- Complete HTML and PDF builds in separate fresh R sessions: passed.
+- Public PDF: 119 pages, visually inspected; 12 detailed mathematical/figure
+  pages inspected at higher resolution, with the 10 subsequently changed
+  caption/panel pages re-inspected after the final rebuild.
+- Final XeLaTeX logs with Arial and the portable TeX Gyre Heros fallback:
+  no warnings, overfull/underfull boxes or missing characters.
+- All 15 HTML pages: no missing local targets, missing anchors, duplicate
+  identifiers or unresolved Bookdown markers.
+- Independent density, score, CDF, rotation, proxy-normalization and FEVM
+  window identities: passed. The controlled LP-IV example also executed.
+- IdSS 0.3.1: full test suite passed, including 63 new scientific regression
+  assertions and existing compatibility tests for both companion books.
+- All 33 exported function-help examples executed successfully in separate
+  fresh R sessions, including dontrun/donttest examples.
+- R CMD check --no-manual: Status OK, with no errors, warnings or notes.
+- Companion API/data inventory and deliberate archive-corruption rejection:
+  passed. The frozen IdSS source SHA-256 is
+  ba58744823ea4fd79a0e0763931b9b7e4daece7be82b8257199697d08bb35ebe.
+- No data observations or distribution rights were changed by this review.
+  Existing source-specific attribution/licence notices continue to apply.
+- Local scientific review and validation are complete. Publication is a
+  separate operation; the review does not assert that a remote deployment
+  has already occurred.

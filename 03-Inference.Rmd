@@ -7,7 +7,7 @@ output:
 
 Consider the following SVAR model:
 \[y_t = \Phi_1 y_{t-1} + \dots + \Phi_p y_{t-p} + \varepsilon_t\]
-where $\varepsilon_t$ is a white noise sequence. This vector rewrites $\varepsilon_t=B\eta_t$ where $\mathbb{V}ar(\eta_t)=I$, which implies $\Omega_\varepsilon=BB'$.
+Assume the stable causal solution, with i.i.d. innovations of mean zero and positive-definite covariance. Treat the identifying map as locally smooth and uniquely normalized; weak or set identification needs additional inference methods. This vector rewrites $\varepsilon_t=B\eta_t$ where $\mathbb{V}ar(\eta_t)=I$, which implies $\Omega_\varepsilon=BB'$.
 
 The corresponding infinite MA representation (Eq. \@ref(eq:InfMA), or Wold representation, is:
 $$
@@ -15,11 +15,11 @@ y_t = \sum_{h=0}^\infty\Psi_h \eta_{t-h},
 $$
 where $\Psi_0=B$ and for $h=1,2,\dots$:
 $$
-\Psi_h = \sum_{j=1}^h\Psi_{h-j}\Phi_j,
+\Psi_h = \sum_{j=1}^h\Phi_j\Psi_{h-j},
 $$
 with $\Phi_j=0$ for $j>p$ (see Prop. \@ref(prp:computPsi) for this recursive computation of the $\Psi_j$'s).
 
-Inference on the VAR coefficients $\{\Phi_j\}_{j=1,...,p}$ is straightforward (standard OLS inference). But inference is more complicated regarding IRFs. Indeed, as shown by the previous equation, the (infinite) MA coefficients $\{\Psi_j\}_{j=1,...}$ are non-linear functions of the $\{\Phi_j\}_{j=1,...,p}$ and of $\Omega_\varepsilon$. An other issue pertain to small sample bias: typically, for persistent processes, auto-regressive parameters are known to be downward biased.
+Inference on the VAR coefficients $\{\Phi_j\}_{j=1,...,p}$ is straightforward (standard OLS inference). But inference is more complicated regarding IRFs. Indeed, as shown by the previous equation, the (infinite) MA coefficients $\{\Psi_j\}_{j=1,...}$ are non-linear functions of the dynamics and of the **identified** impact matrix $B$. The covariance $\Omega_\varepsilon$ alone does not identify them. Another issue concerns to small-sample bias: typically, for persistent processes, auto-regressive parameters are known to be downward biased.
 
 The main inference methods are the following:
 
@@ -33,7 +33,7 @@ The main inference methods are the following:
 
 We use Monte Carlo when we need to approximate the distribution of a variable whose distribution is unknown (here: the $\Psi_j$'s) but which is a function of another variable whose distribution is known (here, the $\Phi_j$'s).
 
-For instance, suppose we know the distribution of a random variable $X$, which takes values in $\mathbb{R}$, with density function $p$. Assume we want to compute the mean of $\varphi(X)$. We have:
+For instance, suppose we know the distribution of a random variable $X$, which takes values in $\mathbb{R}$, with density function $p$. Assume $\mathbb E|\varphi(X)|<\infty$ and that we want its mean. We have:
 $$
 \mathbb{E}(\varphi(X))=\int_{-\infty}^{+\infty}\varphi(x)p(x)dx
 $$
@@ -41,17 +41,17 @@ Suppose that the above integral does not have a simple expression. We cannot com
 $$
 \mathbb{E}(\varphi(X))\approx\frac{1}{N}\sum_{i=1}^N\varphi(X^{(i)}),
 $$
-where $\{X^{(i)}\}_{i=1,...,N}$ are $N$ independent draws of $X$. More generally, the distribution of $\varphi(X)$ can be approximated by the empirical distribution of the $\varphi(X^{(i)})$'s. Typically, if 10'000 values of $\varphi(X^{(i)})$ are drawn, the $5^{th}$ percentile of the p.d.f. of $\varphi(X)$ can be approximated by the $500^{th}$ value of the 10'000 draws of $\varphi(X^{(i)})$ (after arranging these values in ascending order).
+where $\{X^{(i)}\}_{i=1,...,N}$ are $N$ independent draws of $X$. More generally, the distribution of $\varphi(X)$ can be approximated by the empirical distribution of the $\varphi(X^{(i)})$'s. Typically, if 10'000 values of $\varphi(X^{(i)})$ are drawn, the $5^{th}$ percentile of the distribution of $\varphi(X)$ can be approximated by the $500^{th}$ value of the 10'000 draws of $\varphi(X^{(i)})$ (after arranging these values in ascending order).
 
-As regards the computation of confidence intervals around IRFs, one has to think of $\{\widehat{\Phi}_j\}_{j=1,...,p}$, and of $\widehat{\Omega}$ as $X$ and $\{\widehat{\Psi}_j\}_{j=1,...}$ as $\varphi(X)$. (Proposition \@ref(prp:OLSVAR2) provides us with the asymptotic distribution of the "$X$.")
+For IRF inference, collect the fitted autoregressive coefficients and covariance entries into $X$. The identified response vector is the nonlinear transformation $\varphi(X)$. Proposition \@ref(prp:OLSVAR2) gives the Gaussian joint sampling limit used for this approximation.
 
 To summarize, here are the steps one can implement to derive confidence intervals for the IRFs using the Monte-Carlo approach: For each iteration $k$,
 
-1. Draw $\{\widehat{\Phi}_j^{(k)}\}_{j=1,...,p}$ and $\widehat{\Omega}^{(k)}$ from their asymptotic distribution (using Proposition \@ref(prp:OLSVAR2)).
-2. Compute the matrix $B^{(k)}$ so that $\widehat{\Omega}^{(k)}=B^{(k)}B^{(k)'}$, according to your identification strategy.
+1. Draw from a plug-in approximation centered at the fitted coefficients, with covariance equal to the estimated limiting covariance divided by the usable sample size. Proposition \@ref(prp:OLSVAR2) supplies the Gaussian case. Non-Gaussian innovations require an appropriate joint covariance.
+2. A normal draw of covariance entries need not be positive definite. Use a suitable parameterization or reject inadmissible covariance draws and recognize the finite-sample effect of that truncation. Compute $B^{(k)}$ so that $\widehat{\Omega}^{(k)}=B^{(k)}B^{(k)'}$, according to your identification strategy.
 4. Compute the associated IRFs $\{\widehat{\Psi}_j\}^{(k)}$.
 
-Perform $N$ replications and report the median impulse response (and its confidence intervals).
+Keep the fitted IRF as the point estimate and use simulated quantiles for approximate **pointwise** intervals. Componentwise medians are optional summaries and need not form an IRF path satisfying one common structural model.
 
 The following code implements the Monte Carlo method.
 
@@ -85,7 +85,7 @@ median.IRFs.ordering <- res.svar.ordering$all.CI.median
 simulated.IRFs.ordering <- res.svar.ordering$simulated.IRFs
 ```
 
-Below we plot the estimated IRFs to a mom^netary policy shock, together with a sample of 50 IRFs simulated with the Monte Carlo method, and the median of all simulated IRFs.
+Below we plot the estimated IRFs to a monetary policy shock, together with a sample of 50 IRFs simulated with the Monte Carlo method, and the median of all simulated IRFs.
 
 ```{r inference1bis, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Estimated IRF associated with a monetary policy shock (black line) with simulated IRFs (red lines) and median IRF (blue line); Monte Carlo method.",warning=FALSE,message=FALSE}
 
@@ -107,18 +107,12 @@ Suppose $\beta$ is a vector of parameters and $\hat\beta$ is an estimator such t
 \]
 where $\overset{d}{\longrightarrow}$ denotes convergence in distribution, $\mathcal{N}(0,\Sigma_\beta)$ denotes a multivariate normal distribution with mean vector $0$ and covariance matrix $\Sigma_\beta$, and $T$ is the sample size.
 
-Let $\varphi(\beta) = (\varphi_1(\beta),\dots,\varphi_m(\beta))'$ be a continuously differentiable function with values in $\mathbb{R}^m$, and assume that $\partial \varphi_i/\partial \beta'$ is nonzero at $\beta$ for $i = 1,\dots,m$. Then, if $\varphi$ is not too nonlinear in a neighborhood of $\beta$, we approximately have
-\[
-\sqrt{T}\,(\varphi(\hat\beta)-\varphi(\beta))
-\overset{d}{\approx}
-\mathcal{N}\!\left(
-0,\;
-\frac{\partial \varphi}{\partial \beta'}
-\Sigma_\beta
-\frac{\partial \varphi'}{\partial \beta}
-\right),
-\]
-where $\frac{\partial \varphi}{\partial \beta'}$ denotes the Jacobian of $\varphi$ with respect to $\beta'$.
+Let $\varphi$ be continuously differentiable at the true $\beta$, with Jacobian $G=\partial\varphi/\partial\beta'$. Then
+$$
+\sqrt T\{\varphi(\hat\beta)-\varphi(\beta)\}
+\overset d\longrightarrow\mathcal N(0,G\Sigma_\beta G').
+$$
+The limit may be degenerate: nonzero derivatives are needed for a nondegenerate first-order approximation, not for the validity of the displayed statement. Highly nonlinear maps, near-unit roots and weak identification can make finite-sample normal intervals unreliable. The covariance of $\varphi(\hat\beta)$ is approximately $G\Sigma_\beta G'/T$; do not divide a covariance already scaled by $T$ a second time.
 
 Using this property, @Lutkepohl_1990 provides the asymptotic distributions of the $\Psi_j$'s. 
 
@@ -153,12 +147,12 @@ Using this property, @Lutkepohl_1990 provides the asymptotic distributions of th
 <!-- ``` -->
 
 
-A limit of the last two approaches (Monte Carlo and the Delta method) is that they rely on asymptotic results and the normality assumption. Boostrapping approaches are more robust in small-sample and non-normal situations.
+Both approaches use asymptotic sampling approximations. A Gaussian limit for an estimator does not require Gaussian shocks in every model. A correctly designed bootstrap may improve finite-sample approximations, but it is not automatically robust to heavy tails, heteroskedasticity, serial dependence, unit roots or weak identification.
 
 
 ## Bootstrap {#Bootstrap1}
 
-IRFs' confidence intervals are intervals where 90\% (or 95\%, 75\%, ...) of the IRFs would lie, if we were to repeat the estimation a large number of times in similar conditions ($T$ observations). We obviously cannot do this, because we have only one sample: $\{y_t\}_{t=1,..,T}$. But we can try to *construct* such samples.
+A nominal 90% confidence procedure covers the fixed true response at a specified horizon in approximately 90% of repeated samples under the maintained model. The true IRF does not vary across those samples. Pointwise intervals are not simultaneous 90% bands for an entire response path. A bootstrap approximates sampling uncertainty by generating artificial samples from the fitted model.
 
 Bootstrapping consists in:
 
@@ -176,10 +170,10 @@ Here is the algorithm for the non-parametric approach:
 $$
 y_t^{(k)}=\widehat{\Phi}_1 y_{t-1}^{(k)} + \dots + \widehat{\Phi}_p y_{t-p}^{(k)} + \hat\varepsilon_t^{(k)},
 $$
-with $\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^{(k)}}$, where $\{s_1^{(k)},..,s_T^{(k)}\}$ is a random set from $\{1,..,T\}^T$. (Note: in the parametric approach, we would draw $\hat\varepsilon_{t}^{(k)}$ from the $\mathcal{N}(0,BB')$ distribution)
-2. Re-estimate the SVAR and compute the IRFs $\{\widehat{\Psi}_j\}^{(k)}$.
+with $\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^{(k)}}$, where the indices are sampled independently with replacement. Resample entire centered residual vectors to preserve contemporaneous dependence, and specify presample observations or a justified burn-in. Ordinary residual resampling requires serially independent innovations; heteroskedastic or dependent alternatives need a suitable bootstrap design. (Note: in the parametric approach, we would draw $\hat\varepsilon_{t}^{(k)}$ from the $\mathcal{N}(0,BB')$ distribution)
+2. Re-estimate the VAR, reapply identification and column-sign normalizations, and compute the IRFs $\{\widehat{\Psi}_j\}^{(k)}$.
 
-Perform $N$ replications and report the median impulse response (and its confidence intervals).
+Keep the fitted IRF as the point estimate and use simulated quantiles for approximate **pointwise** intervals. Componentwise medians are optional summaries and need not form an IRF path satisfying one common structural model.
 
 The following code implements the bootstrap method.
 
@@ -214,15 +208,15 @@ simulated.IRFs.ordering.bootstrap <- res.svar.ordering$simulated.IRFs
 
 ## Bootstrap-after-bootstrap {#BootstrapAfter}
 
-The previous simple bootstrapping procedure deals with non-normality and small sample distribution, since we use the actual residuals. However, it does not deal with the *small sample bias*, stemming, in particular, from small-sample bias associated with OLS coefficient estimates $\{\widehat{\Phi}_j\}_{j=1,..,p}$. 
+The previous simple bootstrapping procedure deals with non-normality and small sample distribution, since we use the actual residuals. However, it does not deal with the *small-sample bias*, stemming, in particular, from small-sample bias associated with OLS coefficient estimates $\{\widehat{\Phi}_j\}_{j=1,..,p}$.
 
-The code below illustrates the small sample bias.
+The code below illustrates the small-sample bias.
 
-```{r inference3, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Estimated and bootstrapped coefficients.",warning=FALSE,message=FALSE}
+```{r inference3, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Estimated response and its bootstrap sampling approximation at horizon four. These are IRFs, not autoregressive coefficients.",warning=FALSE,message=FALSE}
 
 # Distribution of coefficients stemming from non-parametric bootstrap
 n <- length(considered.variables)
-h <- 5
+h <- 5 # array row 5 is response horizon 4
 par(mfrow=c(2,ifelse(round(n/2)==n/2,n/2,(n+1)/2)))
 for (i in 1:n){
   hist(simulated.IRFs.ordering.bootstrap[h,i,],xlab="",ylab="",
@@ -232,11 +226,11 @@ for (i in 1:n){
                 IRFs.ordering.bootstrap[h,i],0,100),c(2,2)),col="red")
   lines(array(c(median.IRFs.ordering.bootstrap[h,i],
                 median.IRFs.ordering.bootstrap[h,i],0,100),c(2,2)),col="blue")
-  text(IRFs.ordering.bootstrap[h,i],25,label="Estimated coef.",col="red")
+  text(IRFs.ordering.bootstrap[h,i],25,label="Estimated response",col="red")
 }
 ```
 
-The distribution of the bootstrapped coefficients is not centered around the estimated coefficients.
+The bootstrap IRF distribution need not be centered on the fitted IRF. One artificial sample illustrates a discrepancy; it is not itself a Monte Carlo coverage study.
 
 In the following code, we perform the VAR estimation and bootstrap inference after generating artificial data. We can then compare the IRFs and confidence intervals to the ``true'' parameters used to generate the data.
 
@@ -252,7 +246,7 @@ y0.star <- NULL
 for(k in 3:1){
   y0.star <- c(y0.star,y[k,])
 }
-small.sample <- simul.VAR(c=rep(0,dim(y)[2]),
+small.sample <- simul.VAR(c=cst,
                           Phi,
                           B.hat,
                           nb.sim = 100,
@@ -277,7 +271,7 @@ simulated.IRFs.small.sample <- res.svar.small.sample$simulated.IRFs
 ```
 
 
-```{r inference5, fig.align = 'left-aligned', out.width = "95%", fig.cap = "IRF associated with a monetary policy shock; sign-restriction approach.",warning=FALSE,message=FALSE}
+```{r inference5, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Monetary-policy responses under recursive identification: artificial-sample comparison or bias-corrected bootstrap.",warning=FALSE,message=FALSE}
 # True IRFs
 res.svar.ordering <-
   svar.ordering(y,p=3,
@@ -291,7 +285,7 @@ res.svar.ordering <-
 IRFs.ordering.true <- res.svar.ordering$IRFs
 
 # Distribution of coefficients resulting from the small sample VAR
-h <- 5
+h <- 5 # array row 5 is response horizon 4
 par(mfrow=c(2,ifelse(round(n/2)==n/2,n/2,(n+1)/2)))
 for (i in 1:n){
   hist(simulated.IRFs.small.sample[h,i,],xlab="",ylab="",
@@ -303,12 +297,12 @@ for (i in 1:n){
                 median.IRFs.small.sample[h,i],0,100),c(2,2)),col="blue")
   lines(array(c(IRFs.ordering.true[h,i],
                 IRFs.ordering.true[h,i],0,100),c(2,2)),col="black")
-  text(IRFs.small.sample[h,i],25,label="Estimated coef.",col="red")
+  text(IRFs.small.sample[h,i],25,label="Estimated response",col="red")
   text(IRFs.ordering.true[h,i],30,label="True coef.",col="black")
 }
 ```
 
-The main idea of the bootstrap-after-bootstrap of @Kilian_1998 is to run two consecutive boostraps: the objective of the first is to compute the bias, which can further be used to correct the initial estimates of the $\Phi_i$'s. Further, these corrected estimates are used ---in the second boostrap--- to compute a set of IRFs (as in the standard boostrap).
+The main idea of the bootstrap-after-bootstrap of @Kilian_1998 is to run two consecutive bootstraps: the objective of the first is to compute the bias, which can further be used to correct the initial estimates of the $\Phi_i$'s. Further, these corrected estimates are used ---in the second bootstrap--- to compute a set of IRFs (as in the standard bootstrap).
 
 More formally, the algorithm is as follows:
 
@@ -318,12 +312,12 @@ a. Construct a sample
 $$
 y_t^{(k)}=\widehat{\Phi}_1 y_{t-1}^{(k)} + \dots + \widehat{\Phi}_p y_{t-p}^{(k)} + \hat\varepsilon_t^{(k)},
 $$
-with $\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^{(k)}}$, where $\{s_1^{(k)},..,s_T^{(k)}\}$ is a random set from $\{1,..,T\}^T$.
+with $\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^{(k)}}$, where the indices are sampled independently with replacement. Resample entire centered residual vectors to preserve contemporaneous dependence, and specify presample observations or a justified burn-in. Ordinary residual resampling requires serially independent innovations; heteroskedastic or dependent alternatives need a suitable bootstrap design.
 b. Re-estimate the VAR and compute the coefficients $\{\widehat{\Phi}_j\}_{j=1,..,p}^{(k)}$.
 
-3. Perform $N$ replications and compute the median coefficients $\{\widehat{\Phi}_j\}_{j=1,..,p}^*$.
+3. Perform $N$ replications and compute the mean coefficients $\{\widehat{\Phi}_j\}_{j=1,..,p}^*$.
 4. Approximate the bias terms by $\widehat{\Theta}_j=\widehat{\Phi}_j^*-\widehat{\Phi}_j$.
-5. Construct the bias-corrected terms $\widetilde{\Phi}_j=\widehat{\Phi}_j-\widehat{\Theta}_j$.
+5. Construct $\widetilde\Phi_j=\widehat\Phi_j-\widehat\Theta_j$. This estimates and subtracts mean bias; it does not produce an exactly unbiased finite-sample estimator. Adjust the simulation intercept to preserve the fitted unconditional mean.
 6. **Second bootstrap.** For each iteration $k$:
 a. Construct a sample now from
 $$
@@ -333,17 +327,16 @@ b. Re-estimate the VAR and compute the coefficients $\{\widehat{\Phi}^*_j\}_{j=1
 c. Construct the bias-corrected estimates $\widetilde{\Phi}_j^{*(k)}=\widehat{\Phi}_j^{*(k)}-\widehat{\Theta}_j$.
 d. Compute the associated IRFs $\{\widetilde{\Psi}_j^{*(k)}\}_{j\ge 1}$.
 
-7. Perform $N$ replications and compute the median and the confidence interval of the set of IRFs.
+7. Repeat $N$ times and use simulated quantiles for approximate pointwise intervals under the maintained bootstrap assumptions. Retain the fitted response as the point estimate; componentwise medians are optional summaries.
 
 It should be noted that correcting for the bias can generate non-stationary results ($\tilde \Phi$ with eigenvalue with modulus $>1$). Solution (@Kilian_1998):
 
-In step 5, check if the largest eigenvalue of $\tilde\Phi$ is of modulus <1.
-If not, shrink the bias: for all $j$s, set $\widehat{\Theta}_j^{(i+1)}=\delta_{i+1}\widehat{\Theta}_j^{(i)}$, with $\delta_{i+1}=\delta_i-0.01$, starting with $\delta_1=1$ and $\widehat{\Theta}_j^{(1)} =\widehat{\Theta}_j$, and compute $\widetilde{\Phi}_j^{(i+1)}=\widehat{\Phi}_j-\widehat{\Theta}_j^{(i+1)}$ until the largest eigenvalue of $\tilde\Phi^{(i+1)}$ has modulus <1.
+For a stable original fit, test the spectral radius of the bias-corrected companion matrix. If it is at least one, replace the fixed estimated bias by $\delta\widehat\Theta_j$, with $\delta=1,.99,.98,\ldots,0$, until stability is restored. The weight multiplies the **original** bias each time; it must not compound successive shrinkage factors. Apply the corresponding stability rule to corrected bootstrap estimates; an unstable uncorrected bootstrap fit receives no stationarity-based bias correction. This procedure is intended for a stationary data-generating model, not as a cure for a genuine unit root.
 
 The following code implements the bootstrap-after-bootrap method.
 
 
-```{r inference6, fig.align = 'left-aligned', out.width = "95%", fig.cap = "IRF associated with a monetary policy shock; sign-restriction approach.",warning=FALSE,message=FALSE}
+```{r inference6, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Monetary-policy responses under recursive identification: artificial-sample comparison or bias-corrected bootstrap.",warning=FALSE,message=FALSE}
 library(IdSS);library(vars);library(Matrix)
 data("USmonthly")
 First.date <- "1965-01-01"

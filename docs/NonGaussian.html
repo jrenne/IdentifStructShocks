@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-26" />
+<meta name="date" content="2026-11-27" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -231,6 +231,7 @@ div.csl-indent {
 <li class="chapter" data-level="8.3.1" data-path="Projections.html"><a href="Projections.html#instruments-proxies-for-structural-shocks"><i class="fa fa-check"></i><b>8.3.1</b> Instruments (proxies for structural shocks)</a></li>
 <li class="chapter" data-level="8.3.2" data-path="Projections.html"><a href="Projections.html#SVARIVa"><i class="fa fa-check"></i><b>8.3.2</b> Situation B.1: SVAR-IV approach</a></li>
 <li class="chapter" data-level="8.3.3" data-path="Projections.html"><a href="Projections.html#LPIVa"><i class="fa fa-check"></i><b>8.3.3</b> Situation B.2: LP-IV</a></li>
+<li class="chapter" data-level="8.3.4" data-path="Projections.html"><a href="Projections.html#controlled-example-a-known-shock-and-a-strong-proxy"><i class="fa fa-check"></i><b>8.3.4</b> Controlled example: a known shock and a strong proxy</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="9" data-path="PanelVARs.html"><a href="PanelVARs.html"><i class="fa fa-check"></i><b>9</b> Panel VARs</a>
@@ -281,131 +282,57 @@ div.csl-indent {
 <h1><span class="header-section-number">Chapter 7</span> Identification based on non-normality of the shocks<a href="NonGaussian.html#NonGaussian" class="anchor-section" aria-label="Anchor link to header"></a></h1>
 <div id="intuition" class="section level2 hasAnchor" number="7.1">
 <h2><span class="header-section-number">7.1</span> Intuition<a href="NonGaussian.html#intuition" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>In this section, we show that the non-identification of the structural shocks (<span class="math inline">\(\eta_t\)</span>) is specific to the Gaussian case. We propose consistent estimation approaches for SVAR in the context of non-Gaussian shocks.</p>
-<!-- In a first part, we focus on non-Gaussian SVAR models; in a second part, we discuss the case of non-Gaussian SVARMA models. -->
-<p>We have seen in what precedes that we cannot identify <span class="math inline">\(B\)</span> based on first and second moments only. Since a Gaussian distribution is perfectly determined by the first two moments, it comes that one cannot achieve identification when the structural shocks are Gaussian. That is, even if we observe an infinite number of i.i.d. <span class="math inline">\(B \eta_t\)</span>, we cannot recover <span class="math inline">\(B\)</span> if the <span class="math inline">\(\eta_t\)</span>’s are Gaussian.</p>
-<p>Indeed, if <span class="math inline">\(\eta_t \sim \mathcal{N}(0,Id)\)</span>, then the distribution of <span class="math inline">\(\varepsilon_t \equiv B \eta_t\)</span> is <span class="math inline">\(\mathcal{N}(0,BB&#39;)\)</span>. Hence <span class="math inline">\(\Omega = B B&#39;\)</span> is observed (in the population), but for any orthogonal matrix <span class="math inline">\(Q\)</span> (i.e. <span class="math inline">\(QQ&#39;=Id\)</span>), we also have <span class="math inline">\(BQ \eta_t \sim \mathcal{N}(0,\Omega)\)</span>.</p>
-<p>To illustrate, consider the following bivariate Gaussian situations, with <span class="math inline">\(\Theta_1=0\)</span>:</p>
-<p><span class="math inline">\(\left[\begin{array}{c}\eta_{1,t}\\ \eta_{2,t}\end{array}\right]\sim \mathcal{N}(0,Id)\)</span>, with
-<span class="math inline">\(B = \left[\begin{array}{cc}
-1 &amp; 2 \\
--1 &amp; 1
-\end{array}\right]\)</span> and
-<span class="math inline">\(Q = \left[\begin{array}{cc}
-\cos(\pi/3) &amp; -\sin(\pi/3) \\
-\sin(\pi/3) &amp; \cos(\pi/3)
-\end{array}\right]\)</span> (rotation).</p>
-<p>Figure <a href="NonGaussian.html#fig:preMadeFigureICA">7.1</a> shows that the distributions of <span class="math inline">\(B \eta_t\)</span> and of <span class="math inline">\(BQ\eta_t\)</span> are identical. However, the impulse response functions associated with one of the other impulse matrix (<span class="math inline">\(B\)</span> or <span class="math inline">\(BQ\)</span>) are different. This is illustrated by Figure <a href="NonGaussian.html#fig:preMadeFigureICA2">7.2</a>, that shows the IRFs associated with two identical models (defined by Eq. <a href="basics.html#eq:VARMA111">(1.6)</a>), the only difference being the impulse matrix (<span class="math inline">\(B\)</span> or <span class="math inline">\(BQ\)</span>).</p>
-<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:preMadeFigureICA"></span>
-<img src="images/Figure_A.png" alt="This figure compares the distributions of two Gaussian bivariate vectors, $B \eta_t$ and $BQ\eta_t$, where $\eta_{t} \sim \mathcal{N}(0,Id)$ (therefore $\eta_{1,t}$ and $\eta_{2,t}$ are independent), and $Q$  is an orthogonal matrix." width="95%" />
+<p>Second moments alone do not identify an unrestricted impact matrix. With Gaussian shocks, the entire distribution of <span class="math inline">\(B\eta_t\)</span> is determined by <span class="math inline">\(BB&#39;\)</span>, so orthogonal rotations are observationally equivalent. With <strong>independent</strong> non-Gaussian components, higher-order distributional information can distinguish rotations. Non-normality alone is insufficient: the independence and rank assumptions matter.</p>
+<p>Consider
+<span class="math display">\[
+B=\begin{pmatrix}1&amp;2\\-1&amp;1\end{pmatrix},\qquad
+Q=\begin{pmatrix}\cos(\pi/3)&amp;-\sin(\pi/3)\\\sin(\pi/3)&amp;\cos(\pi/3)\end{pmatrix}.
+\]</span>
+The following figures are computed directly from normalized analytic densities, rather than imported as precomputed teaching images.</p>
+<div class="figure"><span style="display:block;" id="fig:preMadeFigureICA"></span>
+<img src="IdentifStructShocks_files/figure-html/preMadeFigureICA-1.png" alt="Gaussian observational equivalence: the laws of B times eta and BQ times eta coincide for independent standard normal innovations. Both have covariance BB'." width="95%" />
 <p class="caption">
-Figure 7.1: This figure compares the distributions of two Gaussian bivariate vectors, <span class="math inline">\(B \eta_t\)</span> and <span class="math inline">\(BQ\eta_t\)</span>, where <span class="math inline">\(\eta_{t} \sim \mathcal{N}(0,Id)\)</span> (therefore <span class="math inline">\(\eta_{1,t}\)</span> and <span class="math inline">\(\eta_{2,t}\)</span> are independent), and <span class="math inline">\(Q\)</span> is an orthogonal matrix.
+Figure 7.1: Gaussian observational equivalence: the laws of B times eta and BQ times eta coincide for independent standard normal innovations. Both have covariance BB’.
 </p>
 </div>
-<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:preMadeFigureICA2"></span>
-<img src="IdentifStructShocks_files/figure-html/preMadeFigureICA2-1.png" alt="This figure shows that the impulse response functions associated with an impulse matrix equal to $B$ (black line) or $BQ$ (red line) are different (even if $BB'=BQ(BQ)'$)." width="95%" />
+<p>The same reduced-form law can therefore support different structural response paths:</p>
+<div class="figure"><span style="display:block;" id="fig:preMadeFigureICA2"></span>
+<img src="IdentifStructShocks_files/figure-html/preMadeFigureICA2-1.png" alt="Responses under B (black) and BQ (red). The Gaussian reduced-form distribution is unchanged, but the structural interpretation differs. Horizons begin at impact zero." width="95%" />
 <p class="caption">
-Figure 7.2: This figure shows that the impulse response functions associated with an impulse matrix equal to <span class="math inline">\(B\)</span> (black line) or <span class="math inline">\(BQ\)</span> (red line) are different (even if <span class="math inline">\(BB&#39;=BQ(BQ)&#39;\)</span>).
+Figure 7.2: Responses under B (black) and BQ (red). The Gaussian reduced-form distribution is unchanged, but the structural interpretation differs. Horizons begin at impact zero.
 </p>
 </div>
-<p>Hence, in the Gaussian case, external restrictions (economic hypotheses) are needed to identify <span class="math inline">\(B\)</span> (see previous sections). But such restrictions may not be necessary if the structural shocks are not Gaussian. That is, the identification problem is very specific to normally-distributed <span class="math inline">\(\eta_t\)</span>’s (<span class="citation">Rigobon (<a href="#ref-Rigobon_2003">2003</a>)</span>, <span class="citation">Normandin and Phaneuf (<a href="#ref-NORMANDIN20041217">2004</a>)</span>, <span class="citation">Lanne and Lütkepohl (<a href="#ref-Lanne_Lutkepohl_2008">2008</a>)</span>).</p>
-<p>To better see why this can be the case, consider again a bivariate vector of independent structural shocks (<span class="math inline">\(\eta_{1,t}\)</span> and <span class="math inline">\(\eta_{2,t}\)</span>) but, now, assume that one of them is not Gaussian any more. Specifically, assume that <span class="math inline">\(\eta_{2,t}\)</span> is drawn from a Student distribution with 5 degrees of freedom:
-<span class="math inline">\(\eta_{1,t} \sim \mathcal{N}(0,1)\)</span>, <span class="math inline">\(\eta_{2,t} \sim t(5)\)</span>,
-<span class="math inline">\(B = \left[\begin{array}{cc}
-1 &amp; 2 \\
--1 &amp; 1
-\end{array}\right]\)</span> and
-<span class="math inline">\(Q = \left[\begin{array}{cc}
-\cos(\pi/3) &amp; -\sin(\pi/3) \\
-\sin(\pi/3) &amp; \cos(\pi/3)
-\end{array}\right]\)</span>.</p>
-<p>Figure <a href="NonGaussian.html#fig:preMadeFigureICAGaussianStudent">7.3</a> shows that, in this case, <span class="math inline">\(B \eta_t\)</span> and <span class="math inline">\(BQ\eta_t\)</span> do not have the same distribution any more (in spite of the fact that, in both cases, we have <span class="math inline">\(\mathbb{V}ar(\varepsilon_t)=BB&#39;\)</span>). This opens the door to the identification of the impulse matrix (<span class="math inline">\(BQ\)</span>) in the non-Gaussian case.</p>
-<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:preMadeFigureICAGaussianStudent"></span>
-<img src="images/Figure_C.png" alt="This figure compares the distributions of two Gaussian bivariate vectors, $B \eta_t$ and $BQ\eta_t$, where $\eta_t{1,t} \sim \mathcal{N}(0,1)$, $\eta_t{2,t} \sim t(5)$, and $Q$  is an orthogonal matrix." width="95%" />
+<p>Now take <span class="math inline">\(\eta_{1,t}\sim\mathcal N(0,1)\)</span> and <span class="math inline">\(\eta_{2,t}=\sqrt{3/5}\,T_t\)</span>, with <span class="math inline">\(T_t\sim t_5\)</span> independent of <span class="math inline">\(\eta_{1,t}\)</span>. The scaling is essential: an unscaled <span class="math inline">\(t_5\)</span> has variance <span class="math inline">\(5/3\)</span>, whereas both innovations here have unit variance. Thus <span class="math inline">\(B\eta_t\)</span> and <span class="math inline">\(BQ\eta_t\)</span> retain the same covariance <span class="math inline">\(BB&#39;\)</span> but generally have different distributions.</p>
+<div class="figure"><span style="display:block;" id="fig:preMadeFigureICAGaussianStudent"></span>
+<img src="IdentifStructShocks_files/figure-html/preMadeFigureICAGaussianStudent-1.png" alt="One standard normal and one variance-standardized Student innovation. The two reduced-form distributions differ despite identical covariance BB'. The Student component is sqrt(3/5) times t with five degrees of freedom." width="95%" />
 <p class="caption">
-Figure 7.3: This figure compares the distributions of two Gaussian bivariate vectors, <span class="math inline">\(B \eta_t\)</span> and <span class="math inline">\(BQ\eta_t\)</span>, where <span class="math inline">\(\eta_t{1,t} \sim \mathcal{N}(0,1)\)</span>, <span class="math inline">\(\eta_t{2,t} \sim t(5)\)</span>, and <span class="math inline">\(Q\)</span> is an orthogonal matrix.
+Figure 7.3: One standard normal and one variance-standardized Student innovation. The two reduced-form distributions differ despite identical covariance BB’. The Student component is sqrt(3/5) times t with five degrees of freedom.
 </p>
 </div>
-<!-- NB: In both cases, we have $\mathbb{V}ar(\varepsilon_t)=BB'$. -->
-<!-- Example: Bivariate Student (5) case -->
-<!-- $\eta_{1,t} \sim t(5)$, $\eta_{2,t} \sim t(5)$, -->
-<!-- $B = \left[\begin{array}{cc} -->
-<!-- 1 & 2 \\ -->
-<!-- -1 & 1 -->
-<!-- \end{array}\right]$ and -->
-<!-- $Q = \left[\begin{array}{cc} -->
-<!-- \cos(\pi/3) & -\sin(\pi/3) \\ -->
-<!-- \sin(\pi/3) & \cos(\pi/3) -->
-<!-- \end{array}\right]$. -->
-<!-- $\Rightarrow$ Distribution of $B \eta_t$ versus that of $BQ\eta_t$? -->
-<!-- ```{r simulStudentStudent, eval=FALSE} -->
-<!-- theta.angle <- pi/3 -->
-<!-- Q <- matrix(c(cos(theta.angle),sin(theta.angle),-sin(theta.angle),cos(theta.angle)),2,2) -->
-<!-- #nb.sim <- 10^4 -->
-<!-- nb.sim <- 10^2 -->
-<!-- distri.1 <- list(type=c("gaussian"),name="Panel (a) Gaussian",name.4.table="Gaussian") -->
-<!-- distri.2 <- list(type=c("mixt.gaussian"),mu=0,sigma=5,p=.03,name="Panel (b) Mixture of Gaussian",name.4.table="Mixture of Gaussian") -->
-<!-- distri.3 <- list(type=c("student"),df=c(5),name="Panel (c) Student (df: 5)",name.4.table="Student (df: 5)") -->
-<!-- distri.4 <- list(type=c("student"),df=c(10),name="Panel (d) Student (df: 10)",name.4.table="Student (df: 10)") -->
-<!-- x.lim <- c(-7,7) -->
-<!-- y.lim <- c(-5,5) -->
-<!-- nb.points <- 100 -->
-<!-- x.points <- seq(x.lim[1],x.lim[2],length.out=nb.points) -->
-<!-- y.points <- x.points -->
-<!-- all.x <- c(matrix(x.points,nb.points,nb.points)) -->
-<!-- all.y <- c(t(matrix(x.points,nb.points,nb.points))) -->
-<!-- eps <- cbind(all.x,all.y) -->
-<!-- par(plt=c(.25,.9,.25,.8)) -->
-<!-- eta.1 <- simul.distri(distri.3,nb.sim) -->
-<!-- eta.2 <- simul.distri(distri.3,nb.sim) -->
-<!-- epsilon.C <- cbind(eta.1,eta.2) %*% t(C) -->
-<!-- epsilon.CQ <- cbind(eta.1,eta.2) %*% t(C %*% Q) -->
-<!-- Model$distri <- list(type=c("student","student"),df=c(5,5)) -->
-<!-- par(mfrow=c(1,2)) -->
-<!-- plot(epsilon.C[,1],epsilon.C[,2],pch=19, -->
-<!--      xlim=x.lim,ylim=y.lim,col="#00000044", -->
-<!--      xlab=expression(epsilon[1]), -->
-<!--      ylab=expression(epsilon[2]),cex.lab=1.6,cex.main=1.6, -->
-<!--      main=expression(paste("Distribution of ",epsilon[t]," = ",B,eta[t],sep=""))) -->
-<!-- z <- matrix(exp(g(eps,Model)),nb.points,nb.points) -->
-<!-- par(new=TRUE) -->
-<!-- max.z <- max(z) -->
-<!-- levels <- c(.01,.1,.3,.6,.9)*max.z -->
-<!-- contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2) -->
-<!-- plot(epsilon.CQ[,1],epsilon.CQ[,2],pch=19, -->
-<!--      xlim=x.lim,ylim=y.lim,col="#00000044", -->
-<!--      xlab=expression(epsilon[1]), -->
-<!--      ylab=expression(epsilon[2]),cex.lab=1.6,cex.main=1.6, -->
-<!--      main=expression(paste("Distribution of ",epsilon[t]," = ",BQ,eta[t],sep=""))) -->
-<!-- z <- matrix(exp(g(eps,Model)),nb.points,nb.points) -->
-<!-- par(new=TRUE) -->
-<!-- max.z <- max(z) -->
-<!-- levels <- c(.01,.1,.3,.6,.9)*max.z -->
-<!-- contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2) -->
-<!-- ``` -->
-<!-- NB: In both cases, we have $\mathbb{V}ar(\varepsilon_t)=BB'$. -->
-<!-- ```{r preMadeFigureICAStudentStudent, fig.align = 'left-aligned', out.width = "95%", fig.cap = "XXXX.", echo=FALSE} -->
-<!-- knitr::include_graphics("images/Figure_D.png") -->
-<!-- ``` -->
 </div>
 <div id="independent-component-analysis-ica" class="section level2 hasAnchor" number="7.2">
 <h2><span class="header-section-number">7.2</span> Independent Component Analysis (ICA)<a href="NonGaussian.html#independent-component-analysis-ica" class="anchor-section" aria-label="Anchor link to header"></a></h2>
 <!-- Without loss of generality, we can assume that $BB' = Id$ (i.e. $B$ is orthogonal). (If this is not the case, i.e. if $\mathbb{V}ar(\varepsilon_t)=\Omega \ne Id$, then one can pre-multiply the data by $\Omega^{-1/2}$.) -->
 <p>The exercise that consists in identifying non-Gaussian independent shocks out of linear combinations of these shocks is a well-known problem of the signal-processing literature, called <strong>independent component analysis (ICA)</strong>. Let us denote by <span class="math inline">\(C\)</span> the matrix that is such that <span class="math inline">\(C = \Omega^{-1/2}B\)</span>, where <span class="math inline">\(\Omega^{1/2}\)</span> results from the Cholesky decomposition of <span class="math inline">\(\Omega = BB&#39;\)</span> (implying, <span class="math inline">\(\Omega^{1/2}{\Omega^{1/2}}&#39;=\Omega\)</span>). It is easy to check that <span class="math inline">\(C\)</span> is an orthogonal matrix (and we have <span class="math inline">\(B = \Omega^{1/2}C\)</span>).</p>
-<p>The classical ICA problem is as follows: Find <span class="math inline">\(C\)</span> such that <span class="math inline">\(\varepsilon_t = C \eta_t\)</span> (or <span class="math inline">\(\eta_t = C&#39;\varepsilon_t\)</span>) given that:<a href="#fn12" class="footnote-ref" id="fnref12"><sup>12</sup></a></p>
+<p>The classical ICA problem is as follows: Find <span class="math inline">\(C\)</span> such that <span class="math inline">\(\varepsilon_t = C \eta_t\)</span> (or <span class="math inline">\(\eta_t = C&#39;\varepsilon_t\)</span>) given that:<a href="#fn9" class="footnote-ref" id="fnref9"><sup>9</sup></a></p>
 <ol style="list-style-type: lower-roman">
 <li>We observe the <span class="math inline">\(\varepsilon_t\)</span>’s,</li>
 <li>The components of <span class="math inline">\(\eta_t\)</span> are independent,</li>
 <li><span class="math inline">\(CC&#39;=Id\)</span> (i.e., <span class="math inline">\(C\)</span> is orthogonal).</li>
 </ol>
-<p>Figure <a href="NonGaussian.html#fig:ThreePlots">7.4</a> represents again some bivariate distributions. The black (red) lines correspond to the distributions of <span class="math inline">\(\eta_t\)</span> (<span class="math inline">\(C\eta_t\)</span>). It is important to note that the two components of vector <span class="math inline">\(C \eta_t\)</span> are not independent (contrary to those of <span class="math inline">\(\eta_t\)</span>).</p>
-<div class="figure" style="text-align: left"><span style="display:block;" id="fig:ThreePlots"></span>
-<img src="images/Figure_E.png" alt="The three plots represent the bivariate distributions of $\eta_t$ (black) and of $C\eta_t$ (red), where the two components of $\eta_t$ are independent, of unit variance, and $C$ is orthogonal. Hence, for each of the three plots, $\mathbb{V}ar(C\eta_t)=Id$." width="95%" />
+<p>Figure <a href="NonGaussian.html#fig:ThreePlots">7.4</a> compares independent innovations with their rotation. In the Gaussian panel, the rotated components remain independent. In the other panels, generic rotations create dependence despite zero covariance.</p>
+<div class="figure"><span style="display:block;" id="fig:ThreePlots"></span>
+<img src="IdentifStructShocks_files/figure-html/ThreePlots-1.png" alt="Innovation densities before rotation (black) and after rotation (red). All marginal innovation variances are one. The Gaussian panel is invariant; the non-Gaussian panels generally are not. Student components are variance standardized." width="95%" />
 <p class="caption">
-Figure 7.4: The three plots represent the bivariate distributions of <span class="math inline">\(\eta_t\)</span> (black) and of <span class="math inline">\(C\eta_t\)</span> (red), where the two components of <span class="math inline">\(\eta_t\)</span> are independent, of unit variance, and <span class="math inline">\(C\)</span> is orthogonal. Hence, for each of the three plots, <span class="math inline">\(\mathbb{V}ar(C\eta_t)=Id\)</span>.
+Figure 7.4: Innovation densities before rotation (black) and after rotation (red). All marginal innovation variances are one. The Gaussian panel is invariant; the non-Gaussian panels generally are not. Student components are variance standardized.
 </p>
 </div>
-<p>In all cases, we have <span class="math inline">\(\mathbb{V}ar(\varepsilon_t)=\mathbb{V}ar(\eta_t)=Id\)</span>. But the two components of <span class="math inline">\(\varepsilon_t\)</span> are not independent. For instance, in the last two cases, we have <span class="math inline">\(\mathbb{E}(\varepsilon_{2,t}|\varepsilon_{1,t}&gt;4)&lt;0\)</span> (whereas <span class="math inline">\(\mathbb{E}(\eta_{2,t}|\eta_{1,t}&gt;4)=0\)</span>). The objective of ICA is to rotate <span class="math inline">\(\varepsilon_t\)</span> to retrieve independent components (<span class="math inline">\(\eta_t\)</span>).</p>
+<p>For a two-dimensional rotation with cosine <span class="math inline">\(c\)</span> and sine <span class="math inline">\(s\)</span>, independent standardized components with finite fourth moments satisfy
+<span class="math display">\[
+\operatorname{Cov}\{(Q\eta)_1^2,(Q\eta)_2^2\}
+=c^2s^2(\kappa_1+\kappa_2-6),
+\]</span>
+where <span class="math inline">\(\kappa_j=\mathbb E(\eta_j^4)\)</span>. This is positive in the Student examples. Zero linear correlation does not imply independence; a conditional mean comparison alone would not be a general dependence test.</p>
 <div class="hypothesis">
 <p><span id="hyp:NonGauss" class="hypothesis"><strong>Hypothesis 7.1  </strong></span>Process <span class="math inline">\(\eta_t\)</span> satisfies:</p>
 <ol style="list-style-type: lower-roman">
@@ -419,12 +346,12 @@ with <span class="math inline">\(\mathbb{V}ar(\varepsilon_t) = Id\)</span> (i.e.
 </ol>
 </div>
 <div class="theorem">
-<p><span id="thm:EK2004" class="theorem"><strong>Theorem 7.1  (Eriksson, Koivunen (2004)) </strong></span>If Hypothesis <a href="NonGaussian.html#hyp:NonGauss">7.1</a> is satisfied and if at most one of the components of <span class="math inline">\(\eta\)</span> is Gaussian, then matrix <span class="math inline">\(C_0\)</span> is identifiable up to the post multiplication by <span class="math inline">\(DP\)</span>, where <span class="math inline">\(P\)</span> is a permutation matrix and <span class="math inline">\(D\)</span> is a diagonal matrix whose diagonal entries are 1 or <span class="math inline">\(-1\)</span>.}</p>
+<p><span id="thm:EK2004" class="theorem"><strong>Theorem 7.1  (Eriksson, Koivunen (2004)) </strong></span>If Hypothesis <a href="NonGaussian.html#hyp:NonGauss">7.1</a> is satisfied and if at most one of the components of <span class="math inline">\(\eta\)</span> is Gaussian, then matrix <span class="math inline">\(C_0\)</span> is identifiable up to the post multiplication by <span class="math inline">\(DP\)</span>, where <span class="math inline">\(P\)</span> is a permutation matrix and <span class="math inline">\(D\)</span> is a diagonal matrix whose diagonal entries are 1 or <span class="math inline">\(-1\)</span>.</p>
 </div>
 </div>
 <div id="pseudo-maximum-likelihood-pml-approach" class="section level2 hasAnchor" number="7.3">
 <h2><span class="header-section-number">7.3</span> Pseudo-Maximum Likelihood (PML) approach<a href="NonGaussian.html#pseudo-maximum-likelihood-pml-approach" class="anchor-section" aria-label="Anchor link to header"></a></h2>
-<p>Hence, non-normal structural shocks are identifiable. But how to estimate them based on observations of the <span class="math inline">\(\varepsilon_t\)</span>’s? <span class="citation">Gouriéroux, Monfort, and Renne (<a href="#ref-Gourieroux_Monfort_Renne_2017">2017</a>)</span> have proposed a <strong>Pseudo-Maximum Likelihood (PML)</strong> approach. This approach consists in maximizing a so-called <strong>pseudo log-likelihood function</strong>, based on a set of p.d.f. <span class="math inline">\(g_i (\eta_i), i=1,\ldots,n\)</span> (that may be different from the true p.d.f. of the <span class="math inline">\(\eta_{i,t}\)</span>’s):
+<p>Under these independence, non-Gaussianity and nonsingularity conditions, the statistical components are identifiable up to column signs and permutations. Economic labels require additional information. How can we estimate them based on observations of the <span class="math inline">\(\varepsilon_t\)</span>’s? <span class="citation">Gouriéroux, Monfort, and Renne (<a href="#ref-Gourieroux_Monfort_Renne_2017">2017</a>)</span> have proposed a <strong>Pseudo-Maximum Likelihood (PML)</strong> approach. This approach consists in maximizing a so-called <strong>pseudo log-likelihood function</strong>, based on a set of p.d.f. <span class="math inline">\(g_i (\eta_i), i=1,\ldots,n\)</span> (that may be different from the true p.d.f. of the <span class="math inline">\(\eta_{i,t}\)</span>’s):
 <span class="math display" id="eq:pseudolog">\[\begin{equation}
 \log \mathcal{L}_T (C) = \sum^T_{t=1} \sum^n_{i=1} \log g_i (c&#39;_i \varepsilon_t),\tag{7.1}
 \end{equation}\]</span>
@@ -433,7 +360,7 @@ The log-likelihood function <a href="NonGaussian.html#eq:pseudolog">(7.1)</a> is
 <span class="math display" id="eq:optimprob">\[\begin{equation}
 \widehat{C_T} = \arg \max_C \sum^T_{t=1} \sum^n_{i=1} \log g_i (c&#39;_i \varepsilon_t),\tag{7.2}
 \end{equation}\]</span>
-<p>The restrictions <span class="math inline">\(C&#39;C = Id\)</span> can be eliminated by parameterizing <span class="math inline">\(C\)</span> in such a way that, whatever the considered parameters, <span class="math inline">\(C\)</span> is orthogonal.<a href="#fn13" class="footnote-ref" id="fnref13"><sup>13</sup></a> <span class="citation">Gouriéroux, Monfort, and Renne (<a href="#ref-Gourieroux_Monfort_Renne_2017">2017</a>)</span> propose to use, for that, the Cayley’s representation: any orthogonal matrix with no eigenvalue equal to <span class="math inline">\(-1\)</span> can be written as
+<p>Orthogonality can be enforced by parameterizing <span class="math inline">\(C\)</span> in such a way that, whatever the considered parameters, <span class="math inline">\(C\)</span> is orthogonal.<a href="#fn10" class="footnote-ref" id="fnref10"><sup>10</sup></a> <span class="citation">Gouriéroux, Monfort, and Renne (<a href="#ref-Gourieroux_Monfort_Renne_2017">2017</a>)</span> propose to use, for that, the Cayley’s representation: any orthogonal matrix with no eigenvalue equal to <span class="math inline">\(-1\)</span> can be written as
 <span class="math display">\[\begin{equation}
 C(A) = (Id+A) (Id-A)^{-1},
 \end{equation}\]</span>
@@ -441,7 +368,7 @@ where <span class="math inline">\(A\)</span> is a skew symmetric (or antisymmetr
 <span class="math display">\[\begin{equation}
 A = (C(A)+Id)^{-1} (C(A)-Id).
 \end{equation}\]</span></p>
-<p>Hence, the PML estimator of matrix <span class="math inline">\(C\)</span> is obtained as <span class="math inline">\(\widehat{C_T} = C(\hat{A}_T),\)</span> where:
+<p>The Cayley chart excludes matrices with eigenvalue <span class="math inline">\(-1\)</span> and does not cover the whole orthogonal group in one chart. Multiple starting values and, when needed, other sign/permutation charts help search the criterion; convergence of a single numerical optimizer does not prove global maximization. Within a chosen chart, the PML estimate is written as <span class="math inline">\(\widehat{C_T} = C(\hat{A}_T),\)</span> where:
 <span class="math display" id="eq:optimprob2">\[\begin{equation}
 \hat{A}_T = \arg \max_{a_{i,j}, i&gt;j} \sum^T_{t=1} \sum^n_{i=1} \log g_i [c_i (A)&#39; \varepsilon_t].\tag{7.3}
 \end{equation}\]</span></p>
@@ -477,92 +404,119 @@ A = (C(A)+Id)^{-1} (C(A)-Id).
 <!-- Hyperbolic secant and the subgaussian distributions (see Table \@ref(tab:distriICA)): either one, or the other satisfy the inequality \@ref(eq:HKO) (see @Hyvarinen_Karhunen_Oja_2001). -->
 <!-- Note: Except for the Gaussian distribution, we have $\mathbb{E}[d^2 \log g(X)/d \varepsilon^2 - X d\log g(X)/d \varepsilon] < 0$ (i.e. Assumption\,4 is satisfied) when these pseudo-distributions coincide to the distribution of $X$. The subGaussian distribution is a mixture of Gaussian distributions: $X$ is drawn from this distribution if it is equal to $BY - (1-B)Y$, where $B$ is drawn from a Bernoulli distribution of parameter $1/2$ and $Y \sim \mathcal{N}(\sqrt{(\pi-2)/\pi},2/\pi)$. -->
 <!-- Under Hypotheses \@ref(hyp:NonGauss)-\@ref(hyp:NonGauss4), -->
-<p>Under assumptions on the <span class="math inline">\(g_i\)</span> functions (excluding the Gaussian distributions), <span class="citation">Gouriéroux, Monfort, and Renne (<a href="#ref-Gourieroux_Monfort_Renne_2017">2017</a>)</span> derive the asymptotic properties of the PML estimator. Specifically, the PML estimator <span class="math inline">\(\widehat{C_T}\)</span> of <span class="math inline">\(C_0\)</span> is consistent (in <span class="math inline">\(\mathcal{P}_0\)</span>, the set of matrices obtained by permutation and sign change of the columns of <span class="math inline">\(C_0\)</span>) and asymptotically normal, with speed of convergence <span class="math inline">\(1/\sqrt{T}\)</span>.</p>
-<p>The asymptotic variance-covariance matrix of <span class="math inline">\(vec \sqrt{T} (\widehat{C_T} - C_0)\)</span> is <span class="math inline">\(A^{-1} \left[\begin{array}{cc} \Gamma &amp; 0 \\ 0 &amp; 0 \end{array} \right] (A&#39;)^{-1}\)</span>, where matrices <span class="math inline">\(A\)</span> and <span class="math inline">\(\Gamma\)</span> are detailed in <span class="citation">Gouriéroux, Monfort, and Renne (<a href="#ref-Gourieroux_Monfort_Renne_2017">2017</a>)</span>.</p>
-<p>Note that the potential misspecification of pseudo-distributions <span class="math inline">\(g_i\)</span> has no effect on the consistency of these specific PML estimators.</p>
-<p>Table <a href="NonGaussian.html#tab:distriICA">7.1</a> reports usual p.d.f. and their derivatives. (The latter are needed to compute the asymptotic variance-covariance matrix of <span class="math inline">\(vec \sqrt{T} (\widehat{C_T} - C_0)\)</span>.)</p>
+<p>Consistency under misspecified pseudo-densities is <strong>conditional</strong>, not automatic. Besides independent components and adequate moments, the population contrast must be maximized at the true independent directions, up to admissible labels, with appropriate curvature and local identification. Under the regular conditions studied by <span class="citation">Gouriéroux, Monfort, and Renne (<a href="#ref-Gourieroux_Monfort_Renne_2017">2017</a>)</span>, an aligned estimate has a <span class="math inline">\(\sqrt T\)</span> normal limit in its free coordinates. The covariance formula is a sandwich involving both score variability and the derivative of the estimating equations.</p>
+<p>An arbitrary non-Gaussian pseudo-density need not satisfy these conditions. For example, a negative-quartic log contrast can favor mixing heavy-tailed independent components rather than recovering them: along a two-dimensional rotation, its expected second derivative at independence is proportional to <span class="math inline">\(\kappa_1+\kappa_2-6\)</span>, which is positive for leptokurtic components. A statistical ICA identification theorem therefore does not validate every numerical PML contrast or every local optimum.</p>
+<p>Tables <a href="NonGaussian.html#tab:distriICA">7.1</a> and <a href="NonGaussian.html#tab:distriICAscores">7.2</a> give normalized density families and the derivatives used in estimating-equation covariances. Each <span class="math inline">\(c\)</span> denotes the appropriate log normalizing constant.</p>
 <table>
-<caption><span id="tab:distriICA">Table 7.1: </span> This table reports usual p.d.f. and their derivatives.</caption>
+<caption><span id="tab:distriICA">Table 7.1: </span> Log densities for standardized innovations.</caption>
 <colgroup>
-<col width="8%" />
-<col width="31%" />
-<col width="25%" />
-<col width="35%" />
+<col width="28%" />
+<col width="71%" />
 </colgroup>
 <thead>
 <tr class="header">
-<th></th>
+<th>Density</th>
 <th><span class="math inline">\(\log g(x)\)</span></th>
-<th><span class="math inline">\(\dfrac{d \log g(x)}{d x}\)</span></th>
-<th><span class="math inline">\(\dfrac{d^2 \log g(x)}{d x^2}\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Gaussian</td>
-<td><span class="math inline">\(cst - x^2/2\)</span></td>
+<td><span class="math inline">\(c-x^2/2\)</span></td>
+</tr>
+<tr class="even">
+<td>Student, <span class="math inline">\(\nu&gt;4\)</span></td>
+<td><span class="math inline">\(c-\frac{1+\nu}{2}\log\{1+x^2/(\nu-2)\}\)</span></td>
+</tr>
+<tr class="odd">
+<td>Hyperbolic secant</td>
+<td><span class="math inline">\(c-\log\cosh(\pi x/2)\)</span></td>
+</tr>
+<tr class="even">
+<td>Standardized quartic</td>
+<td><span class="math inline">\(c-a x^4\)</span></td>
+</tr>
+</tbody>
+</table>
+<table style="width:100%;">
+<caption><span id="tab:distriICAscores">Table 7.2: </span> Log-density derivatives. Here <span class="math inline">\(\operatorname{sech}(u)=1/\cosh(u)\)</span>.</caption>
+<colgroup>
+<col width="25%" />
+<col width="33%" />
+<col width="40%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Density</th>
+<th><span class="math inline">\(d\log g(x)/dx\)</span></th>
+<th><span class="math inline">\(d^2\log g(x)/dx^2\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Gaussian</td>
 <td><span class="math inline">\(-x\)</span></td>
 <td><span class="math inline">\(-1\)</span></td>
 </tr>
 <tr class="even">
-<td>Student <span class="math inline">\(t(\nu&gt;4)\)</span></td>
-<td><span class="math inline">\(-\dfrac{1-\nu}{2}\log\left( 1 +\dfrac{x^2}{\nu-2} \right)\)</span></td>
-<td><span class="math inline">\(-\dfrac{x(1+\nu)}{\nu - 2 + x^2}\)</span></td>
-<td><span class="math inline">\(- (1+\nu)  \dfrac{\nu - 2 - x^2}{\nu - 2 + x^2}\)</span></td>
+<td>Student, <span class="math inline">\(\nu&gt;4\)</span></td>
+<td><span class="math inline">\(-\frac{(1+\nu)x}{\nu-2+x^2}\)</span></td>
+<td><span class="math inline">\(-\frac{(1+\nu)(\nu-2-x^2)}{(\nu-2+x^2)^2}\)</span></td>
 </tr>
 <tr class="odd">
 <td>Hyperbolic secant</td>
-<td><span class="math inline">\(cst - \log\left( \cosh\left\{\dfrac{\pi}{2}x\right\} \right)\)</span></td>
-<td><span class="math inline">\(-\dfrac{\pi}{2}   anh\left(\dfrac{\pi}{2}x\right)\)</span></td>
-<td><span class="math inline">\(-\left(\dfrac{\pi}{2}\dfrac{1}{\cosh\left(\dfrac{\pi}{2}x\right)}\right)^2\)</span></td>
+<td><span class="math inline">\(-\frac\pi2\tanh(\pi x/2)\)</span></td>
+<td><span class="math inline">\(-\frac{\pi^2}4\operatorname{sech}^2(\pi x/2)\)</span></td>
 </tr>
 <tr class="even">
-<td>Subgaussian</td>
-<td><span class="math inline">\(cst + \pi x^2 + \log \left(\cosh\left\{\dfrac{\pi}{2}x\right\}\right)\)</span></td>
-<td><span class="math inline">\(2\pi x+\dfrac{\pi}{2}\tanh\left(x \dfrac{\pi}{2}\right)\)</span></td>
-<td><span class="math inline">\(2\pi +\left(\dfrac{\pi}{2}\dfrac{1}{\cosh\left(\dfrac{\pi}{2}x\right)}\right)^2\)</span></td>
+<td>Standardized quartic</td>
+<td><span class="math inline">\(-4a x^3\)</span></td>
+<td><span class="math inline">\(-12a x^2\)</span></td>
 </tr>
 </tbody>
 </table>
-<div class="example">
-<p><span id="exm:GMR2017" class="example"><strong>Example 7.1  (Non-Gaussian monetary-policy shocks) </strong></span>We apply the PML-ICA approach on U.S. data coerving the period 1959:IV to 2015:I at the quarterly frequency (<span class="math inline">\(T=224\)</span>). We consider three dependent variables: inflation (<span class="math inline">\(\pi_t\)</span>), economic activity (<span class="math inline">\(z_t\)</span>, the output gap) and the nominal short-term interest rate (<span class="math inline">\(r_t\)</span>). Changes in the log of oil prices are added as an exogenous variable (<span class="math inline">\(x_t\)</span>).</p>
-<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="NonGaussian.html#cb85-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
-<span id="cb85-2"><a href="NonGaussian.html#cb85-2" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1959-04-01&quot;</span></span>
-<span id="cb85-3"><a href="NonGaussian.html#cb85-3" tabindex="-1"></a>Last.date  <span class="ot">&lt;-</span> <span class="st">&quot;2015-01-01&quot;</span></span>
-<span id="cb85-4"><a href="NonGaussian.html#cb85-4" tabindex="-1"></a>data <span class="ot">&lt;-</span> US3var</span>
-<span id="cb85-5"><a href="NonGaussian.html#cb85-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[(data<span class="sc">$</span>Date<span class="sc">&gt;=</span>First.date)<span class="sc">&amp;</span>(data<span class="sc">$</span>Date<span class="sc">&lt;=</span>Last.date),]</span>
-<span id="cb85-6"><a href="NonGaussian.html#cb85-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(data[<span class="fu">c</span>(<span class="st">&quot;infl&quot;</span>,<span class="st">&quot;y.gdp.gap&quot;</span>,<span class="st">&quot;r&quot;</span>)])</span>
-<span id="cb85-7"><a href="NonGaussian.html#cb85-7" tabindex="-1"></a>names.var <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;inflation&quot;</span>,<span class="st">&quot;real activity&quot;</span>,<span class="st">&quot;short-term rate&quot;</span>)</span>
-<span id="cb85-8"><a href="NonGaussian.html#cb85-8" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(Y)[<span class="dv">1</span>]</span>
-<span id="cb85-9"><a href="NonGaussian.html#cb85-9" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">dim</span>(Y)[<span class="dv">2</span>]</span></code></pre></div>
-</details>
-<p>Let us denote by <span class="math inline">\(W_t\)</span> the set of information made of the past values of <span class="math inline">\(y_t= [\pi_t,z_t,r_t]\)</span>, that is <span class="math inline">\(\{y_{t-1},y_{t-2},\dots\}\)</span>, and of exogenous variables <span class="math inline">\(\{x_{t},x_{t-1},\dots\}\)</span>. The reduced-form VAR model reads:
+<p>The Student row uses the variance-standardized Student density; <span class="math inline">\(\nu&gt;2\)</span> suffices for its variance normalization, and <span class="math inline">\(\nu&gt;4\)</span> gives a finite fourth moment. In the quartic row,
 <span class="math display">\[
-y_t  = \underbrace{\mu + \sum_{i=1}^{p} \Phi_i y_{t-i} + \Theta x_t}_{a(W_t;\theta)} + u_t
+a=\left\{\Gamma(3/4)/\Gamma(1/4)\right\}^2,\qquad
+g(x)=\frac{2a^{1/4}}{\Gamma(1/4)}e^{-ax^4}.
 \]</span>
-where the <span class="math inline">\(u_t\)</span>’s are assumed to be serially independent, with zero mean and variance-covariance matrix <span class="math inline">\(\Omega\)</span>.</p>
-<p>Matrices <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\Phi_i\)</span>, <span class="math inline">\(\Theta\)</span> and <span class="math inline">\(\Omega\)</span> are consistently estimated by OLS. Jarque-Bera tests support the hypothesis of non-normality for all residuals.</p>
+It integrates to one and has unit variance. Its kurtosis is below three. A positive quadratic term in an unbounded-support log density would instead make the previously displayed purported density nonintegrable.</p>
+<div class="example">
+<p><span id="exm:GMR2017" class="example"><strong>Example 7.1  (Non-Gaussian monetary-policy shocks) </strong></span>We illustrate PML-ICA on US3var, 1959 Q2–2015 Q1 (224 original quarterly observations). The variables are annualized GDP-deflator inflation, the output gap and the nominal federal funds rate. We use a pure VAR(6), leaving 218 regression dates. This is a teaching application, not an exact replication of the original paper.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb86"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb86-1"><a href="NonGaussian.html#cb86-1" tabindex="-1"></a>nb.lags <span class="ot">&lt;-</span> <span class="dv">6</span> <span class="co"># number of lags used in the VAR model</span></span>
-<span id="cb86-2"><a href="NonGaussian.html#cb86-2" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb86-3"><a href="NonGaussian.html#cb86-3" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>nb.lags){</span>
-<span id="cb86-4"><a href="NonGaussian.html#cb86-4" tabindex="-1"></a>  lagged.Y <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">matrix</span>(<span class="cn">NaN</span>,i,n),Y[<span class="dv">1</span><span class="sc">:</span>(T<span class="sc">-</span>i),])</span>
-<span id="cb86-5"><a href="NonGaussian.html#cb86-5" tabindex="-1"></a>  X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(X,lagged.Y)}</span>
-<span id="cb86-6"><a href="NonGaussian.html#cb86-6" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(X,data<span class="sc">$</span>commo) <span class="co"># add exogenous variables</span></span>
-<span id="cb86-7"><a href="NonGaussian.html#cb86-7" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,n,n<span class="sc">*</span>nb.lags);mu <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>,n)</span>
-<span id="cb86-8"><a href="NonGaussian.html#cb86-8" tabindex="-1"></a>effect.commo <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>,n)</span>
-<span id="cb86-9"><a href="NonGaussian.html#cb86-9" tabindex="-1"></a>U <span class="ot">&lt;-</span> <span class="cn">NULL</span> <span class="co"># Eta is the matrix of OLS residuals</span></span>
-<span id="cb86-10"><a href="NonGaussian.html#cb86-10" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
-<span id="cb86-11"><a href="NonGaussian.html#cb86-11" tabindex="-1"></a>  eq <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y[,i] <span class="sc">~</span> X)</span>
-<span id="cb86-12"><a href="NonGaussian.html#cb86-12" tabindex="-1"></a>  Phi[i,] <span class="ot">&lt;-</span> eq<span class="sc">$</span>coef[<span class="dv">2</span><span class="sc">:</span>(<span class="fu">dim</span>(Phi)[<span class="dv">2</span>]<span class="sc">+</span><span class="dv">1</span>)]</span>
-<span id="cb86-13"><a href="NonGaussian.html#cb86-13" tabindex="-1"></a>  mu[i] <span class="ot">&lt;-</span> eq<span class="sc">$</span>coef[<span class="dv">1</span>]</span>
-<span id="cb86-14"><a href="NonGaussian.html#cb86-14" tabindex="-1"></a>  U <span class="ot">&lt;-</span> <span class="fu">cbind</span>(U,eq<span class="sc">$</span>residuals)</span>
-<span id="cb86-15"><a href="NonGaussian.html#cb86-15" tabindex="-1"></a>  effect.commo[i] <span class="ot">&lt;-</span> eq<span class="sc">$</span>coef[<span class="fu">length</span>(eq<span class="sc">$</span>coef)]</span>
-<span id="cb86-16"><a href="NonGaussian.html#cb86-16" tabindex="-1"></a>}</span>
-<span id="cb86-17"><a href="NonGaussian.html#cb86-17" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">var</span>(U) <span class="co"># Covariance matrix of the OLS residuals.</span></span>
-<span id="cb86-18"><a href="NonGaussian.html#cb86-18" tabindex="-1"></a>Omeg12 <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega)) <span class="co"># Cholesky matrix associated with Omega (lower triang.)</span></span>
-<span id="cb86-19"><a href="NonGaussian.html#cb86-19" tabindex="-1"></a>Eps <span class="ot">&lt;-</span> U <span class="sc">%*%</span> <span class="fu">t</span>(<span class="fu">solve</span>(Omeg12)) <span class="co"># Recover associated structural shocks</span></span></code></pre></div>
+<div class="sourceCode" id="cb81"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb81-1"><a href="NonGaussian.html#cb81-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
+<span id="cb81-2"><a href="NonGaussian.html#cb81-2" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1959-04-01&quot;</span></span>
+<span id="cb81-3"><a href="NonGaussian.html#cb81-3" tabindex="-1"></a>Last.date  <span class="ot">&lt;-</span> <span class="st">&quot;2015-01-01&quot;</span></span>
+<span id="cb81-4"><a href="NonGaussian.html#cb81-4" tabindex="-1"></a>data <span class="ot">&lt;-</span> US3var</span>
+<span id="cb81-5"><a href="NonGaussian.html#cb81-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[(data<span class="sc">$</span>Date<span class="sc">&gt;=</span>First.date)<span class="sc">&amp;</span>(data<span class="sc">$</span>Date<span class="sc">&lt;=</span>Last.date),]</span>
+<span id="cb81-6"><a href="NonGaussian.html#cb81-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(data[<span class="fu">c</span>(<span class="st">&quot;infl&quot;</span>,<span class="st">&quot;y.gdp.gap&quot;</span>,<span class="st">&quot;r&quot;</span>)])</span>
+<span id="cb81-7"><a href="NonGaussian.html#cb81-7" tabindex="-1"></a>names.var <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;inflation&quot;</span>,<span class="st">&quot;real activity&quot;</span>,<span class="st">&quot;short-term rate&quot;</span>)</span>
+<span id="cb81-8"><a href="NonGaussian.html#cb81-8" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="fu">dim</span>(Y)[<span class="dv">1</span>]</span>
+<span id="cb81-9"><a href="NonGaussian.html#cb81-9" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">dim</span>(Y)[<span class="dv">2</span>]</span></code></pre></div>
+</details>
+<p>Let <span class="math inline">\(W_t\)</span> contain the past observations. The maintained conditional model is
+<span class="math display">\[
+y_t=\mu+\sum_{j=1}^p\Phi_jy_{t-j}+u_t,
+\qquad \mathbb E(u_t\mid W_t)=0.
+\]</span>
+Assume a stable causal specification, i.i.d. innovations and suitable finite moments. OLS estimates the reduced form under those assumptions. A commodity-price series is not automatically exogenous merely because it is a control, so no contemporaneous commodity-price control is imposed here. Marginal non-normality tests alone would not establish independent structural components.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb82"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb82-1"><a href="NonGaussian.html#cb82-1" tabindex="-1"></a>nb.lags <span class="ot">&lt;-</span> <span class="dv">6</span> <span class="co"># number of lags used in the VAR model</span></span>
+<span id="cb82-2"><a href="NonGaussian.html#cb82-2" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb82-3"><a href="NonGaussian.html#cb82-3" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>nb.lags){</span>
+<span id="cb82-4"><a href="NonGaussian.html#cb82-4" tabindex="-1"></a>  lagged.Y <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="fu">matrix</span>(<span class="cn">NaN</span>,i,n),Y[<span class="dv">1</span><span class="sc">:</span>(T<span class="sc">-</span>i),])</span>
+<span id="cb82-5"><a href="NonGaussian.html#cb82-5" tabindex="-1"></a>  X <span class="ot">&lt;-</span> <span class="fu">cbind</span>(X,lagged.Y)}</span>
+<span id="cb82-6"><a href="NonGaussian.html#cb82-6" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,n,n<span class="sc">*</span>nb.lags);mu <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>,n)</span>
+<span id="cb82-7"><a href="NonGaussian.html#cb82-7" tabindex="-1"></a>U <span class="ot">&lt;-</span> <span class="cn">NULL</span> <span class="co"># Eta is the matrix of OLS residuals</span></span>
+<span id="cb82-8"><a href="NonGaussian.html#cb82-8" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
+<span id="cb82-9"><a href="NonGaussian.html#cb82-9" tabindex="-1"></a>  eq <span class="ot">&lt;-</span> <span class="fu">lm</span>(Y[,i] <span class="sc">~</span> X)</span>
+<span id="cb82-10"><a href="NonGaussian.html#cb82-10" tabindex="-1"></a>  Phi[i,] <span class="ot">&lt;-</span> eq<span class="sc">$</span>coef[<span class="dv">2</span><span class="sc">:</span>(<span class="fu">dim</span>(Phi)[<span class="dv">2</span>]<span class="sc">+</span><span class="dv">1</span>)]</span>
+<span id="cb82-11"><a href="NonGaussian.html#cb82-11" tabindex="-1"></a>  mu[i] <span class="ot">&lt;-</span> eq<span class="sc">$</span>coef[<span class="dv">1</span>]</span>
+<span id="cb82-12"><a href="NonGaussian.html#cb82-12" tabindex="-1"></a>  U <span class="ot">&lt;-</span> <span class="fu">cbind</span>(U,eq<span class="sc">$</span>residuals)</span>
+<span id="cb82-13"><a href="NonGaussian.html#cb82-13" tabindex="-1"></a>}</span>
+<span id="cb82-14"><a href="NonGaussian.html#cb82-14" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">var</span>(U) <span class="co"># Covariance matrix of the OLS residuals.</span></span>
+<span id="cb82-15"><a href="NonGaussian.html#cb82-15" tabindex="-1"></a>Omeg12 <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega)) <span class="co"># Cholesky matrix associated with Omega (lower triang.)</span></span>
+<span id="cb82-16"><a href="NonGaussian.html#cb82-16" tabindex="-1"></a>Eps <span class="ot">&lt;-</span> U <span class="sc">%*%</span> <span class="fu">t</span>(<span class="fu">solve</span>(Omeg12)) <span class="co"># Whiten reduced-form residuals; independence is not yet established</span></span></code></pre></div>
 </details>
 <p>We want to estimate the orthogonal matrix <span class="math inline">\(C\)</span> such that <span class="math inline">\(u_t=\Omega^{1/2}C \eta_t\)</span>, where</p>
 <ul>
@@ -576,55 +530,47 @@ where the <span class="math inline">\(u_t\)</span>’s are assumed to be seriall
 By construction of <span class="math inline">\(\hat\Omega^{-1/2}_T\)</span>, it comes that the covariance matrix of these residuals is <span class="math inline">\(Id\)</span>.</p>
 <p>The pseudo density functions are distinct and asymmetric mixtures of Gaussian distributions.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="NonGaussian.html#cb87-1" tabindex="-1"></a>distri <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
-<span id="cb87-2"><a href="NonGaussian.html#cb87-2" tabindex="-1"></a>  <span class="at">type=</span><span class="fu">c</span>(<span class="st">&quot;mixt.gaussian&quot;</span>,<span class="st">&quot;mixt.gaussian&quot;</span>,<span class="st">&quot;mixt.gaussian&quot;</span>),</span>
-<span id="cb87-3"><a href="NonGaussian.html#cb87-3" tabindex="-1"></a>  <span class="at">df=</span><span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,<span class="cn">NaN</span>),</span>
-<span id="cb87-4"><a href="NonGaussian.html#cb87-4" tabindex="-1"></a>  <span class="at">p=</span><span class="fu">c</span>(<span class="fl">0.5</span>,.<span class="dv">5</span>,.<span class="dv">5</span>),<span class="at">mu=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">1</span>,.<span class="dv">1</span>),<span class="at">sigma=</span><span class="fu">c</span>(.<span class="dv">5</span>,.<span class="dv">7</span>,<span class="fl">1.3</span>))</span>
-<span id="cb87-5"><a href="NonGaussian.html#cb87-5" tabindex="-1"></a>AA<span class="fl">.0</span> <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>)</span>
-<span id="cb87-6"><a href="NonGaussian.html#cb87-6" tabindex="-1"></a>res.optim <span class="ot">&lt;-</span> <span class="fu">optim</span>(AA<span class="fl">.0</span>,func.<span class="fl">2.</span>minimize,</span>
-<span id="cb87-7"><a href="NonGaussian.html#cb87-7" tabindex="-1"></a>                   <span class="at">Y =</span> Eps, <span class="at">distri =</span> distri,</span>
-<span id="cb87-8"><a href="NonGaussian.html#cb87-8" tabindex="-1"></a>                   <span class="at">gr =</span> d.func.<span class="fl">2.</span>minimize,</span>
-<span id="cb87-9"><a href="NonGaussian.html#cb87-9" tabindex="-1"></a>                   <span class="at">method=</span><span class="st">&quot;Nelder-Mead&quot;</span>,</span>
-<span id="cb87-10"><a href="NonGaussian.html#cb87-10" tabindex="-1"></a>                   <span class="at">control=</span><span class="fu">list</span>(<span class="at">trace=</span><span class="cn">FALSE</span>,<span class="at">maxit=</span><span class="dv">1000</span>))</span>
-<span id="cb87-11"><a href="NonGaussian.html#cb87-11" tabindex="-1"></a>AA<span class="fl">.0</span> <span class="ot">&lt;-</span> res.optim<span class="sc">$</span>par</span>
-<span id="cb87-12"><a href="NonGaussian.html#cb87-12" tabindex="-1"></a>res.optim <span class="ot">&lt;-</span> <span class="fu">optim</span>(AA<span class="fl">.0</span>,func.<span class="fl">2.</span>minimize,d.func.<span class="fl">2.</span>minimize,</span>
-<span id="cb87-13"><a href="NonGaussian.html#cb87-13" tabindex="-1"></a>                   <span class="at">Y =</span> Eps, <span class="at">distri =</span> distri,</span>
-<span id="cb87-14"><a href="NonGaussian.html#cb87-14" tabindex="-1"></a>                   <span class="at">method=</span><span class="st">&quot;BFGS&quot;</span>,</span>
-<span id="cb87-15"><a href="NonGaussian.html#cb87-15" tabindex="-1"></a>                   <span class="at">control=</span><span class="fu">list</span>(<span class="at">trace=</span><span class="cn">FALSE</span>))</span>
-<span id="cb87-16"><a href="NonGaussian.html#cb87-16" tabindex="-1"></a>AA.est <span class="ot">&lt;-</span> res.optim<span class="sc">$</span>par</span>
-<span id="cb87-17"><a href="NonGaussian.html#cb87-17" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">ncol</span>(Y)</span>
-<span id="cb87-18"><a href="NonGaussian.html#cb87-18" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">make.M</span>(n)</span>
-<span id="cb87-19"><a href="NonGaussian.html#cb87-19" tabindex="-1"></a>A.est <span class="ot">&lt;-</span> <span class="fu">matrix</span>(M <span class="sc">%*%</span> AA.est,n,n)</span>
-<span id="cb87-20"><a href="NonGaussian.html#cb87-20" tabindex="-1"></a>C.PML <span class="ot">&lt;-</span> (<span class="fu">diag</span>(n) <span class="sc">+</span> A.est) <span class="sc">%*%</span> <span class="fu">solve</span>(<span class="fu">diag</span>(n) <span class="sc">-</span> A.est)</span>
-<span id="cb87-21"><a href="NonGaussian.html#cb87-21" tabindex="-1"></a>eta.PML <span class="ot">&lt;-</span> Eps <span class="sc">%*%</span> C.PML <span class="co"># eta.PML are the ICA-estimated structural shocks</span></span>
-<span id="cb87-22"><a href="NonGaussian.html#cb87-22" tabindex="-1"></a></span>
-<span id="cb87-23"><a href="NonGaussian.html#cb87-23" tabindex="-1"></a><span class="co"># Compute asymptotic covariance matrix of C.PML:</span></span>
-<span id="cb87-24"><a href="NonGaussian.html#cb87-24" tabindex="-1"></a>V <span class="ot">&lt;-</span> <span class="fu">make.Asympt.Cov.delta</span>(eta.PML,distri,C.PML)</span>
-<span id="cb87-25"><a href="NonGaussian.html#cb87-25" tabindex="-1"></a>param <span class="ot">&lt;-</span> <span class="fu">c</span>(C.PML)</span>
-<span id="cb87-26"><a href="NonGaussian.html#cb87-26" tabindex="-1"></a>st.dev <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">diag</span>(V))</span>
-<span id="cb87-27"><a href="NonGaussian.html#cb87-27" tabindex="-1"></a>t.stat <span class="ot">&lt;-</span> <span class="fu">c</span>(C.PML)<span class="sc">/</span><span class="fu">sqrt</span>(<span class="fu">diag</span>(V))</span>
-<span id="cb87-28"><a href="NonGaussian.html#cb87-28" tabindex="-1"></a><span class="fu">cbind</span>(param,st.dev,t.stat) <span class="co"># print results of PML estimation</span></span></code></pre></div>
+<div class="sourceCode" id="cb83"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb83-1"><a href="NonGaussian.html#cb83-1" tabindex="-1"></a>distri <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<span id="cb83-2"><a href="NonGaussian.html#cb83-2" tabindex="-1"></a>  <span class="at">type=</span><span class="fu">c</span>(<span class="st">&quot;mixt.gaussian&quot;</span>,<span class="st">&quot;mixt.gaussian&quot;</span>,<span class="st">&quot;mixt.gaussian&quot;</span>),</span>
+<span id="cb83-3"><a href="NonGaussian.html#cb83-3" tabindex="-1"></a>  <span class="at">df=</span><span class="fu">c</span>(<span class="cn">NaN</span>,<span class="cn">NaN</span>,<span class="cn">NaN</span>),</span>
+<span id="cb83-4"><a href="NonGaussian.html#cb83-4" tabindex="-1"></a>  <span class="at">p=</span><span class="fu">c</span>(<span class="fl">0.5</span>,.<span class="dv">5</span>,.<span class="dv">5</span>),<span class="at">mu=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">1</span>,.<span class="dv">1</span>),<span class="at">sigma=</span><span class="fu">c</span>(.<span class="dv">5</span>,.<span class="dv">7</span>,<span class="fl">1.3</span>))</span>
+<span id="cb83-5"><a href="NonGaussian.html#cb83-5" tabindex="-1"></a>starts <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>),<span class="fu">c</span>(.<span class="dv">3</span>,<span class="sc">-</span>.<span class="dv">2</span>,.<span class="dv">1</span>),<span class="fu">c</span>(<span class="sc">-</span>.<span class="dv">3</span>,.<span class="dv">2</span>,<span class="sc">-</span>.<span class="dv">1</span>),<span class="fu">c</span>(.<span class="dv">7</span>,.<span class="dv">1</span>,<span class="sc">-</span>.<span class="dv">4</span>),<span class="fu">c</span>(<span class="sc">-</span>.<span class="dv">5</span>,<span class="sc">-</span>.<span class="dv">3</span>,.<span class="dv">6</span>))</span>
+<span id="cb83-6"><a href="NonGaussian.html#cb83-6" tabindex="-1"></a>fits <span class="ot">&lt;-</span> <span class="fu">lapply</span>(starts,<span class="cf">function</span>(start) {</span>
+<span id="cb83-7"><a href="NonGaussian.html#cb83-7" tabindex="-1"></a>  first <span class="ot">&lt;-</span> <span class="fu">optim</span>(start,func.<span class="fl">2.</span>minimize,<span class="at">Y=</span>Eps,<span class="at">distri=</span>distri,</span>
+<span id="cb83-8"><a href="NonGaussian.html#cb83-8" tabindex="-1"></a>                 <span class="at">method=</span><span class="st">&quot;Nelder-Mead&quot;</span>,<span class="at">control=</span><span class="fu">list</span>(<span class="at">maxit=</span><span class="dv">3000</span>))</span>
+<span id="cb83-9"><a href="NonGaussian.html#cb83-9" tabindex="-1"></a>  <span class="fu">optim</span>(first<span class="sc">$</span>par,func.<span class="fl">2.</span>minimize,d.func.<span class="fl">2.</span>minimize,<span class="at">Y=</span>Eps,<span class="at">distri=</span>distri,</span>
+<span id="cb83-10"><a href="NonGaussian.html#cb83-10" tabindex="-1"></a>        <span class="at">method=</span><span class="st">&quot;BFGS&quot;</span>,<span class="at">control=</span><span class="fu">list</span>(<span class="at">maxit=</span><span class="dv">3000</span>,<span class="at">reltol=</span><span class="fl">1e-11</span>))</span>
+<span id="cb83-11"><a href="NonGaussian.html#cb83-11" tabindex="-1"></a>})</span>
+<span id="cb83-12"><a href="NonGaussian.html#cb83-12" tabindex="-1"></a>valid <span class="ot">&lt;-</span> <span class="fu">vapply</span>(fits,<span class="cf">function</span>(f) f<span class="sc">$</span>convergence<span class="sc">==</span><span class="dv">0</span> <span class="sc">&amp;&amp;</span> <span class="fu">is.finite</span>(f<span class="sc">$</span>value),<span class="fu">logical</span>(<span class="dv">1</span>))</span>
+<span id="cb83-13"><a href="NonGaussian.html#cb83-13" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">any</span>(valid))</span>
+<span id="cb83-14"><a href="NonGaussian.html#cb83-14" tabindex="-1"></a>fits <span class="ot">&lt;-</span> fits[valid]</span>
+<span id="cb83-15"><a href="NonGaussian.html#cb83-15" tabindex="-1"></a>res.optim <span class="ot">&lt;-</span> fits[[<span class="fu">which.min</span>(<span class="fu">vapply</span>(fits,<span class="st">`</span><span class="at">[[</span><span class="st">`</span>,<span class="fu">numeric</span>(<span class="dv">1</span>),<span class="st">&quot;value&quot;</span>))]]</span>
+<span id="cb83-16"><a href="NonGaussian.html#cb83-16" tabindex="-1"></a>AA.est <span class="ot">&lt;-</span> res.optim<span class="sc">$</span>par</span>
+<span id="cb83-17"><a href="NonGaussian.html#cb83-17" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">ncol</span>(Y)</span>
+<span id="cb83-18"><a href="NonGaussian.html#cb83-18" tabindex="-1"></a>M <span class="ot">&lt;-</span> <span class="fu">make.M</span>(n)</span>
+<span id="cb83-19"><a href="NonGaussian.html#cb83-19" tabindex="-1"></a>A.est <span class="ot">&lt;-</span> <span class="fu">matrix</span>(M <span class="sc">%*%</span> AA.est,n,n)</span>
+<span id="cb83-20"><a href="NonGaussian.html#cb83-20" tabindex="-1"></a>C.PML <span class="ot">&lt;-</span> (<span class="fu">diag</span>(n) <span class="sc">+</span> A.est) <span class="sc">%*%</span> <span class="fu">solve</span>(<span class="fu">diag</span>(n) <span class="sc">-</span> A.est)</span>
+<span id="cb83-21"><a href="NonGaussian.html#cb83-21" tabindex="-1"></a>eta.PML <span class="ot">&lt;-</span> Eps <span class="sc">%*%</span> C.PML <span class="co"># eta.PML are the ICA-estimated structural shocks</span></span>
+<span id="cb83-22"><a href="NonGaussian.html#cb83-22" tabindex="-1"></a></span>
+<span id="cb83-23"><a href="NonGaussian.html#cb83-23" tabindex="-1"></a><span class="co"># Compute asymptotic covariance matrix of C.PML:</span></span>
+<span id="cb83-24"><a href="NonGaussian.html#cb83-24" tabindex="-1"></a>V <span class="ot">&lt;-</span> <span class="fu">make.Asympt.Cov.delta</span>(eta.PML,distri,C.PML)</span>
+<span id="cb83-25"><a href="NonGaussian.html#cb83-25" tabindex="-1"></a>param <span class="ot">&lt;-</span> <span class="fu">c</span>(C.PML)</span>
+<span id="cb83-26"><a href="NonGaussian.html#cb83-26" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">is.finite</span>(V)),<span class="fu">max</span>(<span class="fu">abs</span>(<span class="fu">tcrossprod</span>(C.PML)<span class="sc">-</span><span class="fu">diag</span>(n)))<span class="sc">&lt;</span><span class="fl">1e-9</span>)</span>
+<span id="cb83-27"><a href="NonGaussian.html#cb83-27" tabindex="-1"></a>st.dev <span class="ot">&lt;-</span> <span class="fu">sqrt</span>(<span class="fu">pmax</span>(<span class="fu">diag</span>(V),<span class="dv">0</span>))</span>
+<span id="cb83-28"><a href="NonGaussian.html#cb83-28" tabindex="-1"></a><span class="fu">cbind</span>(param,st.dev) <span class="co"># local plug-in uncertainty, not economic shock labels</span></span></code></pre></div>
 </details>
-<pre><code>##             param      st.dev      t.stat
-##  [1,]  0.94415810 0.040851703  23.1118422
-##  [2,] -0.32715876 0.118796974  -2.7539318
-##  [3,]  0.03914869 0.074177500   0.5277704
-##  [4,]  0.32072656 0.119265875   2.6891729
-##  [5,]  0.93975313 0.041634130  22.5717008
-##  [6,]  0.11831536 0.060824355   1.9451971
-##  [7,] -0.07549801 0.071982457  -1.0488390
-##  [8,] -0.09915238 0.062188693  -1.5943795
-##  [9,]  0.99220404 0.007795917 127.2722745</code></pre>
-<p>(Note: it is always useful to combine two optimization algorithms, such as <code>Nelder-Mead</code> and <code>BFGS</code>.)</p>
-<p>We would obtain close results by neglecting commodity prices. In that case, one can simply use the function <code>estim.SVAR.ICA</code> of the <code>IdSS</code> package. Let us compare the <span class="math inline">\(C\)</span> matrix obtained in the two cases (with or without commodity prices):</p>
-<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb89"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb89-1"><a href="NonGaussian.html#cb89-1" tabindex="-1"></a>ICA.res.no.commo <span class="ot">&lt;-</span> <span class="fu">estim.SVAR.ICA</span>(Y,<span class="at">distri =</span> distri,<span class="at">p=</span><span class="dv">6</span>)</span>
-<span id="cb89-2"><a href="NonGaussian.html#cb89-2" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">cbind</span>(ICA.res.no.commo<span class="sc">$</span>C.PML,<span class="cn">NaN</span>,C.PML),<span class="dv">3</span>)</span></code></pre></div>
-</details>
-<pre><code>##        [,1]  [,2]   [,3] [,4]   [,5]  [,6]   [,7]
-## [1,]  0.956 0.287 -0.059  NaN  0.944 0.321 -0.075
-## [2,] -0.292 0.950 -0.108  NaN -0.327 0.940 -0.099
-## [3,]  0.025 0.121  0.992  NaN  0.039 0.118  0.992</code></pre>
+<pre><code>##           param   st.dev
+##  [1,]  0.199500 0.059392
+##  [2,]  0.433668 0.053138
+##  [3,] -0.878710 0.028040
+##  [4,] -0.944431 0.028058
+##  [5,]  0.324170 0.085727
+##  [6,] -0.054434 0.070969
+##  [7,]  0.261245 0.092708
+##  [8,]  0.840741 0.040562
+##  [9,]  0.474242 0.051864</code></pre>
+<p>Different starting values can locate different numerical optima. The selected criterion value, convergence and orthogonality are checked, but this is not a proof of a global maximum. The displayed covariance is the routine’s local plug-in ICA covariance under its identifying assumptions; its <span class="math inline">\(1/T\)</span> scaling is already included. Raw entry-wise ratios of <span class="math inline">\(C\)</span> to its standard errors are not a general test of economic identification.</p>
+<p>The package also offers the compact interface <code>estim.SVAR.ICA(Y,distri=distri,p=6)</code>. Its single search path need not select the same numerical optimum or ordering, so raw columns should not be compared without alignment.</p>
 <p>Once <span class="math inline">\(C\)</span> has been estimated, it remains to label the resulting structural shocks (components of <span class="math inline">\(\eta_{t}\)</span>). Postulated shocks are monetary-policy, supply, and demand shocks. This labelling can be based on the following considerations:</p>
 <ul>
 <li>Contractionary <strong>monetary-policy shocks</strong> have a negative impact on real activity and on inflation.</li>
@@ -633,27 +579,27 @@ By construction of <span class="math inline">\(\hat\Omega^{-1/2}_T\)</span>, it 
 </ul>
 <p>Let us compute the IRFs associated with the three structural shocks. (For the sake of comparison, the first line of plots shows the IRFs to a monetary-policy shock obtained from a Cholesky-based approach where the short-term rate is ordered last.)</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="NonGaussian.html#cb91-1" tabindex="-1"></a>IRF.Chol <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(n,<span class="dv">41</span>,n))</span>
-<span id="cb91-2"><a href="NonGaussian.html#cb91-2" tabindex="-1"></a>IRF.ICA  <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(n,<span class="dv">41</span>,n))</span>
-<span id="cb91-3"><a href="NonGaussian.html#cb91-3" tabindex="-1"></a>PHI <span class="ot">&lt;-</span> <span class="fu">list</span>();<span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>nb.lags){PHI[[i]]<span class="ot">&lt;-</span><span class="fu">array</span>(Phi,<span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">3</span>,nb.lags))[,,i]}</span>
-<span id="cb91-4"><a href="NonGaussian.html#cb91-4" tabindex="-1"></a><span class="cf">for</span>(jjjj <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
-<span id="cb91-5"><a href="NonGaussian.html#cb91-5" tabindex="-1"></a>  u.shock <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>,n)</span>
-<span id="cb91-6"><a href="NonGaussian.html#cb91-6" tabindex="-1"></a>  u.shock[jjjj] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb91-7"><a href="NonGaussian.html#cb91-7" tabindex="-1"></a>  IRF.Chol[,,jjjj] <span class="ot">&lt;-</span> </span>
-<span id="cb91-8"><a href="NonGaussian.html#cb91-8" tabindex="-1"></a>    <span class="fu">t</span>(<span class="fu">simul.VAR</span>(<span class="at">c=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">3</span>),<span class="at">Phi=</span>PHI,<span class="at">B=</span>Omeg12,<span class="at">nb.sim=</span><span class="dv">41</span>,</span>
-<span id="cb91-9"><a href="NonGaussian.html#cb91-9" tabindex="-1"></a>                <span class="at">y0.star=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">3</span><span class="sc">*</span>nb.lags),<span class="at">indic.IRF =</span> <span class="dv">1</span>,<span class="at">u.shock =</span> u.shock))</span>
-<span id="cb91-10"><a href="NonGaussian.html#cb91-10" tabindex="-1"></a>  IRF.ICA[,,jjjj]  <span class="ot">&lt;-</span> </span>
-<span id="cb91-11"><a href="NonGaussian.html#cb91-11" tabindex="-1"></a>    <span class="fu">t</span>(<span class="fu">simul.VAR</span>(<span class="at">c=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">3</span>),<span class="at">Phi=</span>PHI,<span class="at">B=</span>Omeg12<span class="sc">%*%</span>C.PML,<span class="at">nb.sim=</span><span class="dv">41</span>,</span>
-<span id="cb91-12"><a href="NonGaussian.html#cb91-12" tabindex="-1"></a>                <span class="at">y0.star=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">3</span><span class="sc">*</span>nb.lags),<span class="at">indic.IRF =</span> <span class="dv">1</span>,<span class="at">u.shock =</span> u.shock))</span>
-<span id="cb91-13"><a href="NonGaussian.html#cb91-13" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb85"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb85-1"><a href="NonGaussian.html#cb85-1" tabindex="-1"></a>IRF.Chol <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(n,<span class="dv">41</span>,n))</span>
+<span id="cb85-2"><a href="NonGaussian.html#cb85-2" tabindex="-1"></a>IRF.ICA  <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(n,<span class="dv">41</span>,n))</span>
+<span id="cb85-3"><a href="NonGaussian.html#cb85-3" tabindex="-1"></a>PHI <span class="ot">&lt;-</span> <span class="fu">list</span>();<span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>nb.lags){PHI[[i]]<span class="ot">&lt;-</span><span class="fu">array</span>(Phi,<span class="fu">c</span>(<span class="dv">3</span>,<span class="dv">3</span>,nb.lags))[,,i]}</span>
+<span id="cb85-4"><a href="NonGaussian.html#cb85-4" tabindex="-1"></a><span class="cf">for</span>(jjjj <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
+<span id="cb85-5"><a href="NonGaussian.html#cb85-5" tabindex="-1"></a>  u.shock <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>,n)</span>
+<span id="cb85-6"><a href="NonGaussian.html#cb85-6" tabindex="-1"></a>  u.shock[jjjj] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb85-7"><a href="NonGaussian.html#cb85-7" tabindex="-1"></a>  IRF.Chol[,,jjjj] <span class="ot">&lt;-</span> </span>
+<span id="cb85-8"><a href="NonGaussian.html#cb85-8" tabindex="-1"></a>    <span class="fu">t</span>(<span class="fu">simul.VAR</span>(<span class="at">c=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">3</span>),<span class="at">Phi=</span>PHI,<span class="at">B=</span>Omeg12,<span class="at">nb.sim=</span><span class="dv">41</span>,</span>
+<span id="cb85-9"><a href="NonGaussian.html#cb85-9" tabindex="-1"></a>                <span class="at">y0.star=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">3</span><span class="sc">*</span>nb.lags),<span class="at">indic.IRF =</span> <span class="dv">1</span>,<span class="at">u.shock =</span> u.shock))</span>
+<span id="cb85-10"><a href="NonGaussian.html#cb85-10" tabindex="-1"></a>  IRF.ICA[,,jjjj]  <span class="ot">&lt;-</span> </span>
+<span id="cb85-11"><a href="NonGaussian.html#cb85-11" tabindex="-1"></a>    <span class="fu">t</span>(<span class="fu">simul.VAR</span>(<span class="at">c=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">3</span>),<span class="at">Phi=</span>PHI,<span class="at">B=</span>Omeg12<span class="sc">%*%</span>C.PML,<span class="at">nb.sim=</span><span class="dv">41</span>,</span>
+<span id="cb85-12"><a href="NonGaussian.html#cb85-12" tabindex="-1"></a>                <span class="at">y0.star=</span><span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">3</span><span class="sc">*</span>nb.lags),<span class="at">indic.IRF =</span> <span class="dv">1</span>,<span class="at">u.shock =</span> u.shock))</span>
+<span id="cb85-13"><a href="NonGaussian.html#cb85-13" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:ICAFigIRF"></span>
-<img src="IdentifStructShocks_files/figure-html/ICAFigIRF-1.png" alt="The first row of plots shows the responses of the three endogenous variables to the monetary policy shock in the context of a Cholesky-idendtified SVAR (ordering: inflation, output gap, interest rate). The next three rows of plots show the repsonses of the endogenous variables to the three structural shocks identified by ICA. The last one (Shock 3) is close to the Cholesky-identified monetary policy shock." width="95%" />
+<img src="IdentifStructShocks_files/figure-html/ICAFigIRF-1.png" alt="The first row of plots shows the responses of the three endogenous variables to the monetary policy shock in the context of a Cholesky-identified SVAR (ordering: inflation, output gap, interest rate). The next three rows of plots show the responses of the endogenous variables to the three structural shocks identified by ICA. The ICA columns are statistical directions; their ordering and signs are not economic labels." width="95%" />
 <p class="caption">
-Figure 7.5: The first row of plots shows the responses of the three endogenous variables to the monetary policy shock in the context of a Cholesky-idendtified SVAR (ordering: inflation, output gap, interest rate). The next three rows of plots show the repsonses of the endogenous variables to the three structural shocks identified by ICA. The last one (Shock 3) is close to the Cholesky-identified monetary policy shock.
+Figure 7.5: The first row of plots shows the responses of the three endogenous variables to the monetary policy shock in the context of a Cholesky-identified SVAR (ordering: inflation, output gap, interest rate). The next three rows of plots show the responses of the endogenous variables to the three structural shocks identified by ICA. The ICA columns are statistical directions; their ordering and signs are not economic labels.
 </p>
 </div>
-<p>According to Figure <a href="NonGaussian.html#fig:ICAFigIRF">7.5</a>, Shock 1 is a supply shock, Shock 2 is a demand shock, and Shock 3 is a monetary-policy shock. Note that Shock 3 is close to the one resulting from the Cholesky approach.</p>
+<p>Use the response patterns as evidence when proposing economic labels, but do not assign supply, demand or monetary policy solely from the column number. The ICA assumptions identify independent statistical components up to signs and permutations; institutional knowledge or additional economic restrictions are required for the proposed interpretation. Similarity to a recursive policy response is a comparison, not an identification proof.</p>
 </div>
 <!-- @Gourieroux_Monfort_Renne_2017 show that the asymptotic propoerties of the PML estimator can be exploited to build a test whose null hypothesis is: -->
 <!-- *$H_0$: $B$ belongs to $\mathcal{P}_0$, where $\mathcal{P}_0$ is the set of orthogonal matrices obtained by permuting and changing the signs of the columns of a given orthogonal matrix $B_0$.* -->
@@ -782,14 +728,14 @@ Figure 7.5: The first row of plots shows the responses of the three endogenous v
 <span class="math display">\[
 \mathbb{V}ar(\eta_{k,t}|s_t) = \lambda_{s_t,k} \quad \mbox{for } k \in \{1,\dots,n\}
 \]</span></p>
-<p>Denoting by <span class="math inline">\(\Lambda_i\)</span> the diagonal matrix whose diagonal entries are the <span class="math inline">\(\lambda_{i,k}\)</span>’s, it comes that:
+<p>Assume zero conditional means, conditionally uncorrelated components and a <strong>constant</strong> nonsingular impact matrix <span class="math inline">\(B\)</span> across regimes. With <span class="math inline">\(\Lambda_i=\operatorname{diag}(\lambda_{i,1},\ldots,\lambda_{i,n})\)</span>,
 <span class="math display">\[
 \mathbb{V}ar(\eta_{t}|s_t) = \Lambda_{s_t},\quad \mbox{and}\quad \mathbb{V}ar(\varepsilon_{t}|s_t) = B\Lambda_{s_t}B&#39;.
 \]</span></p>
-<p>Without loss of generality, it can be assumed that <span class="math inline">\(\Lambda_1=Id\)</span>.</p>
-<p>In this context, <span class="math inline">\(B\)</span> is identified, apart from sign reversal of its columns if for all <span class="math inline">\(k \ne j \in \{1,\dots,n\}\)</span>, there is a regime <span class="math inline">\(i\)</span> s.t. <span class="math inline">\(\lambda_{i,k} \ne \lambda_{i,j}\)</span>. (Prop.1 in <span class="citation">Lanne, Lütkepohl, and Maciejowska (<a href="#ref-LANNE2010121">2010</a>)</span>).</p>
-<p>Bivariate regime case (<span class="math inline">\(M=2\)</span>): <span class="math inline">\(B\)</span> identified if the <span class="math inline">\(\lambda_{2,k}\)</span>’s are all different. That is, identification is ensured if “there is sufficient heterogeneity in the volatility changes” (<span class="citation">Lütkepohl and Netšunajev (<a href="#ref-LUTKEPOHL20172">2017</a>)</span>).</p>
-<p>If the regimes <span class="math inline">\(s_t\)</span> are exogenous and serially independent, then this situation is consistent with the “non-Gaussian” situation described above.</p>
+<p>If the reference-regime variances are positive, column scaling can normalize <span class="math inline">\(\Lambda_1=I\)</span>.</p>
+<p>In this context, <span class="math inline">\(B\)</span> is identified up to column signs and a consistently labelled permutation if for all <span class="math inline">\(k \ne j \in \{1,\dots,n\}\)</span>, there is a regime <span class="math inline">\(i\)</span> s.t. <span class="math inline">\(\lambda_{i,k} \ne \lambda_{i,j}\)</span>. (Prop.1 in <span class="citation">Lanne, Lütkepohl, and Maciejowska (<a href="#ref-LANNE2010121">2010</a>)</span>).</p>
+<p>Two-regime case (<span class="math inline">\(M=2\)</span>; the number of variables may exceed two): <span class="math inline">\(B\)</span> identified if the <span class="math inline">\(\lambda_{2,k}\)</span>’s are all different. That is, identification is ensured if “there is sufficient heterogeneity in the volatility changes” (<span class="citation">Lütkepohl and Netšunajev (<a href="#ref-LUTKEPOHL20172">2017</a>)</span>).</p>
+<p>A common random variance regime generally makes components <strong>dependent unconditionally</strong>, even if they are conditionally independent Gaussian variables and regimes are i.i.d. For conditionally independent components, <span class="math inline">\(\operatorname{Cov}(\eta_{i,t}^2,\eta_{j,t}^2)=\operatorname{Cov}(\lambda_{s_t,i},\lambda_{s_t,j})\)</span>, which need not vanish. Thus regime mixtures may be non-Gaussian without satisfying the independent-component assumptions of ICA. Heteroskedastic identification instead uses distinct variance profiles across regimes and the constancy of <span class="math inline">\(B\)</span>.</p>
 <!-- **SVARMA** -->
 <!-- In what precedes, we have seen that, if $y_t$ follows a VAR -->
 <!-- \begin{eqnarray*} -->
@@ -1009,17 +955,11 @@ Gouriéroux, Christian, Alain Monfort, and Jean-Paul Renne. 2017. <span>“Stati
 <div id="ref-Jarocinski_2021" class="csl-entry">
 Jarocinski, Marek. 2021. <span>“<span class="nocase">Estimating the Fed’s Unconventional Policy Shocks</span>.”</span> Working Paper Series 20210. European Central Bank. <a href="https://ideas.repec.org/p/ecb/ecbwps/20210.html">https://ideas.repec.org/p/ecb/ecbwps/20210.html</a>.
 </div>
-<div id="ref-Lanne_Lutkepohl_2008" class="csl-entry">
-Lanne, Markku, and Helmut Lütkepohl. 2008. <span>“Identifying Monetary Policy Shocks via Changes in Volatility.”</span> <em>Journal of Money, Credit and Banking</em> 40 (6): 1131–49. https://doi.org/<a href="https://doi.org/10.1111/j.1538-4616.2008.00151.x">https://doi.org/10.1111/j.1538-4616.2008.00151.x</a>.
-</div>
 <div id="ref-LANNE2010121" class="csl-entry">
 Lanne, Markku, Helmut Lütkepohl, and Katarzyna Maciejowska. 2010. <span>“Structural Vector Autoregressions with Markov Switching.”</span> <em>Journal of Economic Dynamics and Control</em> 34 (2): 121–31. https://doi.org/<a href="https://doi.org/10.1016/j.jedc.2009.08.002">https://doi.org/10.1016/j.jedc.2009.08.002</a>.
 </div>
 <div id="ref-LUTKEPOHL20172" class="csl-entry">
 Lütkepohl, Helmut, and Aleksei Netšunajev. 2017. <span>“Structural Vector Autoregressions with Heteroskedasticity: A Review of Different Volatility Models.”</span> <em>Econometrics and Statistics</em> 1: 2–18. https://doi.org/<a href="https://doi.org/10.1016/j.ecosta.2016.05.001">https://doi.org/10.1016/j.ecosta.2016.05.001</a>.
-</div>
-<div id="ref-NORMANDIN20041217" class="csl-entry">
-Normandin, Michel, and Louis Phaneuf. 2004. <span>“Monetary Policy Shocks:: Testing Identification Conditions Under Time-Varying Conditional Volatility.”</span> <em>Journal of Monetary Economics</em> 51 (6): 1217–43. https://doi.org/<a href="https://doi.org/10.1016/j.jmoneco.2003.11.002">https://doi.org/10.1016/j.jmoneco.2003.11.002</a>.
 </div>
 <div id="ref-Rigobon_2003" class="csl-entry">
 Rigobon, Roberto. 2003. <span>“<span>Identification Through Heteroskedasticity</span>.”</span> <em>The Review of Economics and Statistics</em> 85 (4): 777–92. <a href="https://doi.org/10.1162/003465303772815727">https://doi.org/10.1162/003465303772815727</a>.
@@ -1027,9 +967,9 @@ Rigobon, Roberto. 2003. <span>“<span>Identification Through Heteroskedasticity
 </div>
 <div class="footnotes">
 <hr />
-<ol start="12">
-<li id="fn12"><p>The <span class="math inline">\(\varepsilon_t\)</span>’s that we consider here are <em>standardized</em> VAR residuals, obtained by pre-multiplying the actual VAR residuals by <span class="math inline">\(\Omega^{-1/2}\)</span>.<a href="NonGaussian.html#fnref12" class="footnote-back">↩︎</a></p></li>
-<li id="fn13"><p><span class="citation">Jarocinski (<a href="#ref-Jarocinski_2021">2021</a>)</span> develops a ML approach that does not necessitates to parameterize the space of orthogonal matrices as he does not proceed under the assumption that <span class="math inline">\(C&#39;C\)</span> is orthogonal.<a href="NonGaussian.html#fnref13" class="footnote-back">↩︎</a></p></li>
+<ol start="9">
+<li id="fn9"><p>The <span class="math inline">\(\varepsilon_t\)</span>’s that we consider here are <em>standardized</em> VAR residuals, obtained by pre-multiplying the actual VAR residuals by <span class="math inline">\(\Omega^{-1/2}\)</span>.<a href="NonGaussian.html#fnref9" class="footnote-back">↩︎</a></p></li>
+<li id="fn10"><p><span class="citation">Jarocinski (<a href="#ref-Jarocinski_2021">2021</a>)</span> develops a ML approach that does not require to parameterize the space of orthogonal matrices without imposing an orthogonal mixing parameterization.<a href="NonGaussian.html#fnref10" class="footnote-back">↩︎</a></p></li>
 </ol>
 </div>
             </section>

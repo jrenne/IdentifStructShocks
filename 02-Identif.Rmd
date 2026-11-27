@@ -2,7 +2,7 @@
 
 ## The identification problem {#IdentifPbm}
 
-In Section \@ref(estimVAR), we have seen how to estimate $\mathbb{V}ar(\varepsilon_t) =\Omega$ and the $\Phi_k$ matrices in the context of a VAR model. But the IRFs are functions of $B$ and of the $\Phi_k$'s, not of $\Omega$ the $\Phi_k$'s (see Section \@ref(IRFSVARMA)). We have $\Omega = BB'$, which provides some restrictions on the components of $B$, but this is not sufficient to fully identify $B$. Indeed, seen a system of equations whose unknowns are the $b_{i,j}$'s (components of $B$), the system  $\Omega = BB'$ contains only $n(n+1)/2$ linearly independent equations. For instance, for $n=2$:
+In Section \@ref(estimVAR), we have seen how to estimate $\mathbb{V}ar(\varepsilon_t) =\Omega$ and the $\Phi_k$ matrices in the context of a VAR model. But the IRFs are functions of $B$ and of the $\Phi_k$'s, not of $\Omega$ the $\Phi_k$'s (see Section \@ref(IRFSVARMA)). We have $\Omega = BB'$, which provides some restrictions on the components of $B$, but this is not sufficient to fully identify $B$. Indeed, seen a system of equations whose unknowns are the $b_{i,j}$'s (components of $B$), the symmetric covariance matrix $\Omega=BB\prime$ supplies $n(n+1)/2$ distinct equations. Their nonlinearity means that counting equations is not a sufficient identification proof. For instance, for $n=2$:
 \begin{eqnarray*}
 &&\left[
 \begin{array}{cc}
@@ -33,7 +33,7 @@ b_{11}^2+b_{12}^2 & {\color{red}b_{11}b_{21}+b_{12}b_{22}} \\
 \right].
 \end{eqnarray*}
 
-We then have 3 linearly independent equations but 4 unknowns. Therefore, $B$ is not identified based on second-order moments. Additional restrictions are required to identify $B$. This section covers two standard identification schemes: **short-run** and **long-run** restrictions.
+We then have 3 distinct nonlinear equations but 4 unknowns. Therefore, $B$ is not identified based on second-order moments. Additional restrictions are required to identify $B$. This section covers two standard identification schemes: **short-run** and **long-run** restrictions.
 
 1. A **short-run restriction (SRR)** prevents a structural shock from affecting an endogenous variable contemporaneously.
 * It is easy to implement: the appropriate entries of $B$ are set to 0.
@@ -49,12 +49,12 @@ As illustrated by Section \@ref(Mixing), the two approaches can be combined (see
 
 ## A stylized example motivating short-run restrictions
 
-Let us consider a simple example that could motivate short-run restrictions. Consider the following stylized macro model:
+Consider an explicitly backward-looking example. Lagged inflation proxies expected inflation in the IS relation, and the policy rule reacts to current inflation. This specification makes the recursive impact restrictions transparent:
 \begin{equation}
 \begin{array}{clll}
-g_{t}&=& \bar{g}-\lambda(i_{t-1}-\mathbb{E}_{t-1}\pi_{t})+ \underbrace{{\color{blue}\sigma_d \eta_{d,t}}}_{\mbox{demand shock}}& (\mbox{IS curve})\\
+g_{t}&=& \bar{g}-\lambda(i_{t-1}-\pi_{t-1})+ \underbrace{{\color{blue}\sigma_d \eta_{d,t}}}_{\mbox{demand shock}}& (\mbox{IS curve})\\
 \Delta \pi_{t} & = & \beta (g_{t} - \bar{g})+ \underbrace{{\color{blue}\sigma_{\pi} \eta_{\pi,t}}}_{\mbox{cost push shock}} & (\mbox{Phillips curve})\\
-i_{t} & = & \rho i_{t-1} + \left[ \gamma_\pi \mathbb{E}_{t}\pi_{t+1}  + \gamma_g (g_{t} - \bar{g}) \right]\\
+i_{t} & = & \rho i_{t-1} + \left[ \gamma_\pi \pi_t  + \gamma_g (g_{t} - \bar{g}) \right]\\
 && \qquad \qquad+\underbrace{{\color{blue}\sigma_{mp} \eta_{mp,t}}}_{\mbox{Mon. Pol. shock}} & (\mbox{Taylor rule}),
 \end{array}(\#eq:systemI)
 \end{equation}
@@ -84,11 +84,11 @@ g_t\\
 \pi_t\\
 i_t
 \end{array}\right]
-= \Phi(L)
+= c+\Phi_1
 \left[\begin{array}{c}
 g_{t-1}\\
 \pi_{t-1}\\
-i_{t-1} +
+i_{t-1}
 \end{array}\right] +\underbrace{\underbrace{
 \left[
 \begin{array}{ccc}
@@ -99,7 +99,7 @@ i_{t-1} +
 \right]}_{=B} \eta_t.}_{=\varepsilon_t}(\#eq:BBBB)
 \end{equation}
 
-This is the **reduced-form** of the model. This representation suggests three additional restrictions on the entries of $B$; the latter matrix is therefore identified as soon as $\Omega = BB'$ is known (up to the signs of its columns).
+The constant vector $c$ and lag coefficients depend on the structural parameters; the plus sign separates the lag vector and current innovations. A forward-looking expectations model would require solving its expectations and equilibrium conditions before claiming a finite VAR representation. This is the **reduced form** of the backward-looking example. This representation suggests three additional restrictions on the entries of $B$; the latter matrix is therefore identified as soon as $\Omega = BB'$ is known (up to the signs of its columns).
 
 
 ## Cholesky: a specific short-run-restriction situation {#Cholesky}
@@ -117,12 +117,12 @@ This implies
 1. that column $n_1$ of $B$ has only 1 non-zero entry (this is the $n_1^{th}$ entry),
 2. that column $n_2$ of $B$ has 2 non-zero entries (the $n_1^{th}$ and the $n_2^{th}$ ones), etc.
 
-Without loss of generality, we can set $n_1=n$, $n_2=n-1$, etc. In this context, matrix $B$ is lower triangular. The Cholesky decomposition of $\Omega_{\varepsilon}$ then provides an appropriate estimate of $B$, since this matrix decomposition yields to a lower triangular matrix satisfying:
+Without loss of generality, we can set $n_1=n$, $n_2=n-1$, etc. In this context, matrix $B$ is lower triangular. Reordering the variables and shocks consistently produces a lower-triangular system. For positive-definite $\Omega$, its Cholesky factor with positive diagonal fixes the remaining column signs and provides an appropriate estimate of $B$, since this matrix decomposition yields to a lower triangular matrix satisfying:
 $$
 \Omega_\varepsilon = BB'.
 $$
 
-For instance, @DEDOLA20051543 estimate 5 structural VAR models for the US, the UK, Germany, France and Italy to analyse the monetary-policy transmission mechanisms. They estimate SVAR(5) models over the period 1975-1997. The shock-identification scheme is based on Cholesky decompositions, the ordering of the endogenous variables being: (1) the industrial production, (2) the consumer price index, (3) a commodity price index, (4) the short-term rate, (5) monetary aggregate and (6) the effective exchange rate (except for the US). This ordering implies that monetary policy (i.e., the short-term rate) reacts to the shocks affecting the first three variables but that the latter react to monetary policy shocks with a one-period lag only.
+For instance, @DEDOLA20051543 estimate 5 structural VAR models for the US, the UK, Germany, France and Italy to analyse the monetary-policy transmission mechanisms. They estimate SVAR(5) models over the period 1975-1997. The shock-identification scheme is based on Cholesky decompositions, the ordering of the endogenous variables being: (1) the industrial production, (2) the consumer price index, (3) a commodity price index, (4) the short-term rate, (5) monetary aggregate and (6) the effective exchange rate (except for the US). This ordering implies that monetary policy (i.e., the short-term rate) reacts to the shocks affecting the first three variables but that the latter react to monetary policy shocks only from the next period onward.
 
 Consider again the small structural example discussed above, whose reduced-form VAR representation is given in Eq. \@ref(eq:BBBB). If we reorder the structural shocks as $\eta_t = (\eta_{d,t},\eta_{\pi,t},\eta_{mp,t})'$ (the order being arbitrary), the impact matrix $B$ can be written as
 $$
@@ -171,7 +171,7 @@ where $S$, $r$ and $F$ respectively correspond to *slow-moving variables*, the p
 A critical observation is that all matrices $B$ with the block form in Eq. (\@ref(eq:BCEE)) (with $B_{rr}>0$) and satisfying $\Omega=BB'$ share the same intermediate column (that is, the same $B_{rr}$ and $B_{Fr}$). One such $B$ is obtained directly from the Cholesky decomposition of $\Omega=BB'$.
 
 
-```{r CEE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Response to a monetary-policy shock. Identification approach of Christiano, Eichenbaum and Evans (1996). Confidence intervals are obtained by boostrapping the estimated VAR model (see inference section).",warning=FALSE,message=FALSE}
+```{r CEE, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Response to a monetary-policy shock. Identification approach of Christiano, Eichenbaum and Evans (1996). Confidence intervals are obtained by bootstrapping the estimated VAR model (see inference section).",warning=FALSE,message=FALSE}
 library(IdSS)
 library(vars)
 data("USmonthly")
@@ -195,29 +195,29 @@ res.svar.ordering <- svar.ordering(y,p=3,
 
 ## Long-run restrictions {#LRrestr}
 
-Let us now turn to **long-run restrictions**. Such a restriction concerns the long-run influence of a shock on an endogenous variable. Let us consider for instance a structural shock that is assumed to have no "long-run influence" on GDP. How to express this? The long-run change in GDP can be expressed as $GDP_{t+h} - GDP_t$, with $h$ large. Note further that:
+Let us now turn to **long-run restrictions**. Such a restriction concerns the long-run influence of a shock on an endogenous variable. Let us consider for instance a structural shock that is assumed to have no "long-run influence" on GDP. How to express this? The long-run change in GDP can be expressed as $GDP_{t+h} - GDP_t$, with $h$ large, but the correct baseline for a date-$t$ shock is $GDP_{t-1}$, before its impact. Thus:
 $$
-GDP_{t+h} - GDP_t = \Delta GDP_{t+h} +\Delta GDP_{t+h-1} + \dots + \Delta GDP_{t+1}.
+GDP_{t+h}-GDP_{t-1}=\sum_{k=0}^h\Delta GDP_{t+k}.
 $$
 Hence, the fact that a given structural shock ($\eta_{i,t}$, say) has no long-run influence on GDP means that
 $$
-\lim_{h\rightarrow\infty}\frac{\partial GDP_{t+h}}{\partial \eta_{i,t}} = \lim_{h\rightarrow\infty} \frac{\partial}{\partial \eta_{i,t}}\left(\sum_{k=1}^h \Delta  GDP_{t+k}\right)= 0.
+\lim_{h\rightarrow\infty}\frac{\partial GDP_{t+h}}{\partial \eta_{i,t}} = \lim_{h\rightarrow\infty} \frac{\partial}{\partial \eta_{i,t}}\left(\sum_{k=0}^h \Delta GDP_{t+k}\right)= 0.
 $$
 
 As shown in the following sections, this long-run effect can be formulated as a function of $B$ and of the matrices $\Phi_i$ when $y_t$ (including $\Delta GDP_t$) follows a VAR process.
 
 ### The VAR(1) case
 
-Let us start with the VAR(1) case. We have:
+Assume a stable causal VAR, with the variables in the VAR stationary. The same cumulative-response argument applies to log output if its first difference is included. For VAR(1):
 \begin{eqnarray*}
 y_{t} &=& c+\Phi y_{t-1}+\varepsilon_{t}\\
 & = & c+\varepsilon_{t}+\Phi(c+\varepsilon_{t-1})+\ldots+\Phi^{k}(c+\varepsilon_{t-k})+\ldots \\
 & = & \mu +\varepsilon_{t}+\Phi\varepsilon_{t-1}+\ldots+\Phi^{k}\varepsilon_{t-k}+\ldots \\
 & = & \mu +B\eta_{t}+\Phi B\eta_{t-1}+\ldots+\Phi^{k}B\eta_{t-k}+\ldots,
 \end{eqnarray*}
-which is the Wold representation of $y_t$.
+which is a structural rotation of the Wold innovation representation of this stable VAR.
 
-The sequence of shocks $\{\eta_t\}$ determines the sequence $\{y_t\}$. What if $\{\eta_t\}$ is replaced with $\{\tilde{\eta}_t\}$, where $\tilde{\eta}_t=\eta_t$ if $t \ne s$ and $\tilde{\eta}_s=\eta_s + \gamma$? Assume $\{\tilde{y}_t\}$ is the associated "perturbated" sequence. We have $\tilde{y}_t = y_t$ if $t<s$. For $t \ge s$, the Wold decomposition of $\{\tilde{y}_t\}$ implies:
+The sequence of shocks $\{\eta_t\}$ determines the sequence $\{y_t\}$. What if $\{\eta_t\}$ is replaced with $\{\tilde{\eta}_t\}$, where $\tilde{\eta}_t=\eta_t$ if $t \ne s$ and $\tilde{\eta}_s=\eta_s + \gamma$? Assume $\{\tilde{y}_t\}$ is the associated "perturbed" sequence. We have $\tilde{y}_t = y_t$ if $t<s$. For $t \ge s$, the Wold decomposition of $\{\tilde{y}_t\}$ implies:
 $$
 \tilde{y}_t = y_t + \Phi^{t-s} B \gamma.
 $$
@@ -243,7 +243,7 @@ $$
 $$
 where $\Theta_{ij}$ is the element $(i,j)$ of $\Theta$.
 
-If $n(n-1)/2$ restrictions of this type can be made, then $B$ is identified. In particular, in the case case where $\Theta$ is lower-triangular, the problem admits an analytical solution. Indeed, let $J = (I - \Phi)^{-1}$ (assumed to be invertible). We want $\Theta = JB$ to be lower triangular and $\Omega = BB'$. Since $B = J^{-1} \Theta$, we have
+The count $n(n-1)/2$ is necessary for a generic exactly identified rotation, but is not sufficient by itself: the restrictions must have adequate rank and deliver uniqueness up to specified column signs. In particular, in the case where $\Theta$ is lower-triangular, the problem admits an analytical solution. Indeed, let $J = (I - \Phi)^{-1}$ (assumed to be invertible). We want $\Theta = JB$ to be lower triangular and $\Omega = BB'$. Since $B = J^{-1} \Theta$, we have
 \[
 \Omega = BB' = J^{-1} \Theta \Theta' (J^{-1})' \;\Rightarrow\; J\Omega J' = \Theta \Theta'.
 \]
@@ -274,21 +274,9 @@ y_{t-1}^{*}+
 \end{equation}
 where matrices $\Phi$ and $\Omega^*:= \mathbb{V}ar(\varepsilon_t^*)$ are of dimension $np \times np$. Matrix $\Phi$ had been introduced in Eq. \@ref(eq:matrixPHI), and
 $$
-\Omega^* := \mathbb{V}ar(\varepsilon_t^*)=
-\left[\begin{array}{c}
-B \\
-0_{n \times n}  \\
-\vdots \\
-0_{n \times n}
-\end{array}\right]\left[\begin{array}{cccc}
-B & 0_{n \times n} & \dots & 0_{n \times n}
-\end{array}\right]
-= \left[\begin{array}{cccc}
-\Omega & 0_{n \times n} & \dots & 0_{n \times n} \\
-0_{n \times n} & 0_{n \times n} \\
-\vdots &&\ddots\\
-0_{n \times n} & \dots &&0_{n \times n}
-\end{array}\right].
+\Omega^*=B^*B^{*'},\qquad
+B^*=\begin{pmatrix}B\\0_{n(p-1)\times n}\end{pmatrix},\qquad
+\Omega^*=\begin{pmatrix}\Omega&0\\0&0_{n(p-1)\times n(p-1)}\end{pmatrix}.
 $$
 In that context, the long-run effect on $y_t^*+y_{t+1}^*+y_{t+2}^*+\dots$ of a change in $\eta_t$ by $\gamma$ (that happens on date $t$) is given by:
 $$
@@ -299,9 +287,9 @@ B \\
 0_{n \times n}
 \end{array}\right]\gamma.
 $$
-In particular, the cumulated effect of this shock on $y_t$ (and not $y_t^*$ anymore) is $J B \gamma$, where $J$ is the upper-left $n \times n$ submatrix of $(I - \Phi)^{-1}$. Let us denote the matrix $J B$ by $\Theta$. With these notations, the long-run restriction: *the $j^{th}$ structural shock has no cumulative impact on the $i^{th}$ endogenous variable* is equivalent to the fact that the component $(i,j)$ of $\Theta$ is equal to zero.
+In particular, the cumulated effect of this shock on $y_t$ (and not $y_t^*$ anymore) is $J B \gamma$, where $J$ is the upper-left $n \times n$ submatrix of $(I - \Phi)^{-1}$. The equivalent identity is $J=(I-\sum_{j=1}^p\Phi_j)^{-1}$. Let us denote $JB$ by $\Theta$. With these notations, the long-run restriction: *the $j^{th}$ structural shock has no cumulative impact on the $i^{th}$ endogenous variable* is equivalent to the fact that the component $(i,j)$ of $\Theta$ is equal to zero.
 
-If $n(n-1)/2$ restrictions of this type can be made, then $B$ is identified. In particular, in the case where $\Theta$ is lower triangular, the problem admits an analytical solution. Using $B = J^{-1} \Theta$, we get
+The count $n(n-1)/2$ is necessary for a generic exactly identified rotation, but is not sufficient by itself: the restrictions must have adequate rank and deliver uniqueness up to specified column signs. In particular, in the case where $\Theta$ is lower triangular, the problem admits an analytical solution. Using $B = J^{-1} \Theta$, we get
 \[
 \Omega = B B' = J^{-1} \Theta \Theta' (J^{-1})' \;\Rightarrow\; J \Omega J' = \Theta \Theta'.
 \]
@@ -310,7 +298,7 @@ Since $\Omega$ is positive definite, $\Sigma = J \Omega J'$ is positive definite
 
 ### Blanchard and Quah (1989)
 
-@Blanchard_Quah_1989 have implemented such long-run restrictions in a small-scale VAR. Two variables are considered: GDP and unemployment. Consequently, the VAR is affected by two types of shocks. Specifically, authors want to identify **supply shocks** (that can have a permanent effect on output) and **demand shocks** (that cannot have a permanent effect on output).[^Footnote:BQstruct]
+@Blanchard_Quah_1989 have implemented such long-run restrictions in a small-scale VAR. The application considers real-GNP growth and unemployment. Consequently, the VAR is affected by two types of shocks. Specifically, authors want to identify **supply shocks** (that can have a permanent effect on output) and **demand shocks** (that cannot have a permanent effect on output).[^Footnote:BQstruct]
 
 [^Footnote:BQstruct]: The motivation of the authors regarding their long-run restrictions can be obtained from a traditional Keynesian view of fluctuations. The authors propose a variant of a model from @Fischer_1977.
 <!-- \begin{eqnarray} -->
@@ -339,7 +327,7 @@ data(BQ)
 par(mfrow=c(1,2))
 plot(BQ$Date,BQ$Dgdp,type="l",main="(a) Quarterly real-GNP growth",
      xlab="",ylab="",lwd=2)
-plot(BQ$Date,BQ$unemp,type="l",ylim=c(-3,6),main="(b) Unemployment-rate gap",
+plot(BQ$Date,BQ$unemp,type="l",ylim=c(-3,6),main="(b) Detrended unemployment",
      xlab="",ylab="",lwd=2)
 ```
 
@@ -351,7 +339,7 @@ y <- BQ[,2:3]
 n <- dim(y)[2]
 p <- 8
 est.VAR <- VAR(y,p=p)
-Omega <- var(residuals(est.VAR))
+Omega <- crossprod(residuals(est.VAR))/nrow(residuals(est.VAR))
 ```
 
 Let us employ the approach described above:
@@ -362,55 +350,52 @@ PHI <- make.PHI(Phi)
 A <- diag(n*p) - PHI
 J <- solve(A)[1:n,1:n]
 Sigma <- J %*% Omega %*% t(J)
-L <- t(chol(Sigma))
-B <- solve(J) %*% L
-print(B)
+Theta.long <- t(chol(Sigma))[,2:1]
+B.hat <- solve(J,Theta.long)
+if (B.hat[1,1]<0) B.hat[,1] <- -B.hat[,1]
+if ((J%*%B.hat)[1,2]<0) B.hat[,2] <- -B.hat[,2]
+stopifnot(max(Mod(eigen(PHI)$values))<1,
+          max(abs(tcrossprod(B.hat)-Omega))<1e-9,
+          abs((J%*%B.hat)[1,1])<1e-9)
+B.hat
 ```
 
-Alternatively, one may adopt a numerical approach by defining a loss function (`loss`) that equals zero when both conditions are satisfied: (a) $BB' = \Omega$, and (b) the $(1,1)$ element of $\Theta = (I - \Phi)^{-1}B$ is equal to zero.
+The column swap places **demand first**, with zero long-run output response, and **supply second**, with a positive long-run output response. A positive demand impact on output fixes its sign. These economic names rely on the maintained neutrality restriction.
+
+A numerical implementation can instead search over an angle while preserving $BB'=\Omega$ exactly:
 
 ```{r BQ3}
-# Compute (Id - Phi)^{-1}:
-Phi <- Acoef(est.VAR)
-PHI <- make.PHI(Phi)
-sum.PHI.k <- solve(diag(dim(PHI)[1]) - PHI)[1:2,1:2]
-loss <- function(param){
-  B <- matrix(param,2,2)
-  X <- Omega - B %*% t(B)
-  Theta <- sum.PHI.k[1:2,1:2] %*% B
-  loss <- 10000 * ( X[1,1]^2 + X[2,1]^2 + X[2,2]^2 + Theta[1,1]^2 )
-  return(loss)
-}
-res.opt <- optim(c(1,0,0,1),loss,method="BFGS",hessian=FALSE)
-print(res.opt$par)
+P <- t(chol(Omega))
+rotation <- function(angle) matrix(c(cos(angle),sin(angle),-sin(angle),cos(angle)),2)
+a <- (J%*%P)[1,]
+root.angle <- atan2(a[2],a[1])+pi/2
+B.numeric <- P%*%rotation(root.angle)
+if (B.numeric[1,1]<0) B.numeric[,1] <- -B.numeric[,1]
+if ((J%*%B.numeric)[1,2]<0) B.numeric[,2] <- -B.numeric[,2]
+stopifnot(max(abs(B.numeric-B.hat))<1e-8)
 ```
 
-(Note: one can use that type of approach, based on a loss function, to mix short- and long-run restrictions.) 
+The data are $100\Delta\log(GNP_t)$, so cumulating their IRF gives **100 times the response of the log level of real GNP**, approximately a percentage response. It does not give a change in the raw GNP level. Unemployment is measured in percentage points.
 
-Figure \@ref(fig:BQ4) displays the resulting IRFs. Note that, for GDP, we cumulate the GDP growth IRF, so as to have the response of the GDP in level.
-
-```{r BQ4, fig.align = 'left-aligned', out.width = "95%", fig.cap = "IRF of GDP and unemployment to demand and supply shocks."}
-B.hat <- matrix(res.opt$par,2,2)
-print(cbind(Omega,B.hat %*% t(B.hat)))
-nb.sim <- 40
-par(mfrow=c(2,2));par(plt=c(.15,.95,.15,.8))
-Y <- simul.VAR(c=matrix(0,2,1),Phi,B.hat,nb.sim,y0.star=rep(0,2*8),
-               indic.IRF = 1,u.shock = c(1,0))
-plot(cumsum(Y[,1]),type="l",lwd=2,xlab="",ylab="",main="Demand shock on GDP")
-plot(Y[,2],type="l",lwd=2,xlab="",ylab="",main="Demand shock on UNEMP")
-Y <- simul.VAR(c=matrix(0,2,1),Phi,B.hat,nb.sim,y0.star=rep(0,2*8),
-               indic.IRF = 1,u.shock = c(0,1))
-plot(cumsum(Y[,1]),type="l",lwd=2,xlab="",ylab="",main="Supply shock on GDP")
-plot(Y[,2],type="l",lwd=2,xlab="",ylab="",main="Supply shock on UNEMP")
+```{r BQ4, fig.align='left-aligned', out.width="95%", fig.cap="Real-GNP log-level and unemployment responses to demand and supply shocks. GNP responses are 100 times log changes; unemployment responses are percentage points. The impact date is horizon zero."}
+nb.sim <- 40;horizons <- 0:(nb.sim-1)
+par(mfrow=c(2,2),plt=c(.18,.95,.22,.80),mgp=c(1.3,.35,0),cex.axis=.85,cex.lab=.85)
+for (shock in 1:2) {
+  Y <- simul.VAR(c=rep(0,2),Phi,B.hat,nb.sim,y0.star=rep(0,2*8),
+                 indic.IRF=1,u.shock=diag(2)[,shock])
+  label <- c("Demand","Supply")[shock]
+  plot(horizons,cumsum(Y[,1]),type="l",lwd=2,xlab="Quarters",ylab="100 x log response",main=paste(label,"shock: real GNP"))
+  plot(horizons,Y[,2],type="l",lwd=2,xlab="Quarters",ylab="Percentage points",main=paste(label,"shock: unemployment"))
+}
 ```
 
 ## Mixing short- and long-run restrictions {#Mixing}
 
-We have seen above that the matrix $B$ can be identified by imposing $n(n-1)/2$ restrictions on the short-run or long-run impacts of the shocks. It is also possible to combine short-run and long-run restrictions, provided that their total number still equals $n(n-1)/2$.
+Short- and long-run restrictions can be combined. Counting $n(n-1)/2$ restrictions is only a starting point: independence, feasibility and uniqueness of the restrictions must also be checked. The example below makes its required rank condition explicit.
 
 In practice, such hybrid identification schemes often need to be implemented numerically, as closed-form expressions are not always available. To illustrate, consider a three-variable model including the first difference of log GDP, inflation, and a short-term interest rate. We aim to identify three structural shocks. We assume the existence of a supply shock, which is the only shock with a long-run effect on GDP, and two demand shocks (this provides two restrictions). Among the latter, one is a monetary policy shock, identified by imposing that it has no contemporaneous impact on GDP.
 
-The following code chunk implements this identification strategy using Canadian data:
+The Canadian `GDP_` field is a quarter-on-quarter arithmetic percentage change, not a log change. We convert it to $100\Delta\log(GDP)$ using `100*log1p(growth/100)` before cumulating responses. CPI inflation is an annual percentage change, and the short-term rate is in annual percent. This is a conditional teaching specification, not a test that the economic restrictions are true:
 
 
 ```{r}
@@ -424,9 +409,10 @@ data <- international[,c("date",
                          paste("STR_",ctry,sep=""))]
 data <- data[complete.cases(data),] # remove missing data
 TT <- dim(data)[1] # sample length
-data$dy <- data$GDP_
-data$pi <- data$CPI_
-data$str <- data$STR_
+data$dy <- 100*log1p(data[[paste0("GDP_",ctry)]]/100)
+data$pi <- data[[paste0("CPI_",ctry)]]
+data$str <- data[[paste0("STR_",ctry)]]
+stopifnot(all(is.finite(data$dy)),all(diff(as.numeric(data$date)) %in% 89:92))
 Y <- data[c("dy","pi","str")]
 n <- dim(Y)[2]
 # VAR estimation: --------------------------------------------------------------
@@ -439,16 +425,23 @@ Omega <- var(eps) # covariance matrix of OLS residuals
 # Compute (Id - Phi)^{-1}:
 PHI <- make.PHI(Phi)
 sum.PHI.k <- solve(diag(dim(PHI)[1]) - PHI)[1:n,1:n]
-# Define loss function:
-loss <- function(param){
-  B <- matrix(param,n,n)
-  X <- Omega - B %*% t(B)
-  Theta <- sum.PHI.k[1:n,1:n] %*% B
-  loss <- 100000 * ( sum(X^2) + Theta[1,2]^2 + Theta[1,3]^2 + B[1,3]^2)
-  return(loss)
-}
-res.opt <- optim(c(diag(n)),loss,method="BFGS",hessian=FALSE)
-B <- matrix(res.opt$par,n,n)
+# Exact rotation: supply is the unique direction with a long-run output effect.
+P <- t(chol(Omega))
+a <- as.numeric(sum.PHI.k[1,]%*%P)
+cross3 <- function(a,b) c(a[2]*b[3]-a[3]*b[2],a[3]*b[1]-a[1]*b[3],a[1]*b[2]-a[2]*b[1])
+q1 <- a/sqrt(sum(a^2))
+q3 <- cross3(a,P[1,])
+stopifnot(sum(q3^2)>1e-12) # independent long-run and impact restrictions
+q3 <- q3/sqrt(sum(q3^2))
+q2 <- cross3(q3,q1)
+Q <- cbind(q1,q2,q3)
+B <- P%*%Q
+if (B[1,2]<0) B[,2] <- -B[,2]
+if (B[3,3]<0) B[,3] <- -B[,3]
+stopifnot(max(Mod(eigen(PHI)$values))<1,
+          max(abs(tcrossprod(B)-Omega))<1e-8,
+          max(abs((sum.PHI.k%*%B)[1,2:3]))<1e-8,
+          abs(B[1,3])<1e-8)
 # Make IRFs: -------------------------------------------------------------------
 n <- dim(Y)[2] # number of endogenous variables
 par(mfrow = c(n, n))
@@ -466,7 +459,7 @@ for (variable in 1:n) {
     }else{
       irf <- res.sim[, variable]
     }
-    plot(irf, type = "l", lwd = 2, las = 1,
+    plot(0:(length(irf)-1),irf, type = "l", lwd = 2, las = 1,
          xlab = "", ylab = ifelse(shock==1,
                                   paste("Resp. of ",
                                         names.var[variable],"...",sep=""),""),

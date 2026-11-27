@@ -9,7 +9,7 @@ In the case where one suspects that the $y_{i,t}$'s are mainly driven by a small
 
 **Principal component analysis (PCA)** is a classical and easy-to-use statistical method to reduce the dimension of large datasets containing variables that are linearly driven by a relatively small number of factors. This approach is widely used in data analysis and image compression.
 
-Suppose that we have $T$ observations of a $n$-dimensional random vector $x$, denoted by $x_{1},x_{2},\ldots,x_{T}$. We suppose that each component of $x$ is of mean zero.
+Suppose that we have $T$ observations of a $n$-dimensional random vector $x$, denoted by $x_{1},x_{2},\ldots,x_{T}$. Center each observed column by its **sample** mean before forming the data matrix. Population mean zero alone does not make finite-sample columns centered.
 
 Let denote with $X$ the matrix given by $\left[\begin{array}{cccc}
 x_{1} & x_{2} & \ldots & x_{T}\end{array}\right]'$. Denote the $j^{th}$ column of $X$ by $X_{j}$.
@@ -22,7 +22,7 @@ We want to find the linear combination of the $x_{i}$'s ($x.u$), with $\left\Ver
 \end{array}(\#eq:PCA11)
 \end{equation}
 
-Since $X'X$ is a positive definite matrix, it admits the following decomposition:
+Since $X'X$ is a symmetric positive semidefinite matrix, it admits the following decomposition:
 \begin{eqnarray*}
 X'X & = & PDP'\\
 & = & P\left[\begin{array}{ccc}
@@ -33,7 +33,7 @@ X'X & = & PDP'\\
 \end{eqnarray*}
 where $P$ is an orthogonal matrix whose columns are the eigenvectors of $X'X$.
 
-We can order the eigenvalues such that $\lambda_{1}\geq\ldots\geq\lambda_{n}$. (Since $X'X$ is positive definite, all these eigenvalues are positive.)
+We can order the eigenvalues such that $\lambda_{1}\geq\ldots\geq\lambda_{n}$. (All are nonnegative; some may be zero, for example when $n>T$. The variance shares below require $\operatorname{tr}(X'X)>0$.)
 
 Since $P$ is orthogonal, we have $u'X'Xu=u'PDP'u=y'Dy$ where $\left\Vert y\right\Vert =1$. Therefore, we have $y_{i}^{2}\leq 1$ for any $i\leq n$.
 
@@ -44,7 +44,7 @@ y'Dy=\sum_{i=1}^{n}y_{i}^{2}\lambda_{i}\leq\lambda_{1}\sum_{i=1}^{n}y_{i}^{2}=\l
 
 It is easily seen that the maximum is reached for $y=\left[1,0,\cdots,0\right]'$. Therefore, the maximum of the optimization program (Eq. \@ref(eq:PCA11)) is obtained for $u=P\left[1,0,\cdots,0\right]'$. That is, $u$ is the eigenvector of $X'X$ that is associated with its larger eigenvalue (first column of $P$).
 
-Let us denote with $F$ the vector that is given by the matrix product $XP$. The columns of $F$, denoted by $F_{j}$, are called **factors**. We have:
+Let us denote with $F$ the score matrix that is given by the matrix product $XP$. The columns of $F$, denoted by $F_{j}$, are called **factors**. We have:
 \[
 F'F=P'X'XP=D.
 \]
@@ -61,14 +61,14 @@ Consider the share of variance that is explained---through the $n$ variables ($X
 \frac{\sum_{i}\hat{X}'_{i,1}\hat{X}_{i,1}}{\sum_{i}X_{i}'X_{i}} & = & \frac{\sum_{i}p_{i1}F'_{1}F_{1}p_{i1}}{tr(X'X)} = \frac{\sum_{i}p_{i1}^{2}\lambda_{1}}{tr(X'X)} = \frac{\lambda_{1}}{\sum_{i}\lambda_{i}}.
 \end{eqnarray*}
 
-Intuitively, if the first eigenvalue is large, it means that the first factor captures a large share of the fluctutaions of the $n$ $X_{i}$'s.
+Intuitively, if the first eigenvalue is large, it means that the first factor captures a large share of the fluctuations of the $n$ $X_{i}$'s.
 
 By the same token, it is easily seen that the fraction of the variance of the $n$ variables that is explained by factor $j$ is given by:
 \begin{eqnarray*}
 \frac{\sum_{i}\hat{X}'_{i,j}\hat{X}_{i,j}}{\sum_{i}X_{i}'X_{i}} & = & \frac{\lambda_{j}}{\sum_{i}\lambda_{i}}.
 \end{eqnarray*}
 
-Let us illustrate PCA on the term structure of yields. The term strucutre of yields (or yield curve) is know to be driven by only a small number of factors (e.g., @Litterman_Scheinkman_1991). One can typically employ PCA to recover such factors. The data used in the example below are taken from the [Fred database](https://fred.stlouisfed.org) (tickers: "DGS6MO","DGS1", ...). The second plot shows the factor loardings, that indicate that the first factor is a level factor (loadings = black line), the second factor is a slope factor (loadings = blue line), the third factor is a curvature factor (loadings = red line).
+Let us illustrate PCA on the term structure of yields. The term structure of yields (or yield curve) is known to be driven by only a small number of factors (e.g., @Litterman_Scheinkman_1991). One can typically employ PCA to recover such factors. The data used in the example below are taken from the [Fred database](https://fred.stlouisfed.org) (tickers: "DGS6MO","DGS1", ...). The second plot shows the factor loadings, that indicate that the first three loading patterns can be interpreted as level, slope and curvature movements. Their signs are arbitrary: reversing a loading and its score leaves the fitted data unchanged.
 
 To run a PCA, one simply has to apply function `prcomp` to a matrix of data:
 
@@ -80,14 +80,14 @@ PCA.yds <- prcomp(yds,center=TRUE,scale. = TRUE)
 ```
 
 
-Let us know visualize some results. The first plot of Figure \@ref(fig:USydsPCA1) shows the share of total variance explained by the different principal components (PCs). The second plot shows the facotr loadings. The two bottom plots show how yields (in black) are fitted by linear combinations of the first two PCs only.
+Let us now visualize some results. The first plot of Figure \@ref(fig:USydsPCA1) shows the share of total variance explained by the different principal components (PCs). The second plot shows the factor loadings. The two bottom plots show how yields (in black) are fitted by linear combinations of the first two PCs only.
 
 ```{r USydsPCA1, warning=FALSE,message=FALSE, fig.cap="Some PCA results. The dataset contains 8 time series of U.S. interest rates of different maturities.", fig.align = 'left-aligned'}
 par(mfrow=c(2,2))
 par(plt=c(.1,.95,.2,.8))
-barplot(PCA.yds$sdev^2/sum(PCA.yds$sdev^2),
+bar.centers <- barplot(PCA.yds$sdev^2/sum(PCA.yds$sdev^2),
         main="Share of variance expl. by PC's")
-axis(1, at=1:dim(yds)[2], labels=colnames(PCA.yds$x))
+axis(1, at=bar.centers, labels=colnames(PCA.yds$x))
 nb.PC <- 2
 plot(-PCA.yds$rotation[,1],type="l",lwd=2,ylim=c(-1,1),
      main="Factor loadings (1st 3 PCs)",xaxt="n",xlab="")
@@ -114,66 +114,82 @@ lines(USyields$date,Y10.hat,col="blue",lty=2,lwd=2)
 
 
 
-Let us denote by $F_t$ a $k$-dimensional vector of latent factors accounting for important shares of the variances of the $y_{i,t}$'s (with $K \ll n$) and by $x_t$ is a small $M$-dimensional subset of $y_t$ (with $M \ll n$). The following factor structure is posited:
+Let $F_t$ contain $K\ll n$ latent factors and let $x_t$ be an $M$-dimensional observed state ($M\ll n$). A measurement equation is
 $$
-y_t = \Lambda^f F_t + \Lambda^x x_t + e_t,
+y_t=\Lambda^f F_t+\Lambda^x x_t+e_t.
 $$
-where the $e_t$ are "small" serially and mutually i.i.d. error terms. That is $F_t$ and $x_t$ are supposed to drive most of the fluctuations of $y_t$'s components.
+The idiosyncratic errors need not be exactly i.i.d.: approximate-factor arguments allow weak serial and cross-sectional dependence, provided common factors are pervasive and regularity conditions hold. PCA estimates a **space**, up to rotation and normalization, rather than unique economic factors.
 
-The model is complemented by positing a VAR dynamics for $[F_t',x_t']'$:
+The state follows a small VAR (including an intercept unless it has been centered):
 \begin{equation}
-\left[\begin{array}{c}F_t\\x_t\end{array}\right] = \Phi(L)\left[\begin{array}{c}F_{t-1}\\ x_{t-1}\end{array}\right] + v_t.(\#eq:FAVAR)
+s_t=\begin{pmatrix}F_t\\x_t\end{pmatrix}
+=c+\sum_{j=1}^p\Phi_j s_{t-j}+v_t.
+(\#eq:FAVAR)
 \end{equation}
+If the policy rate is last, a recursive impact matrix imposes no contemporaneous response of the other **state variables** to its structural policy shock. Fast-moving observables may nevertheless respond on impact through their direct policy-rate loadings in the measurement equation.
 
-Standard identification techniques of structural shocks can be employed in Eq. \@ref(eq:FAVAR): Cholesky approach can be used for instance if the last component of $x_t$ is the short-term interest rate and if it is assumed that a MP shock has no contemporaneous impact on other variables.
+The two-step procedure of @Bernanke_Boivin_Eliasz_2005 starts from $K+M$ full-panel principal components $\hat C$. Under large-panel factor assumptions, their span estimates the common space of $(F_t',x_t')'$. Regress $\hat C$ on slow-variable PCs and observed policy states, then subtract the fitted coefficient on policy states. Slow variables are assumed not to respond contemporaneously to the **policy shock**; they need not be uncorrelated with the policy-rate **level**. In finite samples, the resulting $K+M$ cleaned columns need not have exact rank $K$. Retain their leading $K$ principal components before estimating the $(K+M)$-variable state VAR. This rank reduction is an explicit finite-sample approximation, not an exact span identity.
 
-In their identification procedure, @Bernanke_Boivin_Eliasz_2005 exploit the fact that macro-finance variables can be decomposed in two sets---fast-moving and slow-moving variables---and that only the former reacts contemporaneously to monetary-policy shocks. Now, how to estimate the (unobserved) factors $F_t$? @Bernanke_Boivin_Eliasz_2005 note that the first $K+M$ PCA of the whole dataset ($y_t$), that they denote by $\hat{C}(F_t,x_t)$ should span the same space as $F_t$ and $x_t$. To get an estimate of $F_t$, the dependence of $\hat{C}(F_t,x_t)$ in $x_t$ has to be removed. This is done by regressing, by OLS, $\hat{C}(F_t,x_t)$ on $x_t$ and on $\hat{C}^*(F_t)$, where the latter is an estimate of the common components other than $x_t$. To proxy for $\hat{C}^*(F_t)$, @Bernanke_Boivin_Eliasz_2005 take principal components from the set of slow-moving variables, that are not comtemporaneously correlated to $x_t$. Vector $\hat{F}_t$ is then computed as $\hat{C}(F_t,x_t) - b_x x_t$, where $b_x$ are the coefficients coming from the previous OLS regressions.
-
-Note that this approach implies that the vectorial space spanned by $(\hat{F}_t,x_t)$ is the same as that spanned by $\hat{C}(F_t,x_t)$.
-
-Below, we employ this method on the dataset built by @McCracken_Ng_2016 ---the [FRED:MD](https://research.stlouisfed.org/wp/more/2015-012) database--- that includes 119 time series.
-
+The example uses the version of FRED-MD bundled with `BVAR`, with a teaching classification of fast variables; it is not an exact replication of the original paper. `fred_transform` multiplies log transformations by 100. Its default transformation of `FEDFUNDS` is a first difference: here we deliberately retain the observed rate **in levels**, in annual percentage points, as the policy state. Responses are normalized to a 25-basis-point tightening. Original standard deviations are restored before interpreting units: integrate industrial-production log growth once, unemployment changes once, and price log-growth changes twice. No additional factor of 100 is required.
 
 ```{r FAVAR, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Responses of a monetary-policy shock. FAVAR approach of Bernanke, Boivin, and Eliasz (2005). FRED-MD dataset.",warning=FALSE,message=FALSE}
-library(BVAR)# contains the fred_md dataset
+library(BVAR)
 library(IdSS)
 library(vars)
-data <- fred_transform(fred_md,na.rm = FALSE, type = "fred_md")
-data <- data[complete.cases(data),]
-data.values <- scale(data, center = TRUE, scale = TRUE)
-data_scaled <- data
-data_scaled[1:dim(data)[1],1:dim(data)[2]] <- data.values
-K <- 3
-M <- 1
-PCA <- prcomp(data_scaled) # implies that PCA$x %*% t(PCA$rotation) = data
-C.hat <- PCA$x[,1:(K+M)]
-fast_moving <- c("HOUST","HOUSTNE","HOUSTMW","HOUSTS","HOUSTW","HOUSTS","AMDMNOx",
-                 "FEDFUNDS","CP3Mx","TB3MS","TB6MS","GS1","GS5","GS10",
-                 "COMPAPFFx","TB3SMFFM","TB6SMFFM","T1YFFM","T5YFFM","T10YFFM",
-                 "AAAFFM","EXSZUSx","EXJPUSx","EXUSUKx","EXCAUSx")
-data.slow <- data_scaled[,-which(fast_moving %in% names(data))]
-PCA.star <- prcomp(data.slow) # implies that PCA$x %*% t(PCA$rotation) = data
-C.hat.star <- PCA.star$x[,1:K]
-D <- cbind(data$FEDFUNDS,C.hat.star)
-b.x <- solve(t(D)%*%D) %*% t(D) %*% C.hat
-F.hat <- C.hat - data$FEDFUNDS %*% matrix(b.x[1,],nrow=1)
-data_var <- data.frame(F.hat, FEDFUNDS = data$FEDFUNDS)
+transformed <- as.matrix(fred_transform(fred_md,na.rm=FALSE,type="fred_md"))
+stopifnot(nrow(transformed)==nrow(fred_md))
+transformed[,"FEDFUNDS"] <- fred_md$FEDFUNDS
+# Preserve monthly spacing: use the longest contiguous complete run.
+complete <- complete.cases(transformed)
+runs <- rle(complete)
+ends <- cumsum(runs$lengths)
+which.run <- which.max(ifelse(runs$values,runs$lengths,0))
+stopifnot(runs$values[which.run])
+selected <- seq.int(ends[which.run]-runs$lengths[which.run]+1,ends[which.run])
+data <- transformed[selected,,drop=FALSE]
+data_scaled <- scale(data)
+original.sd <- attr(data_scaled,"scaled:scale")
+stopifnot(all(is.finite(data_scaled)),all(original.sd>0))
+K <- 3; M <- 1
+C.hat <- prcomp(data_scaled,center=FALSE)$x[,1:(K+M),drop=FALSE]
+fast_moving <- unique(c("HOUST","HOUSTNE","HOUSTMW","HOUSTS","HOUSTW","AMDMNOx",
+  "FEDFUNDS","CP3Mx","TB3MS","TB6MS","GS1","GS5","GS10",
+  "COMPAPFFx","TB3SMFFM","TB6SMFFM","T1YFFM","T5YFFM","T10YFFM",
+  "AAAFFM","EXSZUSx","EXJPUSx","EXUSUKx","EXCAUSx"))
+slow.names <- setdiff(colnames(data_scaled),fast_moving)
+stopifnot(!"FEDFUNDS" %in% slow.names,length(slow.names)>=K)
+C.slow <- prcomp(data_scaled[,slow.names],center=FALSE)$x[,1:K,drop=FALSE]
+policy <- data_scaled[,"FEDFUNDS"]
+cleaning <- lm.fit(cbind(1,C.slow,policy),C.hat)
+b.policy <- cleaning$coefficients[K+2,]
+cleaned <- C.hat-outer(policy,b.policy)
+F.hat <- prcomp(cleaned,center=TRUE)$x[,1:K,drop=FALSE]
+state <- cbind(F.hat,FEDFUNDS=policy)
+stopifnot(ncol(F.hat)==K,ncol(state)==K+M)
 p <- 10
-var <- VAR(data_var, p)
-Omega <- var(residuals(var))
+est.favar <- VAR(state,p=p,type="const")
+residuals.favar <- residuals(est.favar)
+Omega <- crossprod(residuals.favar)/nrow(residuals.favar)
 B <- t(chol(Omega))
-D <- cbind(F.hat,data$FEDFUNDS)
-loadings <- solve(t(D)%*%D) %*% t(D) %*% as.matrix(data_scaled)
-irf <- simul.VAR(c=rep(0,(K+M)*p),Phi=Acoef(var),B,nb.sim=120,
-                 y0.star=rep(0,(K+M)*p),indic.IRF = 1,
-                 u.shock = c(rep(0,K+1),1))
-irf.all <- irf %*% loadings
-par(mfrow=c(2,2))
-variables.2.plot <- c("FEDFUNDS","INDPRO","UNRATE","CPIAUCSL")
-par(plt=c(.2,.95,.3,.95))
-for(i in 1:length(variables.2.plot)){
-  plot(cumsum(irf.all[,which(variables.2.plot[i]==names(data))]),lwd=2,
-       type="l",xlab="months after shock",ylab=variables.2.plot[i])
+# Measurement loadings include an intercept in estimation only.
+loadings <- qr.solve(cbind(1,state),data_scaled)[-1,,drop=FALSE]
+shock <- c(rep(0,K),.25/(B[K+M,K+M]*original.sd["FEDFUNDS"]))
+response <- simul.VAR(c=rep(0,K+M),Phi=Acoef(est.favar),B=B,nb.sim=61,
+  y0.star=rep(0,(K+M)*p),indic.IRF=1,u.shock=shock)
+irf.standardized <- response%*%loadings
+irf.units <- sweep(irf.standardized,2,original.sd,"*")
+stopifnot(abs(irf.units[1,"FEDFUNDS"]-.25)<1e-8)
+response.plot <- cbind(FEDFUNDS=irf.units[,"FEDFUNDS"],
+  INDPRO=cumsum(irf.units[,"INDPRO"]),
+  UNRATE=cumsum(irf.units[,"UNRATE"]),
+  CPIAUCSL=cumsum(cumsum(irf.units[,"CPIAUCSL"])))
+par(mfrow=c(2,2),mar=c(4,4,2,1))
+units <- c("Annual percentage points","100 x log level",
+           "Percentage points","100 x log price level")
+for(i in 1:4) {
+  plot(0:60,response.plot[,i],lwd=2,type="l",xlab="Months after shock",
+       ylab=units[i],main=colnames(response.plot)[i])
+  abline(h=0,col="grey")
 }
 ```
 
@@ -181,3 +197,5 @@ for(i in 1:length(variables.2.plot)){
 
 
 
+
+The retained contiguous sample has `r nrow(data)` months and `r ncol(data)` series; `r length(slow.names)` are classified as slow. These are finite-horizon point estimates conditional on factor extraction, lag order and recursive identification. Persistent levels and estimated factors require additional care for asymptotic or bootstrap inference; this illustration does not supply confidence bands or establish stationarity of the underlying data.

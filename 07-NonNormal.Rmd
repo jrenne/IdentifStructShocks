@@ -2,294 +2,44 @@
 
 ## Intuition
 
-In this section, we show that the non-identification of the structural shocks ($\eta_t$) is specific to the Gaussian case. We propose consistent estimation approaches for SVAR in the context of non-Gaussian shocks.
+Second moments alone do not identify an unrestricted impact matrix. With Gaussian shocks, the entire distribution of $B\eta_t$ is determined by $BB'$, so orthogonal rotations are observationally equivalent. With **independent** non-Gaussian components, higher-order distributional information can distinguish rotations. Non-normality alone is insufficient: the independence and rank assumptions matter.
 
-<!-- In a first part, we focus on non-Gaussian SVAR models; in a second part, we discuss the case of non-Gaussian SVARMA models. -->
+Consider
+$$
+B=\begin{pmatrix}1&2\\-1&1\end{pmatrix},\qquad
+Q=\begin{pmatrix}\cos(\pi/3)&-\sin(\pi/3)\\\sin(\pi/3)&\cos(\pi/3)\end{pmatrix}.
+$$
+The following figures are computed directly from normalized analytic densities, rather than imported as precomputed teaching images.
 
-We have seen in what precedes that we cannot identify $B$ based on first and second moments only. Since a Gaussian distribution is perfectly determined by the first two moments, it comes that one cannot achieve identification when the structural shocks are Gaussian. That is, even if we observe an infinite number of i.i.d. $B \eta_t$, we cannot recover $B$ if the $\eta_t$'s are Gaussian.
-
-Indeed, if $\eta_t \sim \mathcal{N}(0,Id)$, then the distribution of $\varepsilon_t \equiv B \eta_t$ is $\mathcal{N}(0,BB')$. Hence $\Omega = B B'$ is observed (in the population), but for any orthogonal matrix $Q$ (i.e. $QQ'=Id$), we also have $BQ \eta_t \sim \mathcal{N}(0,\Omega)$.
-
-To illustrate, consider the following bivariate Gaussian situations, with $\Theta_1=0$:
-
-$\left[\begin{array}{c}\eta_{1,t}\\ \eta_{2,t}\end{array}\right]\sim \mathcal{N}(0,Id)$, with 
-$B = \left[\begin{array}{cc}
-1 & 2 \\
--1 & 1
-\end{array}\right]$ and
-$Q = \left[\begin{array}{cc}
-\cos(\pi/3) & -\sin(\pi/3) \\
-\sin(\pi/3) & \cos(\pi/3)
-\end{array}\right]$ (rotation).
-
-Figure \@ref(fig:preMadeFigureICA) shows that the distributions of $B \eta_t$ and of $BQ\eta_t$ are identical. However, the impulse response functions associated with one of the other impulse matrix ($B$ or $BQ$) are different. This is illustrated by Figure \@ref(fig:preMadeFigureICA2), that shows the IRFs associated with two identical models (defined by Eq. \@ref(eq:VARMA111)), the only difference being the impulse matrix ($B$ or $BQ$).
-
-
-```{r simulGaussian, eval=FALSE, echo=FALSE}
-library(IdSS)
-theta.angle <- pi/3
-Q <- matrix(c(cos(theta.angle),sin(theta.angle),-sin(theta.angle),cos(theta.angle)),2,2)
-#nb.sim <- 10^4
-nb.sim <- 10^2
-distri.1 <- list(type=c("gaussian"),name="Panel (a) Gaussian",name.4.table="Gaussian")
-distri.2 <- list(type=c("mixt.gaussian"),mu=0,sigma=5,p=.03,name="Panel (b) Mixture of Gaussian",name.4.table="Mixture of Gaussian")
-distri.3 <- list(type=c("student"),df=c(5),name="Panel (c) Student (df: 5)",name.4.table="Student (df: 5)")
-distri.4 <- list(type=c("student"),df=c(10),name="Panel (d) Student (df: 10)",name.4.table="Student (df: 10)")
-x.lim <- c(-7,7)
-y.lim <- c(-5,5)
-nb.points <- 100
-x.points <- seq(x.lim[1],x.lim[2],length.out=nb.points)
-y.points <- x.points
-all.x <- c(matrix(x.points,nb.points,nb.points))
-all.y <- c(t(matrix(x.points,nb.points,nb.points)))
-eps <- cbind(all.x,all.y)
-par(plt=c(.25,.9,.25,.8))
-eta.1 <- simul.distri(distri.1,nb.sim)
-eta.2 <- simul.distri(distri.1,nb.sim)
-epsilon.C <- cbind(eta.1,eta.2) %*% t(C)
-epsilon.CQ <- cbind(eta.1,eta.2) %*% t(C %*% Q)
-Model$distri <- list(type=c("gaussian","gaussian"),df=c(NaN,NaN))
-par(mfrow=c(1,2))
-plot(epsilon.C[,1],epsilon.C[,2],pch=19,
-     xlim=x.lim,ylim=y.lim,col="#00000044",
-     xlab=expression(epsilon[1]),
-     ylab=expression(epsilon[2]),cex.lab=1.6,cex.main=1.6,
-     main=expression(paste("Distribution of ",epsilon[t]," = ",B,eta[t],sep="")))
-z <- matrix(exp(gICA(eps,Model)),nb.points,nb.points)
-par(new=TRUE)
-max.z <- max(z)
-levels <- c(.01,.1,.3,.6,.9)*max.z
-contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2)
-plot(epsilon.CQ[,1],epsilon.CQ[,2],pch=19,
-     xlim=x.lim,ylim=y.lim,col="#00000044",
-     xlab=expression(epsilon[1]),
-     ylab=expression(epsilon[2]),cex.lab=1.6,cex.main=1.6,
-     main=expression(paste("Distribution of ",epsilon[t]," = ",BQ,eta[t],sep="")))
-z <- matrix(exp(g(eps,Model)),nb.points,nb.points)
-par(new=TRUE)
-max.z <- max(z)
-levels <- c(.01,.1,.3,.6,.9)*max.z
-contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2)
+```{r preMadeFigureICA, echo=FALSE, fig.width=8, fig.height=4.2, fig.cap="Gaussian observational equivalence: the laws of B times eta and BQ times eta coincide for independent standard normal innovations. Both have covariance BB'."}
+source("R/course-figures.R")
+B.demo <- matrix(c(1,-1,2,1),2)
+Q.demo <- matrix(c(cos(pi/3),sin(pi/3),-sin(pi/3),cos(pi/3)),2)
+plot_density_pair(B.demo,B.demo%*%Q.demo,c("gaussian","gaussian"))
 ```
 
-```{r preMadeFigureICA, fig.align = 'left-aligned', out.width = "95%", fig.cap = "This figure compares the distributions of two Gaussian bivariate vectors, $B \\eta_t$ and $BQ\\eta_t$, where $\\eta_{t} \\sim \\mathcal{N}(0,Id)$ (therefore $\\eta_{1,t}$ and $\\eta_{2,t}$ are independent), and $Q$  is an orthogonal matrix.", echo=FALSE}
-knitr::include_graphics("images/Figure_A.png")
+The same reduced-form law can therefore support different structural response paths:
+
+```{r preMadeFigureICA2,echo=FALSE,fig.width=8,fig.height=6,fig.cap="Responses under B (black) and BQ (red). The Gaussian reduced-form distribution is unchanged, but the structural interpretation differs. Horizons begin at impact zero."}
+Phi.demo <- array(matrix(c(.5,-.4,.3,.7),2),c(2,2,1))
+par(mfrow=c(2,2),mar=c(3,3,3,1))
+for(j in 1:2) {
+  u <- diag(2)[,j]
+  base <- simul.VARMA(list(c=c(0,0),Phi=Phi.demo,B=B.demo),12,eta0=u,indic.IRF=1)$Y
+  alternative <- simul.VARMA(list(c=c(0,0),Phi=Phi.demo,B=B.demo%*%Q.demo),12,eta0=u,indic.IRF=1)$Y
+  for(i in 1:2) {
+    plot(0:11,base[i,],type="l",lwd=2,ylim=range(base[i,],alternative[i,]),
+         xlab="Horizon",ylab="",main=paste("Variable",i,"/ shock",j))
+    lines(0:11,alternative[i,],col="red",lwd=2);abline(h=0,col="grey")
+  }
+}
 ```
 
+Now take $\eta_{1,t}\sim\mathcal N(0,1)$ and $\eta_{2,t}=\sqrt{3/5}\,T_t$, with $T_t\sim t_5$ independent of $\eta_{1,t}$. The scaling is essential: an unscaled $t_5$ has variance $5/3$, whereas both innovations here have unit variance. Thus $B\eta_t$ and $BQ\eta_t$ retain the same covariance $BB'$ but generally have different distributions.
 
-
-```{r preMadeFigureICA2, fig.align = 'left-aligned', out.width = "95%", fig.cap = "This figure shows that the impulse response functions associated with an impulse matrix equal to $B$ (black line) or $BQ$ (red line) are different (even if $BB'=BQ(BQ)'$).", echo=FALSE}
-library(IdSS)
-nb.sim <- 12
-n <- 2
-Phi <- array(NaN,c(n,n,1))
-Phi[,,1] <- matrix(c(.5,-.4,.3,.7),2,2)
-p <- dim(Phi)[3]
-Theta <- array(NaN,c(n,n,1))
-Theta[,,1] <- 0*(-matrix(c(2,1,0,.5),2,2))
-q <- dim(Theta)[3]
-c <- rep(0,n)
-C <- matrix(c(1,-1,2,1),2,2)
-distri <- list(type=c("gaussian","gaussian"),df=c(4,4))
-Model <- list(
-  c = c,
-  Phi = Phi,
-  Theta = Theta,
-  C = C,
-  distri = distri
-)
-eta0 <- c(1,0)
-res.sim.1C <- simul.VARMA(Model,nb.sim,eta0=eta0,indic.IRF=1)
-eta0 <- c(0,1)
-res.sim.2C <- simul.VARMA(Model,nb.sim,eta0=eta0,indic.IRF=1)
-theta.angle <- pi/3
-Q <- matrix(c(cos(theta.angle),sin(theta.angle),-sin(theta.angle),cos(theta.angle)),2,2)
-Model$C <- C %*% Q
-eta0 <- c(1,0)
-res.sim.1CQ <- simul.VARMA(Model,nb.sim,eta0=eta0,indic.IRF=1)
-eta0 <- c(0,1)
-res.sim.2CQ <- simul.VARMA(Model,nb.sim,eta0=eta0,indic.IRF=1)
-par(plt=c(.1,.95,.25,.8))
-par(mfrow=c(2,2))
-plot(res.sim.1C$Y[1,],las=1,
-     ylim=c(-1.5,3),
-     type="b",lwd=2,xlab="",ylab="",
-     main=expression(paste("Response of ",y[1,"*,*",t]," to a one-unit increase in ",eta[1],sep="")))
-lines(res.sim.1CQ$Y[1,],col="red",type="b",lwd=2,pch=0)
-abline(h=0,col="grey",lty=3)
-legend("topright",
-       c(expression(paste(epsilon[t]," = ",B,eta[t],sep="")),
-         expression(paste(epsilon[t]," = ",BQ,eta[t],sep=""))),
-       lty=c(1,1), # gives the legend appropriate symbols (lines)
-       lwd=c(3,3), # line width
-       pch=c(21,22),
-       pt.bg = "white",
-       col=c("black","red"),
-       seg.len=4,
-       cex=1.3,bg="white",title="Model:")
-plot(res.sim.2C$Y[1,],las=1,
-     ylim=c(-1.5,3),
-     type="b",lwd=2,xlab="",ylab="",
-     main=expression(paste("Response of ",y[1,"*,*",t]," to a one-unit increase in ",eta[2],sep="")))
-lines(res.sim.2CQ$Y[1,],col="red",type="b",lwd=2,pch=0)
-abline(h=0,col="grey",lty=3)
-plot(res.sim.1C$Y[2,],las=1,
-     ylim=c(-1.5,2),
-     type="b",lwd=2,xlab="",ylab="",
-     main=expression(paste("Response of ",y[2,"*,*",t]," to a one-unit increase in ",eta[1],sep="")))
-lines(res.sim.1CQ$Y[2,],col="red",type="b",lwd=2,pch=0)
-abline(h=0,col="grey",lty=3)
-plot(res.sim.2C$Y[2,],las=1,
-     ylim=c(-1.5,2),
-     type="b",lwd=2,xlab="",ylab="",
-     main=expression(paste("Response of ",y[2,"*,*",t]," to a one-unit increase in ",eta[2],sep="")))
-lines(res.sim.2CQ$Y[2,],col="red",type="b",lwd=2,pch=0)
-abline(h=0,col="grey",lty=3)
+```{r preMadeFigureICAGaussianStudent,echo=FALSE,fig.width=8,fig.height=4.2,fig.cap="One standard normal and one variance-standardized Student innovation. The two reduced-form distributions differ despite identical covariance BB'. The Student component is sqrt(3/5) times t with five degrees of freedom."}
+plot_density_pair(B.demo,B.demo%*%Q.demo,c("gaussian","student"))
 ```
-
-
-Hence, in the Gaussian case, external restrictions (economic hypotheses) are needed to identify $B$ (see previous sections). But such restrictions may not be necessary if the structural shocks are not Gaussian. That is, the identification problem is very specific to normally-distributed $\eta_t$'s (@Rigobon_2003, @NORMANDIN20041217, @Lanne_Lutkepohl_2008).
-
-To better see why this can be the case, consider again a bivariate vector of independent structural shocks   ($\eta_{1,t}$ and $\eta_{2,t}$) but, now, assume that one of them is not Gaussian any more. Specifically, assume that $\eta_{2,t}$ is drawn from a Student distribution with 5 degrees of freedom:
-$\eta_{1,t} \sim \mathcal{N}(0,1)$, $\eta_{2,t} \sim t(5)$,
-$B = \left[\begin{array}{cc}
-1 & 2 \\
--1 & 1
-\end{array}\right]$ and
-$Q = \left[\begin{array}{cc}
-\cos(\pi/3) & -\sin(\pi/3) \\
-\sin(\pi/3) & \cos(\pi/3)
-\end{array}\right]$.
-
-Figure \@ref(fig:preMadeFigureICAGaussianStudent) shows that, in this case, $B \eta_t$ and $BQ\eta_t$ do not have the same distribution any more (in spite of the fact that, in both cases, we have $\mathbb{V}ar(\varepsilon_t)=BB'$). This opens the door to the identification of the impulse matrix ($BQ$) in the non-Gaussian case.
-
-
-```{r simulGaussianStudent, eval=FALSE,echo=FALSE}
-theta.angle <- pi/3
-Q <- matrix(c(cos(theta.angle),sin(theta.angle),-sin(theta.angle),cos(theta.angle)),2,2)
-#nb.sim <- 10^4
-nb.sim <- 10^2
-distri.1 <- list(type=c("gaussian"),name="Panel (a) Gaussian",name.4.table="Gaussian")
-distri.2 <- list(type=c("mixt.gaussian"),mu=0,sigma=5,p=.03,name="Panel (b) Mixture of Gaussian",name.4.table="Mixture of Gaussian")
-distri.3 <- list(type=c("student"),df=c(5),name="Panel (c) Student (df: 5)",name.4.table="Student (df: 5)")
-distri.4 <- list(type=c("student"),df=c(10),name="Panel (d) Student (df: 10)",name.4.table="Student (df: 10)")
-x.lim <- c(-7,7)
-y.lim <- c(-5,5)
-nb.points <- 100
-x.points <- seq(x.lim[1],x.lim[2],length.out=nb.points)
-y.points <- x.points
-all.x <- c(matrix(x.points,nb.points,nb.points))
-all.y <- c(t(matrix(x.points,nb.points,nb.points)))
-eps <- cbind(all.x,all.y)
-par(plt=c(.25,.9,.25,.8))
-eta.1 <- simul.distri(distri.1,nb.sim)
-eta.2 <- simul.distri(distri.3,nb.sim)
-epsilon.C <- cbind(eta.1,eta.2) %*% t(C)
-epsilon.CQ <- cbind(eta.1,eta.2) %*% t(C %*% Q)
-Model$distri <- list(type=c("gaussian","student"),df=c(NaN,5))
-par(mfrow=c(1,2))
-plot(epsilon.C[,1],epsilon.C[,2],pch=19,
-     xlim=x.lim,ylim=y.lim,col="#00000044",
-     xlab=expression(epsilon[1]),
-     ylab=expression(epsilon[2]),cex.lab=1.6,cex.main=1.6,
-     main=expression(paste("Distribution of ",epsilon[t]," = ",B,eta[t],sep="")))
-z <- matrix(exp(g(eps,Model)),nb.points,nb.points)
-par(new=TRUE)
-max.z <- max(z)
-levels <- c(.01,.1,.3,.6,.9)*max.z
-contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2)
-plot(epsilon.CQ[,1],epsilon.CQ[,2],pch=19,
-     xlim=x.lim,ylim=y.lim,col="#00000044",
-     xlab=expression(epsilon[1]),
-     ylab=expression(epsilon[2]),cex.lab=1.6,cex.main=1.6,
-     main=expression(paste("Distribution of ",epsilon[t]," = ",BQ,eta[t],sep="")))
-z <- matrix(exp(g(eps,Model)),nb.points,nb.points)
-par(new=TRUE)
-max.z <- max(z)
-levels <- c(.01,.1,.3,.6,.9)*max.z
-contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2)
-```
-
-
-```{r preMadeFigureICAGaussianStudent, fig.align = 'left-aligned', out.width = "95%", fig.cap = "This figure compares the distributions of two Gaussian bivariate vectors, $B \\eta_t$ and $BQ\\eta_t$, where $\\eta_t{1,t} \\sim \\mathcal{N}(0,1)$, $\\eta_t{2,t} \\sim t(5)$, and $Q$  is an orthogonal matrix.", echo=FALSE}
-knitr::include_graphics("images/Figure_C.png")
-```
-
-
-
-<!-- NB: In both cases, we have $\mathbb{V}ar(\varepsilon_t)=BB'$. -->
-
-
-<!-- Example: Bivariate Student (5) case -->
-
-<!-- $\eta_{1,t} \sim t(5)$, $\eta_{2,t} \sim t(5)$, -->
-<!-- $B = \left[\begin{array}{cc} -->
-<!-- 1 & 2 \\ -->
-<!-- -1 & 1 -->
-<!-- \end{array}\right]$ and -->
-<!-- $Q = \left[\begin{array}{cc} -->
-<!-- \cos(\pi/3) & -\sin(\pi/3) \\ -->
-<!-- \sin(\pi/3) & \cos(\pi/3) -->
-<!-- \end{array}\right]$. -->
-
-<!-- $\Rightarrow$ Distribution of $B \eta_t$ versus that of $BQ\eta_t$? -->
-
-
-
-<!-- ```{r simulStudentStudent, eval=FALSE} -->
-<!-- theta.angle <- pi/3 -->
-<!-- Q <- matrix(c(cos(theta.angle),sin(theta.angle),-sin(theta.angle),cos(theta.angle)),2,2) -->
-<!-- #nb.sim <- 10^4 -->
-<!-- nb.sim <- 10^2 -->
-<!-- distri.1 <- list(type=c("gaussian"),name="Panel (a) Gaussian",name.4.table="Gaussian") -->
-<!-- distri.2 <- list(type=c("mixt.gaussian"),mu=0,sigma=5,p=.03,name="Panel (b) Mixture of Gaussian",name.4.table="Mixture of Gaussian") -->
-<!-- distri.3 <- list(type=c("student"),df=c(5),name="Panel (c) Student (df: 5)",name.4.table="Student (df: 5)") -->
-<!-- distri.4 <- list(type=c("student"),df=c(10),name="Panel (d) Student (df: 10)",name.4.table="Student (df: 10)") -->
-<!-- x.lim <- c(-7,7) -->
-<!-- y.lim <- c(-5,5) -->
-<!-- nb.points <- 100 -->
-<!-- x.points <- seq(x.lim[1],x.lim[2],length.out=nb.points) -->
-<!-- y.points <- x.points -->
-<!-- all.x <- c(matrix(x.points,nb.points,nb.points)) -->
-<!-- all.y <- c(t(matrix(x.points,nb.points,nb.points))) -->
-<!-- eps <- cbind(all.x,all.y) -->
-<!-- par(plt=c(.25,.9,.25,.8)) -->
-<!-- eta.1 <- simul.distri(distri.3,nb.sim) -->
-<!-- eta.2 <- simul.distri(distri.3,nb.sim) -->
-<!-- epsilon.C <- cbind(eta.1,eta.2) %*% t(C) -->
-<!-- epsilon.CQ <- cbind(eta.1,eta.2) %*% t(C %*% Q) -->
-<!-- Model$distri <- list(type=c("student","student"),df=c(5,5)) -->
-<!-- par(mfrow=c(1,2)) -->
-<!-- plot(epsilon.C[,1],epsilon.C[,2],pch=19, -->
-<!--      xlim=x.lim,ylim=y.lim,col="#00000044", -->
-<!--      xlab=expression(epsilon[1]), -->
-<!--      ylab=expression(epsilon[2]),cex.lab=1.6,cex.main=1.6, -->
-<!--      main=expression(paste("Distribution of ",epsilon[t]," = ",B,eta[t],sep=""))) -->
-<!-- z <- matrix(exp(g(eps,Model)),nb.points,nb.points) -->
-<!-- par(new=TRUE) -->
-<!-- max.z <- max(z) -->
-<!-- levels <- c(.01,.1,.3,.6,.9)*max.z -->
-<!-- contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2) -->
-<!-- plot(epsilon.CQ[,1],epsilon.CQ[,2],pch=19, -->
-<!--      xlim=x.lim,ylim=y.lim,col="#00000044", -->
-<!--      xlab=expression(epsilon[1]), -->
-<!--      ylab=expression(epsilon[2]),cex.lab=1.6,cex.main=1.6, -->
-<!--      main=expression(paste("Distribution of ",epsilon[t]," = ",BQ,eta[t],sep=""))) -->
-<!-- z <- matrix(exp(g(eps,Model)),nb.points,nb.points) -->
-<!-- par(new=TRUE) -->
-<!-- max.z <- max(z) -->
-<!-- levels <- c(.01,.1,.3,.6,.9)*max.z -->
-<!-- contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2) -->
-<!-- ``` -->
-
-
-<!-- NB: In both cases, we have $\mathbb{V}ar(\varepsilon_t)=BB'$. -->
-
-
-<!-- ```{r preMadeFigureICAStudentStudent, fig.align = 'left-aligned', out.width = "95%", fig.cap = "XXXX.", echo=FALSE} -->
-<!-- knitr::include_graphics("images/Figure_D.png") -->
-<!-- ``` -->
-
 
 ## Independent Component Analysis (ICA)
 
@@ -304,118 +54,18 @@ i. We observe the $\varepsilon_t$'s,
 ii. The components of $\eta_t$ are independent,
 iii. $CC'=Id$ (i.e., $C$ is orthogonal).
 
-Figure \@ref(fig:ThreePlots) represents again some bivariate distributions. The black (red) lines correspond to the distributions of $\eta_t$ ($C\eta_t$). It is important to note that the two components of vector $C \eta_t$ are not independent (contrary to those of $\eta_t$).
+Figure \@ref(fig:ThreePlots) compares independent innovations with their rotation. In the Gaussian panel, the rotated components remain independent. In the other panels, generic rotations create dependence despite zero covariance.
 
-
-```{r ThreePlotsCode, fig.asp = .8,eval=FALSE,echo=FALSE}
-library(IdSS)
-indic.solve.C <- 0
-distri.1 <- list(type=c("gaussian"),name="Panel (a) Gaussian",name.4.table="Gaussian")
-distri.2 <- list(type=c("mixt.gaussian"),mu=0,sigma=5,p=.03,name="Panel (b) Mixture of Gaussian",name.4.table="Mixture of Gaussian")
-distri.3 <- list(type=c("student"),df=c(5),name="Panel (c) Student (df: 5)",name.4.table="Student (df: 5)")
-distri.4 <- list(type=c("student"),df=c(10),name="Panel (d) Student (df: 10)",name.4.table="Student (df: 10)")
-x.lim <- c(-7,7)
-y.lim <- c(-5,5)
-nb.points <- 100
-x.points <- seq(x.lim[1],x.lim[2],length.out=nb.points)
-y.points <- x.points
-all.x <- c(matrix(x.points,nb.points,nb.points))
-all.y <- c(t(matrix(x.points,nb.points,nb.points)))
-eps <- cbind(all.x,all.y)
-
-C <- diag(2)
-Model.aux <- Model
-Model.aux$C <- C
-
-# Gaussian
-par(plt=c(.15,.9,.15,.85))
-eta.1 <- simul.distri(distri.1,nb.sim)
-eta.2 <- simul.distri(distri.1,nb.sim)
-epsilon.C <- cbind(eta.1,eta.2) %*% t(C)
-epsilon.CQ <- cbind(eta.1,eta.2) %*% t(C %*% Q)
-Model.aux$distri <- list(type=c("gaussian","gaussian"),df=c(NaN,NaN))
-par(mfrow=c(1,3))
-z <- matrix(exp(g(eps,Model.aux)),nb.points,nb.points)
-max.z <- max(z)
-levels <- c(.002,.02,.3,.6,.9)*max.z
-contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="black",lwd=2,
-        main=expression(paste(eta[1*','*t]," and ",eta[2*','*t]," are ",N(0,1),sep="")),
-        xlab=expression(epsilon[1*','*t]),
-        ylab=expression(epsilon[2*','*t]))
-
-legend("topright", # places a legend at the appropriate place c("Health","Defense"), # puts text in the legend
-       c(expression(paste(eta[t],sep="")),
-         expression(paste(epsilon[t]," = ",B,eta[t],sep=""))),
-       lty=c(1,1), # gives the legend appropriate symbols (lines)
-       lwd=c(2,2),
-       col=c("black","red"),
-       seg.len=4,
-       bg="white",bty = "n")
-
-z <- matrix(exp(g(eps,Model.aux)),nb.points,nb.points)
-par(new=TRUE)
-max.z <- max(z)
-levels <- c(.002,.02,.3,.6,.9)*max.z
-contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2)
-
-# t-Student + Gaussian
-
-eta.1 <- simul.distri(distri.1,nb.sim)
-eta.2 <- simul.distri(distri.3,nb.sim)
-epsilon.C <- cbind(eta.1,eta.2) %*% t(C)
-epsilon.CQ <- cbind(eta.1,eta.2) %*% t(C %*% Q)
-
-Model.aux$distri <- list(type=c("gaussian","student"),df=c(NaN,5))
-Model.aux$C <- C
-
-z <- matrix(exp(g(eps,Model.aux)),nb.points,nb.points)
-max.z <- max(z)
-levels <- c(.002,.02,.3,.6,.9)*max.z
-contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="black",lwd=2,
-        main=expression(paste(eta[1*','*t]," is ",N(0,1)," and ",eta[2*','*t]," is ",t(5),sep="")),
-        xlab=expression(epsilon[1*','*t]),
-        ylab=expression(epsilon[2*','*t]))
-
-Model.aux$C <- C %*% Q
-z <- matrix(exp(g(eps,Model.aux)),nb.points,nb.points)
-par(new=TRUE)
-max.z <- max(z)
-levels <- c(.002,.02,.3,.6,.9)*max.z
-contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2)
-
-# t-Student + t-Student
-eta.1 <- simul.distri(distri.3,nb.sim)
-eta.2 <- simul.distri(distri.3,nb.sim)
-epsilon.C <- cbind(eta.1,eta.2) %*% t(C)
-epsilon.CQ <- cbind(eta.1,eta.2) %*% t(C %*% Q)
-
-Model.aux$distri <- list(type=c("student","student"),df=c(5,5))
-Model.aux$C <- C
-
-z <- matrix(exp(g(eps,Model.aux)),nb.points,nb.points)
-max.z <- max(z)
-levels <- c(.002,.02,.3,.6,.9)*max.z
-contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="black",lwd=2,
-        main=expression(paste(eta[1*','*t]," and ",eta[2*','*t]," are ",t(5),sep="")),
-        xlab=expression(epsilon[1*','*t]),
-        ylab=expression(epsilon[2*','*t]))
-
-Model.aux$C <- C %*% Q
-z <- matrix(exp(g(eps,Model.aux)),nb.points,nb.points)
-par(new=TRUE)
-max.z <- max(z)
-levels <- c(.002,.02,.3,.6,.9)*max.z
-contour(x.points,y.points,z,levels=levels,xlim=x.lim,ylim=y.lim,col="red",lwd=2)
+```{r ThreePlots,echo=FALSE,fig.width=9,fig.height=3.8,fig.cap="Innovation densities before rotation (black) and after rotation (red). All marginal innovation variances are one. The Gaussian panel is invariant; the non-Gaussian panels generally are not. Student components are variance standardized."}
+plot_ica_rotation(Q.demo)
 ```
 
-
-```{r ThreePlots, fig.align='left', out.width='95%', echo=FALSE,fig.cap="The three plots represent the bivariate distributions of $\\eta_t$ (black) and of $C\\eta_t$ (red), where the two components of $\\eta_t$ are independent, of unit variance, and $C$ is orthogonal. Hence, for each of the three plots, $\\mathbb{V}ar(C\\eta_t)=Id$."}
-knitr::include_graphics("images/Figure_E.png")
-```
-
-
-In all cases, we have $\mathbb{V}ar(\varepsilon_t)=\mathbb{V}ar(\eta_t)=Id$. But the two components of $\varepsilon_t$ are not independent. For instance, in the last two cases, we have $\mathbb{E}(\varepsilon_{2,t}|\varepsilon_{1,t}>4)<0$ (whereas $\mathbb{E}(\eta_{2,t}|\eta_{1,t}>4)=0$). The objective of ICA is to rotate $\varepsilon_t$ to retrieve independent components ($\eta_t$).
-
+For a two-dimensional rotation with cosine $c$ and sine $s$, independent standardized components with finite fourth moments satisfy
+$$
+\operatorname{Cov}\{(Q\eta)_1^2,(Q\eta)_2^2\}
+=c^2s^2(\kappa_1+\kappa_2-6),
+$$
+where $\kappa_j=\mathbb E(\eta_j^4)$. This is positive in the Student examples. Zero linear correlation does not imply independence; a conditional mean comparison alone would not be a general dependence test.
 
 :::{.hypothesis #NonGauss}
 Process $\eta_t$ satisfies:
@@ -430,12 +80,12 @@ with $\mathbb{V}ar(\varepsilon_t) = Id$ (i.e., $C_0$ is orthogonal).
 :::
 
 :::{.theorem #EK2004 name="Eriksson, Koivunen (2004)"}
-If Hypothesis \@ref(hyp:NonGauss) is satisfied and if at most one of the components of $\eta$ is Gaussian, then matrix $C_0$ is identifiable up to the post multiplication by $DP$, where $P$ is a permutation matrix and $D$ is a diagonal matrix whose diagonal entries are 1 or $-1$.}
+If Hypothesis \@ref(hyp:NonGauss) is satisfied and if at most one of the components of $\eta$ is Gaussian, then matrix $C_0$ is identifiable up to the post multiplication by $DP$, where $P$ is a permutation matrix and $D$ is a diagonal matrix whose diagonal entries are 1 or $-1$.
 :::
 
 ## Pseudo-Maximum Likelihood (PML) approach
 
-Hence, non-normal structural shocks are identifiable. But how to estimate them based on observations of the $\varepsilon_t$'s? @Gourieroux_Monfort_Renne_2017 have proposed a **Pseudo-Maximum Likelihood (PML)** approach.  This approach consists in maximizing a so-called **pseudo log-likelihood function**, based on a set of p.d.f. $g_i (\eta_i), i=1,\ldots,n$ (that may be different from the true p.d.f. of the $\eta_{i,t}$'s):
+Under these independence, non-Gaussianity and nonsingularity conditions, the statistical components are identifiable up to column signs and permutations. Economic labels require additional information. How can we estimate them based on observations of the $\varepsilon_t$'s? @Gourieroux_Monfort_Renne_2017 have proposed a **Pseudo-Maximum Likelihood (PML)** approach.  This approach consists in maximizing a so-called **pseudo log-likelihood function**, based on a set of p.d.f. $g_i (\eta_i), i=1,\ldots,n$ (that may be different from the true p.d.f. of the $\eta_{i,t}$'s):
 \begin{equation}
 \log \mathcal{L}_T (C) = \sum^T_{t=1} \sum^n_{i=1} \log g_i (c'_i \varepsilon_t),(\#eq:pseudolog)
 \end{equation}
@@ -447,7 +97,7 @@ The log-likelihood function \@ref(eq:pseudolog) is computed as if the errors $\e
 \end{equation}
 \centerline{$s.t. \;C'C = Id.$}
 
-The restrictions $C'C = Id$ can be eliminated by parameterizing $C$ in such a way that, whatever the considered parameters, $C$ is orthogonal.^[@Jarocinski_2021 develops a ML approach that does not necessitates to parameterize the space of orthogonal matrices as he does not proceed under the assumption that $C'C$ is orthogonal.] @Gourieroux_Monfort_Renne_2017 propose to use, for that, the Cayley's representation: any orthogonal matrix with no eigenvalue equal to $-1$ can be written as
+Orthogonality can be enforced by parameterizing $C$ in such a way that, whatever the considered parameters, $C$ is orthogonal.^[@Jarocinski_2021 develops a ML approach that does not require to parameterize the space of orthogonal matrices without imposing an orthogonal mixing parameterization.] @Gourieroux_Monfort_Renne_2017 propose to use, for that, the Cayley's representation: any orthogonal matrix with no eigenvalue equal to $-1$ can be written as
 \begin{equation}
 C(A) = (Id+A) (Id-A)^{-1},
 \end{equation}
@@ -456,7 +106,7 @@ where $A$ is a skew symmetric (or antisymmetric) matrix, such that $A'=-A$. Ther
 A = (C(A)+Id)^{-1} (C(A)-Id).
 \end{equation}
 
-Hence, the PML estimator of matrix $C$ is obtained as $\widehat{C_T} = C(\hat{A}_T),$ where:
+The Cayley chart excludes matrices with eigenvalue $-1$ and does not cover the whole orthogonal group in one chart. Multiple starting values and, when needed, other sign/permutation charts help search the criterion; convergence of a single numerical optimizer does not prove global maximization. Within a chosen chart, the PML estimate is written as $\widehat{C_T} = C(\hat{A}_T),$ where:
 \begin{equation}
 \hat{A}_T = \arg \max_{a_{i,j}, i>j} \sum^T_{t=1} \sum^n_{i=1} \log g_i [c_i (A)' \varepsilon_t].(\#eq:optimprob2)
 \end{equation}
@@ -508,27 +158,41 @@ Hence, the PML estimator of matrix $C$ is obtained as $\widehat{C_T} = C(\hat{A}
 
 <!-- Under Hypotheses \@ref(hyp:NonGauss)-\@ref(hyp:NonGauss4), -->
 
-Under assumptions on the $g_i$ functions (excluding the Gaussian distributions), @Gourieroux_Monfort_Renne_2017 derive the asymptotic properties of the PML estimator. Specifically, the PML estimator $\widehat{C_T}$ of $C_0$ is consistent (in $\mathcal{P}_0$, the set of matrices obtained by permutation and sign change of the columns of $C_0$) and asymptotically normal, with speed of convergence $1/\sqrt{T}$.
+Consistency under misspecified pseudo-densities is **conditional**, not automatic. Besides independent components and adequate moments, the population contrast must be maximized at the true independent directions, up to admissible labels, with appropriate curvature and local identification. Under the regular conditions studied by @Gourieroux_Monfort_Renne_2017, an aligned estimate has a $\sqrt T$ normal limit in its free coordinates. The covariance formula is a sandwich involving both score variability and the derivative of the estimating equations.
 
-The asymptotic variance-covariance matrix of $vec \sqrt{T} (\widehat{C_T} - C_0)$ is $A^{-1} \left[\begin{array}{cc} \Gamma & 0 \\ 0 & 0 \end{array} \right] (A')^{-1}$, where matrices $A$ and $\Gamma$ are detailed in @Gourieroux_Monfort_Renne_2017.
+An arbitrary non-Gaussian pseudo-density need not satisfy these conditions. For example, a negative-quartic log contrast can favor mixing heavy-tailed independent components rather than recovering them: along a two-dimensional rotation, its expected second derivative at independence is proportional to $\kappa_1+\kappa_2-6$, which is positive for leptokurtic components. A statistical ICA identification theorem therefore does not validate every numerical PML contrast or every local optimum.
 
-Note that the potential misspecification of pseudo-distributions $g_i$ has no effect on the consistency of these specific PML estimators.
+Tables \@ref(tab:distriICA) and \@ref(tab:distriICAscores) give normalized density families and the derivatives used in estimating-equation covariances. Each $c$ denotes the appropriate log normalizing constant.
 
-Table \@ref(tab:distriICA) reports usual p.d.f. and their derivatives. (The latter are needed to compute the asymptotic variance-covariance matrix of $vec \sqrt{T} (\widehat{C_T} - C_0)$.)
+Table: (\#tab:distriICA) Log densities for standardized innovations.
 
-Table: (\#tab:distriICA) This table reports usual p.d.f. and their derivatives.
+| Density                              | $\log g(x)$                                                                                  |
+|--------------------------------------|----------------------------------------------------------------------------------------------|
+| Gaussian                             | $c-x^2/2$                                                                                    |
+| Student, $\nu>4$                      | $c-\frac{1+\nu}{2}\log\{1+x^2/(\nu-2)\}$                                                    |
+| Hyperbolic secant                    | $c-\log\cosh(\pi x/2)$                                                                       |
+| Standardized quartic                 | $c-a x^4$                                                                                    |
 
-|                    | $\log g(x)$                                                             | $\dfrac{d \log g(x)}{d x}$                                | $\dfrac{d^2 \log g(x)}{d x^2}$                                                    |
-|--------------------|-------------------------------------------------------------------------|-----------------------------------------------------------|-----------------------------------------------------------------------------------|
-| Gaussian           | $cst - x^2/2$                                                           | $-x$                                                      | $-1$  |
-| Student $t(\nu>4)$ | $-\dfrac{1-\nu}{2}\log\left( 1 +\dfrac{x^2}{\nu-2} \right)$             | $-\dfrac{x(1+\nu)}{\nu - 2 + x^2}$  | $- (1+\nu)  \dfrac{\nu - 2 - x^2}{\nu - 2 + x^2}$ |
-| Hyperbolic secant  | $cst - \log\left( \cosh\left\{\dfrac{\pi}{2}x\right\} \right)$          | $-\dfrac{\pi}{2}	anh\left(\dfrac{\pi}{2}x\right)$         | $-\left(\dfrac{\pi}{2}\dfrac{1}{\cosh\left(\dfrac{\pi}{2}x\right)}\right)^2$      |
-| Subgaussian        | $cst + \pi x^2 + \log \left(\cosh\left\{\dfrac{\pi}{2}x\right\}\right)$ | $2\pi x+\dfrac{\pi}{2}\tanh\left(x \dfrac{\pi}{2}\right)$ | $2\pi +\left(\dfrac{\pi}{2}\dfrac{1}{\cosh\left(\dfrac{\pi}{2}x\right)}\right)^2$ |
+Table: (\#tab:distriICAscores) Log-density derivatives. Here $\operatorname{sech}(u)=1/\cosh(u)$.
 
+| Density                            | $d\log g(x)/dx$                               | $d^2\log g(x)/dx^2$                                      |
+|------------------------------------|-----------------------------------------------|---------------------------------------------------------|
+| Gaussian                           | $-x$                                          | $-1$                                                    |
+| Student, $\nu>4$                    | $-\frac{(1+\nu)x}{\nu-2+x^2}$                   | $-\frac{(1+\nu)(\nu-2-x^2)}{(\nu-2+x^2)^2}$              |
+| Hyperbolic secant                  | $-\frac\pi2\tanh(\pi x/2)$                      | $-\frac{\pi^2}4\operatorname{sech}^2(\pi x/2)$             |
+| Standardized quartic               | $-4a x^3$                                     | $-12a x^2$                                              |
+
+
+The Student row uses the variance-standardized Student density; $\nu>2$ suffices for its variance normalization, and $\nu>4$ gives a finite fourth moment. In the quartic row,
+$$
+a=\left\{\Gamma(3/4)/\Gamma(1/4)\right\}^2,\qquad
+g(x)=\frac{2a^{1/4}}{\Gamma(1/4)}e^{-ax^4}.
+$$
+It integrates to one and has unit variance. Its kurtosis is below three. A positive quadratic term in an unbounded-support log density would instead make the previously displayed purported density nonintegrable.
 
 :::{.example #GMR2017 name="Non-Gaussian monetary-policy shocks"}
 
-We apply the PML-ICA approach on U.S. data coerving the period 1959:IV to 2015:I at the quarterly frequency ($T=224$). We consider three dependent variables: inflation ($\pi_t$), economic activity ($z_t$, the output gap) and the nominal  short-term interest rate ($r_t$). Changes in the log of oil prices are added as an exogenous variable ($x_t$).
+We illustrate PML-ICA on US3var, 1959 Q2--2015 Q1 (224 original quarterly observations). The variables are annualized GDP-deflator inflation, the output gap and the nominal federal funds rate. We use a pure VAR(6), leaving 218 regression dates. This is a teaching application, not an exact replication of the original paper.
 
 
 ```{r ICA0}
@@ -544,14 +208,12 @@ n <- dim(Y)[2]
 ```
 
 
-Let us denote by $W_t$ the set of information made of the past values of $y_t= [\pi_t,z_t,r_t]$, that is $\{y_{t-1},y_{t-2},\dots\}$, and of exogenous variables $\{x_{t},x_{t-1},\dots\}$. The reduced-form VAR model reads:
+Let $W_t$ contain the past observations. The maintained conditional model is
 $$
-y_t  = \underbrace{\mu + \sum_{i=1}^{p} \Phi_i y_{t-i} + \Theta x_t}_{a(W_t;\theta)} + u_t
+y_t=\mu+\sum_{j=1}^p\Phi_jy_{t-j}+u_t,
+\qquad \mathbb E(u_t\mid W_t)=0.
 $$
-where the $u_t$'s are assumed to be serially independent, with zero mean and variance-covariance matrix $\Omega$.
-
-Matrices $\mu$, $\Phi_i$, $\Theta$ and $\Omega$ are consistently estimated by OLS. Jarque-Bera tests support the hypothesis of non-normality for all residuals. 
-
+Assume a stable causal specification, i.i.d. innovations and suitable finite moments. OLS estimates the reduced form under those assumptions. A commodity-price series is not automatically exogenous merely because it is a control, so no contemporaneous commodity-price control is imposed here. Marginal non-normality tests alone would not establish independent structural components.
 
 ```{r ICA1}
 nb.lags <- 6 # number of lags used in the VAR model
@@ -559,20 +221,17 @@ X <- NULL
 for(i in 1:nb.lags){
   lagged.Y <- rbind(matrix(NaN,i,n),Y[1:(T-i),])
   X <- cbind(X,lagged.Y)}
-X <- cbind(X,data$commo) # add exogenous variables
 Phi <- matrix(0,n,n*nb.lags);mu <- rep(0,n)
-effect.commo <- rep(0,n)
 U <- NULL # Eta is the matrix of OLS residuals
 for(i in 1:n){
   eq <- lm(Y[,i] ~ X)
   Phi[i,] <- eq$coef[2:(dim(Phi)[2]+1)]
   mu[i] <- eq$coef[1]
   U <- cbind(U,eq$residuals)
-  effect.commo[i] <- eq$coef[length(eq$coef)]
 }
 Omega <- var(U) # Covariance matrix of the OLS residuals.
 Omeg12 <- t(chol(Omega)) # Cholesky matrix associated with Omega (lower triang.)
-Eps <- U %*% t(solve(Omeg12)) # Recover associated structural shocks
+Eps <- U %*% t(solve(Omeg12)) # Whiten reduced-form residuals; independence is not yet established
 ```
 
 
@@ -595,17 +254,17 @@ distri <- list(
   type=c("mixt.gaussian","mixt.gaussian","mixt.gaussian"),
   df=c(NaN,NaN,NaN),
   p=c(0.5,.5,.5),mu=c(.1,.1,.1),sigma=c(.5,.7,1.3))
-AA.0 <- c(0,0,0)
-res.optim <- optim(AA.0,func.2.minimize,
-                   Y = Eps, distri = distri,
-                   gr = d.func.2.minimize,
-                   method="Nelder-Mead",
-                   control=list(trace=FALSE,maxit=1000))
-AA.0 <- res.optim$par
-res.optim <- optim(AA.0,func.2.minimize,d.func.2.minimize,
-                   Y = Eps, distri = distri,
-                   method="BFGS",
-                   control=list(trace=FALSE))
+starts <- list(c(0,0,0),c(.3,-.2,.1),c(-.3,.2,-.1),c(.7,.1,-.4),c(-.5,-.3,.6))
+fits <- lapply(starts,function(start) {
+  first <- optim(start,func.2.minimize,Y=Eps,distri=distri,
+                 method="Nelder-Mead",control=list(maxit=3000))
+  optim(first$par,func.2.minimize,d.func.2.minimize,Y=Eps,distri=distri,
+        method="BFGS",control=list(maxit=3000,reltol=1e-11))
+})
+valid <- vapply(fits,function(f) f$convergence==0 && is.finite(f$value),logical(1))
+stopifnot(any(valid))
+fits <- fits[valid]
+res.optim <- fits[[which.min(vapply(fits,`[[`,numeric(1),"value"))]]
 AA.est <- res.optim$par
 n <- ncol(Y)
 M <- make.M(n)
@@ -616,18 +275,13 @@ eta.PML <- Eps %*% C.PML # eta.PML are the ICA-estimated structural shocks
 # Compute asymptotic covariance matrix of C.PML:
 V <- make.Asympt.Cov.delta(eta.PML,distri,C.PML)
 param <- c(C.PML)
-st.dev <- sqrt(diag(V))
-t.stat <- c(C.PML)/sqrt(diag(V))
-cbind(param,st.dev,t.stat) # print results of PML estimation
+stopifnot(all(is.finite(V)),max(abs(tcrossprod(C.PML)-diag(n)))<1e-9)
+st.dev <- sqrt(pmax(diag(V),0))
+cbind(param,st.dev) # local plug-in uncertainty, not economic shock labels
 ```
-(Note: it is always useful to combine two optimization algorithms, such as `Nelder-Mead` and `BFGS`.)
+Different starting values can locate different numerical optima. The selected criterion value, convergence and orthogonality are checked, but this is not a proof of a global maximum. The displayed covariance is the routine's local plug-in ICA covariance under its identifying assumptions; its $1/T$ scaling is already included. Raw entry-wise ratios of $C$ to its standard errors are not a general test of economic identification.
 
-We would obtain close results by neglecting commodity prices. In  that case, one can simply use the function `estim.SVAR.ICA` of the `IdSS` package. Let us compare the $C$ matrix obtained in the two cases (with or without commodity prices):
-
-```{r ICAcompareC}
-ICA.res.no.commo <- estim.SVAR.ICA(Y,distri = distri,p=6)
-round(cbind(ICA.res.no.commo$C.PML,NaN,C.PML),3)
-```
+The package also offers the compact interface `estim.SVAR.ICA(Y,distri=distri,p=6)`. Its single search path need not select the same numerical optimum or ordering, so raw columns should not be compared without alignment.
 
 Once $C$ has been estimated, it remains to label the resulting structural shocks (components of $\eta_{t}$). Postulated shocks are monetary-policy, supply, and demand shocks. This labelling can be based on the following considerations:
 
@@ -654,27 +308,27 @@ for(jjjj in 1:n){
 ```
 
 
-```{r ICAFigIRF, fig.align = 'left-aligned', out.width = "95%", fig.cap = "The first row of plots shows the responses of the three endogenous variables to the monetary policy shock in the context of a Cholesky-idendtified SVAR (ordering: inflation, output gap, interest rate). The next three rows of plots show the repsonses of the endogenous variables to the three structural shocks identified by ICA. The last one (Shock 3) is close to the Cholesky-identified monetary policy shock.", echo=FALSE}
+```{r ICAFigIRF, fig.align = 'left-aligned', out.width = "95%", fig.cap = "The first row of plots shows the responses of the three endogenous variables to the monetary policy shock in the context of a Cholesky-identified SVAR (ordering: inflation, output gap, interest rate). The next three rows of plots show the responses of the endogenous variables to the three structural shocks identified by ICA. The ICA columns are statistical directions; their ordering and signs are not economic labels.", echo=FALSE}
 # Plot Cholesky-based IRFs:
 par(mfrow=c((n+1),n))
 par(plt=c(.25,.9,.1,.7))
 for(i in 1:n){
   par(mfg=c(1,i))
-  plot(IRF.Chol[i,,3],type="l",col="red",lwd=2,
+  plot(0:40,IRF.Chol[i,,3],type="l",col="red",lwd=2,
        main=paste("Response of ",names.var[i],sep=""),ylab="MP shock (Chol.)")
   abline(h=0,col="grey")
 }
 for(shock in 1:n){
   for(iii in 1:n){
     par(mfg=c(shock+1,iii))
-    plot(IRF.ICA[iii,,shock],type="l",lwd=2,ylab=paste("Shock ",shock," (ICA)",sep=""))
+    plot(0:40,IRF.ICA[iii,,shock],type="l",lwd=2,ylab=paste("Shock ",shock," (ICA)",sep=""))
     abline(h=0,col="grey")
   }
 }
 ```
 
 
-According to Figure \@ref(fig:ICAFigIRF), Shock 1 is a supply shock, Shock 2 is a demand shock, and Shock 3 is a monetary-policy shock. Note that Shock 3 is close to the one resulting from the Cholesky approach.
+Use the response patterns as evidence when proposing economic labels, but do not assign supply, demand or monetary policy solely from the column number. The ICA assumptions identify independent statistical components up to signs and permutations; institutional knowledge or additional economic restrictions are required for the proposed interpretation. Similarity to a recursive policy response is a comparison, not an identification proof.
 :::
 
 <!-- @Gourieroux_Monfort_Renne_2017 show that the asymptotic propoerties of the PML estimator can be exploited to build a test whose null hypothesis is: -->
@@ -842,18 +496,18 @@ $$
 \mathbb{V}ar(\eta_{k,t}|s_t) = \lambda_{s_t,k} \quad \mbox{for } k \in \{1,\dots,n\}
 $$
 
-Denoting by $\Lambda_i$ the diagonal matrix whose diagonal entries are the $\lambda_{i,k}$'s, it comes that:
+Assume zero conditional means, conditionally uncorrelated components and a **constant** nonsingular impact matrix $B$ across regimes. With $\Lambda_i=\operatorname{diag}(\lambda_{i,1},\ldots,\lambda_{i,n})$,
 $$
 \mathbb{V}ar(\eta_{t}|s_t) = \Lambda_{s_t},\quad \mbox{and}\quad \mathbb{V}ar(\varepsilon_{t}|s_t) = B\Lambda_{s_t}B'.
 $$
 
-Without loss of generality, it can be assumed that $\Lambda_1=Id$.
+If the reference-regime variances are positive, column scaling can normalize $\Lambda_1=I$.
 
-In this context, $B$ is identified, apart from sign reversal of its columns if for all $k \ne j \in \{1,\dots,n\}$, there is a regime $i$ s.t. $\lambda_{i,k} \ne \lambda_{i,j}$. (Prop.1 in @LANNE2010121).
+In this context, $B$ is identified up to column signs and a consistently labelled permutation if for all $k \ne j \in \{1,\dots,n\}$, there is a regime $i$ s.t. $\lambda_{i,k} \ne \lambda_{i,j}$. (Prop.1 in @LANNE2010121).
 
-Bivariate regime case ($M=2$): $B$ identified if the $\lambda_{2,k}$'s are all different. That is, identification is ensured if "there is sufficient heterogeneity in the volatility changes" (@LUTKEPOHL20172).
+Two-regime case ($M=2$; the number of variables may exceed two): $B$ identified if the $\lambda_{2,k}$'s are all different. That is, identification is ensured if "there is sufficient heterogeneity in the volatility changes" (@LUTKEPOHL20172).
 
-If the regimes $s_t$ are exogenous and serially independent, then this situation is consistent with the "non-Gaussian" situation described above.
+A common random variance regime generally makes components **dependent unconditionally**, even if they are conditionally independent Gaussian variables and regimes are i.i.d. For conditionally independent components, $\operatorname{Cov}(\eta_{i,t}^2,\eta_{j,t}^2)=\operatorname{Cov}(\lambda_{s_t,i},\lambda_{s_t,j})$, which need not vanish. Thus regime mixtures may be non-Gaussian without satisfying the independent-component assumptions of ICA. Heteroskedastic identification instead uses distinct variance profiles across regimes and the constancy of $B$.
 
 
 

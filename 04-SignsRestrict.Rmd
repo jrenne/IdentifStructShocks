@@ -1,9 +1,9 @@
 # Sign restrictions {#Signs}
 
-To identifiy the structural shocks, we need to find a matrix $B$ that satisfies $\Omega = BB'$ (with $\Omega = \mathbb{V}ar(\varepsilon_t)$) and other restrictions. Indeed, as explained above, $\Omega = BB'$ is not sufficient to identify $B$ since, if we take any orthogonal matrix $Q$ (see Def. \@ref(def:orthogonal)), then $\mathcal{P}=BQ$ also satisfies $\Omega = \mathcal{P}\mathcal{P}'$.
+To identify the structural shocks, we need to find a matrix $B$ that satisfies $\Omega = BB'$ (with $\Omega = \mathbb{V}ar(\varepsilon_t)$) and other restrictions. Indeed, as explained above, $\Omega = BB'$ is not sufficient to identify $B$ since, if we take any orthogonal matrix $Q$ (see Def. \@ref(def:orthogonal)), then $\mathcal{P}=BQ$ also satisfies $\Omega = \mathcal{P}\mathcal{P}'$.
 
 :::{.definition #orthogonal name="Orthogonal matrix"}
-An orthogonal matrix $Q$ is a matrix such that $QQ' = I,$ i.e., all columns (rows) of $Q$ are are
+An orthogonal matrix $Q$ is a matrix such that $QQ' = I,$ i.e., all columns (rows) of $Q$ are
 orthogonal and unit vectors:
 \[q_i'q_j=0\text{ if }i\neq j\text{ and }q_i'q_j=1\text{ if }i= j,\]
 where $q_i$ is the $i^{th}$ column of $Q$.
@@ -15,15 +15,15 @@ The idea behind the sign-restriction approach is to "draw" random matrices $\mat
 
 As suggested above, if $B$ is any matrix that satisfies $\Omega = BB'$ (for instance, $B$ can be based on the Cholesky decomposition of $\Omega$), then we also have $\Omega = \mathcal{P}\mathcal{P}'$ as soon as $\mathcal{P}=BQ$, where $Q$ is an orthogonal matrix. Therefore, to draw $\mathcal{P}$ matrices, it suffices to draw in the set of orthogonal matrices.
 
-To fix ideas, consider dimension 2. In that case, the orthogonal matrices are rotation matrices, and the set of orthogonal matrices can be parameterized by the angle $x$, with:
+To fix ideas, consider dimension 2. The determinant-$+1$ orthogonal matrices are rotations, parameterized by an angle $x$:
 $$
 Q_x=\begin{pmatrix}\cos(x)&\cos\left(x+\frac{\pi}{2}\right)\\
 \sin(x)&\sin\left(x+\frac{\pi}{2}\right)\end{pmatrix}=\begin{pmatrix}\cos(x)&-\sin(x)\\
 \sin(x)&\cos(x)\end{pmatrix}.
 $$
-(This is an angle-$x$ counter-clockwise rotation.) Hence, in that case, by drawing $x$ randomly from $[0,2\pi]$, we draw randomly from the set of $2\times2$ rotation matrices. For high-dimensional VAR, we lose this simple geometrical representation, though. It is not always possible to parametrize a rotation matrix (high-dimensional VARs).
+(This is an angle-$x$ counter-clockwise rotation.) Hence, in that case, by drawing $x$ randomly from $[0,2\pi]$, we draw randomly from the set of $2\times2$ rotation matrices. For high-dimensional VAR, we lose this simple geometrical representation, though. Higher-dimensional rotations can also be parameterized, for example by Givens angles, but QR sampling is convenient. Rotations form $SO(n)$; all orthogonal matrices form $O(n)$, which additionally includes reflections with determinant $-1$. The QR procedure below samples the full orthogonal group.
 
-How to proceed, then? @Arias_et_al_2018 provide a procedure. Their approach is based on the so-called $QR$ decomposition: any square matrix $X$ may be decomposed as $X=QR$ where $Q$ is an orthogonal matrix and $R$ is an upper diagonal matrix. With this in mind, they propose a two-step approach:
+How to proceed, then? @Arias_et_al_2018 provide a procedure. Their approach is based on the so-called $QR$ decomposition: any square matrix $X$ may be decomposed as $X=QR$ where $Q$ is an orthogonal matrix and $R$ is an upper-triangular matrix. With this in mind, they propose a two-step approach:
 
 i. Draw a random matrix $X$ by drawing each element from independent standard normal distribution.
 ii. Let $X = QR$ be the $QR$ decomposition of $X$ with the diagonal of $R$ normalized to be
@@ -33,13 +33,13 @@ Equipped with this procedure, the sign-restriction is based on the following alg
 
 1. Draw a random orthogonal matrix $Q$ (using step i. and ii. described above).
 2. Compute $B = PQ$ where $P$ is the Cholesky decomposition of the reduced form residuals $\Omega_{\varepsilon}$.
-3. Compute the impulse response associated with $B$ $y_{t,t+k}=\Phi^kB$ or the cumulated response $\bar y_{t,t+k}=\sum_{j=0}^{k}\Phi^jB$.
+3. Compute $\Psi_k=C_kB$, where $C_0=I$ and $C_k=\sum_{j=1}^{\min(p,k)}\Phi_jC_{k-j}$. The simpler formula $\Phi^kB$ applies to VAR(1), or to a companion VAR with the appropriate selection matrices. Cumulated responses are $\sum_{j=0}^k\Psi_j$.
 4. Are the sign restrictions satisfied?
 a. **Yes**. Store the impulse response in the set of admissible response.
 b. **No**. Discard the impulse response.
-5. Perform $N$ replications and report the median impulse response (and its "confidence" intervals).
+5. Summarize the admissible draws, for example by pointwise medians and quantiles. With reduced-form parameters fixed, these are **conditional rotation quantiles**, not sampling confidence intervals, not the complete identified set and not simultaneous bands. They depend on the chosen probability measure over admissible rotations. A componentwise median path need not correspond to a single admissible model.
 
-Note: to take into account the uncertainty in $B$ and $\Phi$, you can draw $B$ and $\Phi$ in Steps 2 and 3 using an inference method (see Section \@ref(Inference)).
+Parameter uncertainty is separate from rotation uncertainty. Bayesian inference additionally specifies priors and the appropriate joint sampling/weighting scheme; frequentist confidence sets for a set-identified model require their own coverage argument. Simply adding bootstrap draws to a rotation sampler does not by itself establish nominal coverage. See @Arias_et_al_2018.
 
 The sign-restriction approach method has the advantage of being relatively agnostic. Moreover, it is fairly flexible, as one can impose sign restrictions on any variable, at any horizon.
 
@@ -63,10 +63,10 @@ The restrictions considered by @Uhlig_2005 are as follows: an expansionary monet
 * Increase in nonborrowed reserves
 * Decreases in the federal funds rate
 
-What about output? Since is the response of interest, we leave it un-restricted.
+Output is the response of interest and is left unrestricted. The illustration below uses the 1965--1995 eight-variable teaching system, not Uhlig's original sample and specification. The bands hold the fitted reduced form fixed.
 
 
-```{r signrestr1, fig.align = 'left-aligned', out.width = "95%", fig.cap = "IRF associated with a monetary policy shock; sign-restriction approach.",warning=FALSE,message=FALSE}
+```{r signrestr1, fig.align = 'left-aligned', out.width = "95%", fig.cap = "Conditional monetary-policy response medians and central 90 percent rotation quantiles. Reduced-form estimates are held fixed; the bands do not include parameter uncertainty or establish frequentist coverage.",warning=FALSE,message=FALSE}
 library(IdSS);library(vars);library(Matrix)
 data("USmonthly")
 First.date <- "1965-01-01"
@@ -88,7 +88,7 @@ for(i in 1:n){
 sign.restrictions[[1]][1,3] <- 1  # positive impact on price level
 sign.restrictions[[1]][2,5] <- -1 # negative impact on interest rate
 sign.restrictions[[1]][3,6] <- 1 # positive impact on non-borrowed reserves
-horizon[[1]] <- 1:5 # from horizon 1 to 5
+horizon[[1]] <- 1:5 # response-array indices 1:5 are horizons 0:4
 res.svar.signs <- 
   svar.signs(y,p=3,
              nb.shocks = 1, #number of identified shocks
@@ -178,7 +178,7 @@ We are looking for a solution to
 &\min_q \mathbf{P}(q)\\
 \text{s.t. }&q'q=1.\end{array}\]
 
-The problem is solved numerically.
+This penalty optimization selects a particular response direction and trades off terms in its objective. It is not equivalent to drawing from the whole sign-restricted set, need not satisfy every hard sign restriction, and may implicitly favor responses of unrestricted variables. Its optimizer is not a measure of identification uncertainty; see @Arias_et_al_2018.
 
 
 
@@ -190,5 +190,5 @@ Suppose we want to impose the restriction that, at dates $\{t_1,\dots,t_J\}$, th
 $$
 \hat{\eta}_{j,t}(B) = e_j'\hat\eta_{t}(B) > 0,
 $$
-where $\hat\eta_{t}(B)$ is the vector of structural shock associated with a given matrix $B$ (and where $e_j$ is the $j^{th}$ column of the $n \times n$ identity matrix).
+where $\hat\eta_t(B)=B^{-1}\hat\varepsilon_t$ is the vector of recovered shocks at each listed date (and where $e_j$ is the $j^{th}$ column of the $n \times n$ identity matrix).
 
