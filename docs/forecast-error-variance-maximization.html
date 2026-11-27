@@ -231,7 +231,9 @@ div.csl-indent {
 <li class="chapter" data-level="8.3.1" data-path="Projections.html"><a href="Projections.html#instruments-proxies-for-structural-shocks"><i class="fa fa-check"></i><b>8.3.1</b> Instruments (proxies for structural shocks)</a></li>
 <li class="chapter" data-level="8.3.2" data-path="Projections.html"><a href="Projections.html#SVARIVa"><i class="fa fa-check"></i><b>8.3.2</b> Situation B.1: SVAR-IV approach</a></li>
 <li class="chapter" data-level="8.3.3" data-path="Projections.html"><a href="Projections.html#LPIVa"><i class="fa fa-check"></i><b>8.3.3</b> Situation B.2: LP-IV</a></li>
-<li class="chapter" data-level="8.3.4" data-path="Projections.html"><a href="Projections.html#controlled-example-a-known-shock-and-a-strong-proxy"><i class="fa fa-check"></i><b>8.3.4</b> Controlled example: a known shock and a strong proxy</a></li>
+<li class="chapter" data-level="8.3.4" data-path="Projections.html"><a href="Projections.html#LPIV-RR"><i class="fa fa-check"></i><b>8.3.4</b> Empirical application: narrative monetary shocks and unemployment</a></li>
+<li class="chapter" data-level="8.3.5" data-path="Projections.html"><a href="Projections.html#LPIV-BRW-weak"><i class="fa fa-check"></i><b>8.3.5</b> Diagnostic counterexample: a weak BRW proxy</a></li>
+<li class="chapter" data-level="8.3.6" data-path="Projections.html"><a href="Projections.html#controlled-example-a-known-shock-and-a-strong-proxy"><i class="fa fa-check"></i><b>8.3.6</b> Controlled example: a known shock and a strong proxy</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="9" data-path="PanelVARs.html"><a href="PanelVARs.html"><i class="fa fa-check"></i><b>9</b> Panel VARs</a>
@@ -352,7 +354,7 @@ Here <span class="math inline">\(E_{ii}\)</span> selects variable <span class="m
 <pre><code>## [1] 0.84767</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb74"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb74-1"><a href="forecast-error-variance-maximization.html#cb74-1" tabindex="-1"></a><span class="co"># of 1st shock to variance of second variable, horizon 20.</span></span>
-<span id="cb74-2"><a href="forecast-error-variance-maximization.html#cb74-2" tabindex="-1"></a><span class="fu">mean</span>(vardecomp[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">10</span>,<span class="dv">1</span>]) <span class="co"># fitted contribution of 1st shock </span></span></code></pre></div>
+<span id="cb74-2"><a href="forecast-error-variance-maximization.html#cb74-2" tabindex="-1"></a><span class="fu">mean</span>(vardecomp[<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">10</span>,<span class="dv">1</span>]) <span class="co"># fitted contribution of 1st shock</span></span></code></pre></div>
 </details>
 <pre><code>## [1] -2.2925</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>

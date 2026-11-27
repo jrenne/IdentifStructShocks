@@ -231,7 +231,9 @@ div.csl-indent {
 <li class="chapter" data-level="8.3.1" data-path="Projections.html"><a href="Projections.html#instruments-proxies-for-structural-shocks"><i class="fa fa-check"></i><b>8.3.1</b> Instruments (proxies for structural shocks)</a></li>
 <li class="chapter" data-level="8.3.2" data-path="Projections.html"><a href="Projections.html#SVARIVa"><i class="fa fa-check"></i><b>8.3.2</b> Situation B.1: SVAR-IV approach</a></li>
 <li class="chapter" data-level="8.3.3" data-path="Projections.html"><a href="Projections.html#LPIVa"><i class="fa fa-check"></i><b>8.3.3</b> Situation B.2: LP-IV</a></li>
-<li class="chapter" data-level="8.3.4" data-path="Projections.html"><a href="Projections.html#controlled-example-a-known-shock-and-a-strong-proxy"><i class="fa fa-check"></i><b>8.3.4</b> Controlled example: a known shock and a strong proxy</a></li>
+<li class="chapter" data-level="8.3.4" data-path="Projections.html"><a href="Projections.html#LPIV-RR"><i class="fa fa-check"></i><b>8.3.4</b> Empirical application: narrative monetary shocks and unemployment</a></li>
+<li class="chapter" data-level="8.3.5" data-path="Projections.html"><a href="Projections.html#LPIV-BRW-weak"><i class="fa fa-check"></i><b>8.3.5</b> Diagnostic counterexample: a weak BRW proxy</a></li>
+<li class="chapter" data-level="8.3.6" data-path="Projections.html"><a href="Projections.html#controlled-example-a-known-shock-and-a-strong-proxy"><i class="fa fa-check"></i><b>8.3.6</b> Controlled example: a known shock and a strong proxy</a></li>
 </ul></li>
 </ul></li>
 <li class="chapter" data-level="9" data-path="PanelVARs.html"><a href="PanelVARs.html"><i class="fa fa-check"></i><b>9</b> Panel VARs</a>
@@ -291,8 +293,8 @@ As seen in Section <a href="basics.html#IRFSVARMA">1.2</a>, the entries <span cl
 <span class="math display" id="eq:OLS1">\[\begin{equation}
 y_{i,t+h} = \mu_i + \Psi_{i,j,h}\eta_{j,t} + u_{i,j,t+h}.\tag{8.1}
 \end{equation}\]</span>
-Running that kind of regression (using instruments for <span class="math inline">\(\eta_{j,t}\)</span>) is the core idea of the <strong>local projection (LP) approach</strong> proposed by <span class="citation">Jordà (<a href="#ref-Jorda_2005">2005</a>)</span>.</p>
-<p>Now, how to proceed in the (usual) case where <span class="math inline">\(\eta_{j,t}\)</span> is not observed? We consider two situations. While the second requires some instruments, the first approach does not. This first approach (Section <a href="Projections.html#LPIVww">8.2</a>) is the original <span class="citation">Jordà (<a href="#ref-Jorda_2005">2005</a>)</span>’s approach.</p>
+Running that kind of regression (using instruments for <span class="math inline">\(\eta_{j,t}\)</span>) is the core idea of the <strong>local projection (LP) approach</strong> proposed by <span class="citation">Ò. Jordà (<a href="#ref-Jorda_2005">2005</a>)</span>.</p>
+<p>Now, how to proceed in the (usual) case where <span class="math inline">\(\eta_{j,t}\)</span> is not observed? We consider two situations. While the second requires some instruments, the first approach does not. This first approach (Section <a href="Projections.html#LPIVww">8.2</a>) is the original <span class="citation">Ò. Jordà (<a href="#ref-Jorda_2005">2005</a>)</span>’s approach.</p>
 </div>
 <div id="LPIVww" class="section level2 hasAnchor" number="8.2">
 <h2><span class="header-section-number">8.2</span> Situation A: Without IV<a href="Projections.html#LPIVww" class="anchor-section" aria-label="Anchor link to header"></a></h2>
@@ -319,7 +321,7 @@ Thus the coefficient on <span class="math inline">\(x_t\)</span> is a <strong>un
 <p>For example, for a correctly specified VAR(1) in <span class="math inline">\([\Delta GDP_t,\pi_t,i_t]&#39;\)</span>, with a monetary shock ordered last, use <span class="math inline">\(x_t=i_t\)</span> and
 <span class="math inline">\(w_t=[\Delta GDP_t,\pi_t,\Delta GDP_{t-1},\pi_{t-1},i_{t-1}]&#39;\)</span>. More generally, for a recursive VAR(<span class="math inline">\(p\)</span>), take <span class="math inline">\(x_t=y_{k,t}\)</span> and controls <span class="math inline">\([y_{1,t},\ldots,y_{k-1,t},y_{t-1}&#39;,\ldots,y_{t-p}&#39;]&#39;\)</span>. The normalized impact estimates then coincide with Cholesky responses when both regressions use the same sample and covariance divisor. If the finite-order VAR is the true conditional-mean model, the population LP and iterated VAR responses coincide at <strong>all</strong> horizons. Their finite-sample estimates can differ because LP estimates each horizon directly; outside that VAR model, recursive propagation and direct projections impose different restrictions.</p>
 <p><code>make.jorda.irf</code> returns responses to one impact-residual standard deviation, with a fixed full impact-regression normalization. Its HAC bands are pointwise and treat that estimated normalization as fixed; they do not include its estimation uncertainty. Under serial dependence, the bandwidth must accommodate the score’s dependence, rather than assuming that overlap is the only source of autocorrelation.</p>
-<p>In the following lines of code, we employ the <span class="citation">Jordà (<a href="#ref-Jorda_2005">2005</a>)</span>’s approach on the same dataset as the one used in Section <a href="identifStruct.html#Cholesky">2.3</a>. (We were then illustrating <span class="citation">Christiano, Eichenbaum, and Evans (<a href="#ref-Christiano_Eichenbaum_Evans_1996">1996</a>)</span>’s methodology.)</p>
+<p>In the following lines of code, we employ the <span class="citation">Ò. Jordà (<a href="#ref-Jorda_2005">2005</a>)</span>’s approach on the same dataset as the one used in Section <a href="identifStruct.html#Cholesky">2.3</a>. (We were then illustrating <span class="citation">Christiano, Eichenbaum, and Evans (<a href="#ref-Christiano_Eichenbaum_Evans_1996">1996</a>)</span>’s methodology.)</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
 <div class="sourceCode" id="cb86"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb86-1"><a href="Projections.html#cb86-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars)</span>
 <span id="cb86-2"><a href="Projections.html#cb86-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
@@ -363,7 +365,7 @@ where <span class="math inline">\(\xi_t\)</span> is correlated neither to <span 
 <div class="proof">
 <p><span id="unlabeled-div-5" class="proof"><em>Proof</em>. </span>Define <span class="math inline">\(\rho = \frac{\mathbb{E}(\eta_{1,t}z_t)}{\mathbb{V}ar(z_t)}\)</span> and <span class="math inline">\(\xi_t = \eta_{1,t} - \rho z_t\)</span>. It is easily seen that <span class="math inline">\(\xi_t\)</span> satisfies the moment restrictions given above.</p>
 </div>
-<p><span class="citation">Ramey (<a href="#ref-Ramey_2016_NBER">2016</a>)</span> reviews the different approaches employed to construct monetary-policy shocks (the two main approaches are presented in <a href="Projections.html#exm:HighFreq">8.1</a> and <a href="Projections.html#exm:RomerRomer">8.2</a> below). She has also collected many of these series on <a href="https://econweb.ucsd.edu/~vramey/research.html#mon">her website</a>. To keep the course data redistributable, <code>IdSS</code> does not bundle that compilation; the empirical application below uses the public BRW monetary-policy shock released by the Board of Governors.</p>
+<p><span class="citation">Ramey (<a href="#ref-Ramey_2016_NBER">2016</a>)</span> reviews the different approaches employed to construct monetary-policy shocks (the two main approaches are presented in <a href="Projections.html#exm:HighFreq">8.1</a> and <a href="Projections.html#exm:RomerRomer">8.2</a> below). She has also collected many of these series on <a href="https://econweb.ucsd.edu/~vramey/research.html#mon">her website</a>. To keep the course data redistributable, <code>IdSS</code> does not bundle that compilation; the main empirical application below uses the documented Romer–Romer extension in <code>USmonetaryRR</code>, extracted from the CC0 replication archive of <span class="citation">O. Jordà and Taylor (<a href="#ref-Jorda_Taylor_2025">2025</a>)</span>. A separate diagnostic application uses the public BRW monetary-policy shock released by the Board of Governors.</p>
 <div class="example">
 <p><span id="exm:HighFreq" class="example"><strong>Example 8.1  (Identification of Monetary-Policy Shocks Based on High-Frequency Data) </strong></span>Instruments for monetary-policy shocks can be extracted from high-frequency market data associated with interest-rate products.</p>
 <p>The quotes of all interest-rate-related financial products are sensitive to monetary-policy announcements. That is because these quotes mainly depends on investors’ expectations regarding future short-term rates: <span class="math inline">\(\mathbb{E}_t(i_{t+s})\)</span>. Typically, if agents were risk-neutral, the maturity-<span class="math inline">\(h\)</span> interest rate would approximatively be given by:
@@ -484,57 +486,7 @@ S_{\varepsilon,e}&amp; \sigma^2_{e}
 \]</span>
 where <span class="math inline">\(\widehat{\rho}(L)\)</span> and <span class="math inline">\(\sigma^2_{e}\)</span> result from the estimation of an AR process for <span class="math inline">\(z_t\)</span>, and where <span class="math inline">\(\Omega\)</span> and <span class="math inline">\(S_{\varepsilon,e}\)</span> are sample covariances for the VAR/AR residuals.</p>
 <p>For each simulated sample (of <span class="math inline">\(\tilde{y}_t\)</span> and <span class="math inline">\(\tilde{z}_t\)</span>, say), estimate <span class="math inline">\(\{\widetilde{\widehat{\Phi}}_1,\dots,\widetilde{\widehat{\Phi}}_p,\widetilde{\widehat{B}}_1\}\)</span> and associated <span class="math inline">\(\widetilde{\Psi}_{i,1,h}\)</span>. This provides e.g. a sequence of <span class="math inline">\(N\)</span> estimates of <span class="math inline">\(\Psi_{i,1,h}\)</span>, from which a suitably calibrated pointwise bootstrap interval can be constructed. This procedure relies on the specified joint dynamics and distribution; it does not cure weak-instrument identification. The simulation must include fitted intercepts or work with consistently centered data.</p>
-<p>The empirical calculation below uses the monthly BRW proxy of Bu, Rogers, and Wu, distributed by the Board of Governors and included in <code>USmonthly</code>. In this particular sample and specification, its first stage is very weak. The calculation illustrates why a published shock proxy must still be checked for relevance in the chosen application; the conventional bands below are not reliable confidence statements here.</p>
-<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="Projections.html#cb87-1" tabindex="-1"></a><span class="fu">library</span>(vars);<span class="fu">library</span>(IdSS)</span>
-<span id="cb87-2"><a href="Projections.html#cb87-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
-<span id="cb87-3"><a href="Projections.html#cb87-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1994-01-01&quot;</span>;Last.date <span class="ot">&lt;-</span> <span class="st">&quot;2012-06-01&quot;</span></span>
-<span id="cb87-4"><a href="Projections.html#cb87-4" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
-<span id="cb87-5"><a href="Projections.html#cb87-5" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
-<span id="cb87-6"><a href="Projections.html#cb87-6" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
-<span id="cb87-7"><a href="Projections.html#cb87-7" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[,<span class="st">&quot;BRW&quot;</span>,<span class="at">drop=</span><span class="cn">FALSE</span>])</span>
-<span id="cb87-8"><a href="Projections.html#cb87-8" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
-<span id="cb87-9"><a href="Projections.html#cb87-9" tabindex="-1"></a><span class="fu">plot</span>(USmonthly<span class="sc">$</span>DATES,Z[,<span class="dv">1</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span></code></pre></div>
-</details>
-<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:essaiIV0"></span>
-<img src="IdentifStructShocks_files/figure-html/essaiIV0-1.png" alt="Monthly BRW monetary-policy shock over the 1994--2012 estimation sample. The measure is due to Bu, Rogers, and Wu and is distributed by the Board of Governors of the Federal Reserve System." width="95%" />
-<p class="caption">
-Figure 8.5: Monthly BRW monetary-policy shock over the 1994–2012 estimation sample. The measure is due to Bu, Rogers, and Wu and is distributed by the Board of Governors of the Federal Reserve System.
-</p>
-</div>
-<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="Projections.html#cb88-1" tabindex="-1"></a>considered.variables <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;GS1&quot;</span>,<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;EBP&quot;</span>)</span>
-<span id="cb88-2"><a href="Projections.html#cb88-2" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[,considered.variables])</span>
-<span id="cb88-3"><a href="Projections.html#cb88-3" tabindex="-1"></a>keep <span class="ot">&lt;-</span> <span class="fu">complete.cases</span>(Y,Z)</span>
-<span id="cb88-4"><a href="Projections.html#cb88-4" tabindex="-1"></a><span class="co"># Deleting interior missing months would silently change the lag spacing.</span></span>
-<span id="cb88-5"><a href="Projections.html#cb88-5" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">diff</span>(<span class="fu">which</span>(keep))<span class="sc">==</span><span class="dv">1</span><span class="dt">L</span>))</span>
-<span id="cb88-6"><a href="Projections.html#cb88-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> Y[keep,,drop<span class="ot">=</span><span class="cn">FALSE</span>]</span>
-<span id="cb88-7"><a href="Projections.html#cb88-7" tabindex="-1"></a>Z <span class="ot">&lt;-</span> Z[keep,,drop<span class="ot">=</span><span class="cn">FALSE</span>]</span>
-<span id="cb88-8"><a href="Projections.html#cb88-8" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(considered.variables)</span>
-<span id="cb88-9"><a href="Projections.html#cb88-9" tabindex="-1"></a><span class="fu">colnames</span>(Y) <span class="ot">&lt;-</span> considered.variables</span>
-<span id="cb88-10"><a href="Projections.html#cb88-10" tabindex="-1"></a>policy.residual <span class="ot">&lt;-</span> <span class="fu">residuals</span>(<span class="fu">VAR</span>(Y,<span class="at">p=</span><span class="dv">4</span>))[,<span class="dv">1</span>]</span>
-<span id="cb88-11"><a href="Projections.html#cb88-11" tabindex="-1"></a>proxy.stage <span class="ot">&lt;-</span> <span class="fu">lm</span>(policy.residual<span class="sc">~</span>Z[<span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>),<span class="dv">1</span>])</span>
-<span id="cb88-12"><a href="Projections.html#cb88-12" tabindex="-1"></a>proxy.F <span class="ot">&lt;-</span> <span class="fu">unname</span>(<span class="fu">summary</span>(proxy.stage)<span class="sc">$</span>fstatistic[<span class="dv">1</span>])</span>
-<span id="cb88-13"><a href="Projections.html#cb88-13" tabindex="-1"></a>proxy.F <span class="co"># conventional first-stage diagnostic, not an exclusion test</span></span></code></pre></div>
-</details>
-<pre><code>## [1] 0.78058</code></pre>
-<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="Projections.html#cb90-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">15</span>,.<span class="dv">8</span>))</span>
-<span id="cb90-2"><a href="Projections.html#cb90-2" tabindex="-1"></a>res.svar.iv <span class="ot">&lt;-</span> </span>
-<span id="cb90-3"><a href="Projections.html#cb90-3" tabindex="-1"></a>  <span class="fu">svar.iv</span>(Y,Z,<span class="at">p =</span> <span class="dv">4</span>,<span class="at">names.of.variables=</span>considered.variables,</span>
-<span id="cb90-4"><a href="Projections.html#cb90-4" tabindex="-1"></a>          <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
-<span id="cb90-5"><a href="Projections.html#cb90-5" tabindex="-1"></a>          <span class="at">z.AR.order=</span><span class="dv">1</span>, </span>
-<span id="cb90-6"><a href="Projections.html#cb90-6" tabindex="-1"></a>          <span class="at">nb.bootstrap.replications =</span> <span class="dv">100</span>, </span>
-<span id="cb90-7"><a href="Projections.html#cb90-7" tabindex="-1"></a>          <span class="at">confidence.interval =</span> <span class="fl">0.90</span>,</span>
-<span id="cb90-8"><a href="Projections.html#cb90-8" tabindex="-1"></a>          <span class="at">indic.plot=</span><span class="dv">1</span>)</span></code></pre></div>
-</details>
-<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:essaiIV1"></span>
-<img src="IdentifStructShocks_files/figure-html/essaiIV1-1.png" alt="Empirical SVAR-IV calculation with a weak proxy. Conventional bootstrap bands are shown for diagnosis; their nominal coverage is not warranted here." width="95%" />
-<p class="caption">
-Figure 8.6: Empirical SVAR-IV calculation with a weak proxy. Conventional bootstrap bands are shown for diagnosis; their nominal coverage is not warranted here.
-</p>
-</div>
-<p>The conventional first-stage F statistic for this SVAR calculation is 0.78, indicating very little proxy relevance in this sample. A fitted curve or narrow parametric band cannot establish identification. The controlled example at the end of this chapter separates method implementation from this empirical weakness.</p>
+<p>The empirical comparison in Section <a href="Projections.html#LPIV-RR">8.3.4</a> propagates the same impact identification through a VAR and through direct local projections. Section <a href="Projections.html#LPIV-BRW-weak">8.3.5</a> subsequently illustrates how weak proxy relevance can undermine both conventional calculations.</p>
 </div>
 <div id="LPIVa" class="section level3 hasAnchor" number="8.3.3">
 <h3><span class="header-section-number">8.3.3</span> Situation B.2: LP-IV<a href="Projections.html#LPIVa" class="anchor-section" aria-label="Anchor link to header"></a></h3>
@@ -576,37 +528,193 @@ where <span class="math inline">\(Q_{xz}=Q_{zx}&#39;\)</span> and <span class="m
 \]</span>
 The transpose is essential: vector score autocovariances need not be symmetric. Consistent HAC estimation requires an appropriate bandwidth rule and moment/dependence conditions. With weak instruments, the normal approximation and conventional Wald bands can be unreliable.</p>
 <p>Lead-lag exogeneity is substantive. A dated announcement does not alone rule out news about future structural shocks or correlation with earlier shocks. Controls can help only if the corresponding <strong>residualized</strong> instrument and treatment satisfy the required moments and relevance. A finite number of lags of <span class="math inline">\(y_t\)</span> does not automatically span all past shocks; imposing that recovery can reintroduce invertibility restrictions. When past proxy values explain the proxy’s predictable component, their lags may be useful controls, but validity must still be argued for the resulting residualized instrument.</p>
+</div>
+<div id="LPIV-RR" class="section level3 hasAnchor" number="8.3.4">
+<h3><span class="header-section-number">8.3.4</span> Empirical application: narrative monetary shocks and unemployment<a href="Projections.html#LPIV-RR" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>We now estimate the effect of a monetary tightening on U.S. unemployment using a narrative instrument. The new <code>USmonetaryRR</code> dataset in IdSS contains 466 consecutive monthly observations from March 1969 to December 2007. It combines the federal funds rate, unemployment and annualized monthly PCE inflation with the <span class="citation">Romer and Romer (<a href="#ref-Romer_Romer_2004">2004</a>)</span> shock extended by <span class="citation">Coibion et al. (<a href="#ref-Coibion_et_al_2017">2017</a>)</span>. The data are extracted from the official replication repository of <span class="citation">O. Jordà and Taylor (<a href="#ref-Jorda_Taylor_2025">2025</a>)</span>, distributed under CC0 1.0. See <code>?USmonetaryRR</code> for units, archived vintages and source evidence.</p>
+<p>This application uses a longer pre-zero-lower-bound window than the particular joint-GMM illustration in the source archive. It is a new R implementation of LP-IV, not a claim to reproduce that illustration exactly. The outcome of primary interest is unemployment; the horizon is four years. Twelve monthly lags of all three macroeconomic variables are included as controls, with no lagged proxy controls. For every horizon, the response is normalized to a one-percentage-point (100-basis-point) contemporaneous increase in the federal funds rate. The unemployment and inflation responses are measured in percentage points; inflation is an annualized monthly rate, not twelve-month inflation.</p>
+<p>The narrative construction is described in Example <a href="Projections.html#exm:RomerRomer">8.2</a>. Its use here maintains exclusion and lead-lag exogeneity conditional on the stated controls, as in Section <a href="Projections.html#LPIVa">8.3.3</a>. Relevance can be checked, whereas these identifying assumptions require a substantive economic argument: a large first-stage statistic does not establish them.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb87"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb87-1"><a href="Projections.html#cb87-1" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonetaryRR&quot;</span>, <span class="at">package =</span> <span class="st">&quot;IdSS&quot;</span>)</span>
+<span id="cb87-2"><a href="Projections.html#cb87-2" tabindex="-1"></a>rr.variables <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;policy_rate&quot;</span>, <span class="st">&quot;unemployment&quot;</span>, <span class="st">&quot;inflation&quot;</span>)</span>
+<span id="cb87-3"><a href="Projections.html#cb87-3" tabindex="-1"></a>Y.rr <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonetaryRR[rr.variables])</span>
+<span id="cb87-4"><a href="Projections.html#cb87-4" tabindex="-1"></a>Z.rr <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonetaryRR[<span class="st">&quot;rr_shock&quot;</span>])</span>
+<span id="cb87-5"><a href="Projections.html#cb87-5" tabindex="-1"></a>p.rr <span class="ot">&lt;-</span> <span class="dv">12</span><span class="dt">L</span></span>
+<span id="cb87-6"><a href="Projections.html#cb87-6" tabindex="-1"></a>H.rr <span class="ot">&lt;-</span> <span class="dv">48</span><span class="dt">L</span></span></code></pre></div>
+</details>
+<p>For the first-stage diagnostic, the excluded instrument is the narrative shock and the dependent variable is the current policy rate. Both regressions include the same intercept and lag controls. The conventional partial F statistic is
+<span class="math display">\[
+F=\frac{RSS_{\mathrm{restricted}}-RSS_{\mathrm{full}}}
+        {RSS_{\mathrm{full}}/(N-k_{\mathrm{full}})}.
+\]</span>
+Here one instrument is excluded from the restricted regression. The residual degrees of freedom must account for <strong>all</strong> controls, even when the variables have first been residualized. The helper below also reports the squared HAC t statistic on the single excluded instrument, using twelve Bartlett lags.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb88"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb88-1"><a href="Projections.html#cb88-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;R/lp-application.R&quot;</span>)</span>
+<span id="cb88-2"><a href="Projections.html#cb88-2" tabindex="-1"></a>dates.rr <span class="ot">&lt;-</span> <span class="fu">seq.int</span>(p.rr <span class="sc">+</span> <span class="dv">1</span><span class="dt">L</span>, <span class="fu">nrow</span>(Y.rr))</span>
+<span id="cb88-3"><a href="Projections.html#cb88-3" tabindex="-1"></a>controls.rr <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, <span class="fu">do.call</span>(cbind, <span class="fu">lapply</span>(<span class="fu">seq_len</span>(p.rr), <span class="cf">function</span>(j)</span>
+<span id="cb88-4"><a href="Projections.html#cb88-4" tabindex="-1"></a>  Y.rr[dates.rr <span class="sc">-</span> j, , <span class="at">drop =</span> <span class="cn">FALSE</span>])))</span>
+<span id="cb88-5"><a href="Projections.html#cb88-5" tabindex="-1"></a>relevance.rr <span class="ot">&lt;-</span> <span class="fu">proxy_diagnostics</span>(Y.rr[dates.rr, <span class="dv">1</span>], Z.rr[dates.rr, <span class="dv">1</span>],</span>
+<span id="cb88-6"><a href="Projections.html#cb88-6" tabindex="-1"></a>  controls.rr, <span class="at">hac.lag =</span> p.rr)</span>
+<span id="cb88-7"><a href="Projections.html#cb88-7" tabindex="-1"></a><span class="fu">unlist</span>(relevance.rr)</span></code></pre></div>
+</details>
+<pre><code>##           F       F_HAC  partial_R2           N residual_df 
+##   101.76954    69.77982     0.19655   454.00000   416.00000</code></pre>
+<p>The conventional partial F is 101.8 and the squared HAC t statistic is 69.8; the instrument explains about 19.7 percent of the residual policy-rate variation. These are relevance diagnostics, not exclusion tests or universal weak-instrument cutoffs. Unlike the BRW calculation below, this specification provides substantial first-stage information.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb90"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb90-1"><a href="Projections.html#cb90-1" tabindex="-1"></a>fit.rr <span class="ot">&lt;-</span> <span class="fu">make.LPIV.irf</span>(Y.rr, Z.rr,</span>
+<span id="cb90-2"><a href="Projections.html#cb90-2" tabindex="-1"></a>  <span class="at">nb.periods.IRF =</span> H.rr,</span>
+<span id="cb90-3"><a href="Projections.html#cb90-3" tabindex="-1"></a>  <span class="at">nb.lags.Y.4.control =</span> p.rr,</span>
+<span id="cb90-4"><a href="Projections.html#cb90-4" tabindex="-1"></a>  <span class="at">nb.lags.Z.4.control =</span> <span class="dv">0</span>,</span>
+<span id="cb90-5"><a href="Projections.html#cb90-5" tabindex="-1"></a>  <span class="at">confidence.interval =</span> <span class="fl">0.95</span>,</span>
+<span id="cb90-6"><a href="Projections.html#cb90-6" tabindex="-1"></a>  <span class="at">indic.plot =</span> <span class="dv">0</span>)</span></code></pre></div>
+</details>
+<p>For comparison, propagate the same impact identification through a twelve-lag VAR. Both methods use the same variables, data window, lag controls at impact and unit-effect normalization. Their impact estimates coincide up to numerical rounding. Beyond impact, the VAR imposes finite-order dynamic restrictions, whereas LP-IV estimates a separate equation at each horizon. The dashed curve is a VAR <strong>point estimate</strong>; only the LP-IV uncertainty is displayed.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="Projections.html#cb91-1" tabindex="-1"></a>fit.rr.var <span class="ot">&lt;-</span> <span class="fu">svar.iv</span>(Y.rr, Z.rr, <span class="at">p =</span> p.rr,</span>
+<span id="cb91-2"><a href="Projections.html#cb91-2" tabindex="-1"></a>  <span class="at">names.of.variables =</span> rr.variables,</span>
+<span id="cb91-3"><a href="Projections.html#cb91-3" tabindex="-1"></a>  <span class="at">nb.periods.IRF =</span> H.rr <span class="sc">+</span> <span class="dv">1</span><span class="dt">L</span>,</span>
+<span id="cb91-4"><a href="Projections.html#cb91-4" tabindex="-1"></a>  <span class="at">nb.bootstrap.replications =</span> <span class="dv">0</span>,</span>
+<span id="cb91-5"><a href="Projections.html#cb91-5" tabindex="-1"></a>  <span class="at">indic.plot =</span> <span class="dv">0</span>)</span>
+<span id="cb91-6"><a href="Projections.html#cb91-6" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">max</span>(<span class="fu">abs</span>(fit.rr<span class="sc">$</span>IRFs[<span class="dv">1</span>, ] <span class="sc">-</span> fit.rr.var<span class="sc">$</span>IRFs[<span class="dv">1</span>, ])) <span class="sc">&lt;</span> <span class="fl">1e-8</span>)</span></code></pre></div>
+</details>
+<div class="figure" style="text-align: center"><span style="display:block;" id="fig:rr-lp-response"></span>
+<img src="IdentifStructShocks_files/figure-html/rr-lp-response-1.png" alt="Responses to a narrative monetary-policy shock, normalized to a 100-basis-point initial federal-funds-rate increase. Solid black: LP-IV estimate; shaded area: pointwise 95 percent HAC interval; dashed grey: SVAR-IV point estimate. U.S. monthly data, March 1969--December 2007, with twelve lags. The VAR curve has no displayed uncertainty band; the figure does not compare the precision of the two methods." width="95%" />
+<p class="caption">
+Figure 8.5: Responses to a narrative monetary-policy shock, normalized to a 100-basis-point initial federal-funds-rate increase. Solid black: LP-IV estimate; shaded area: pointwise 95 percent HAC interval; dashed grey: SVAR-IV point estimate. U.S. monthly data, March 1969–December 2007, with twelve lags. The VAR curve has no displayed uncertainty band; the figure does not compare the precision of the two methods.
+</p>
+</div>
+<p>The unemployment response is delayed and hump-shaped. At 24 months it is 0.50 percentage points, with a pointwise 95 percent HAC interval of [0.16, 0.84]. This illustrates the economic content of the estimated transmission: the labour-market response need not occur immediately. The small negative estimates at very short horizons also deserve discussion; a strong first stage cannot by itself settle the identifying assumptions. At longer horizons uncertainty increases, and the displayed intervals do not provide simultaneous coverage of the whole path.</p>
+<p>The results are sensitive to the historical window and lag specification. Table <a href="Projections.html#tab:rr-lp-sensitivity">8.1</a> reports the same 24-month unemployment response in four documented specifications. The shorter 1985:01–2000:01 window and six lags follow the joint-inference example in the source replication; the other windows distinguish the original narrative era, the longer pre-zero-lower-bound sample, and the later subperiod. All four point estimates are positive, but the interval includes zero for 1985–2007. The main illustration is therefore informative without implying that every subperiod gives a precise answer.</p>
+<table>
+<caption><span id="tab:rr-lp-sensitivity">Table 8.1: </span>Sensitivity of the 24-month unemployment response (percentage points); pointwise 95 percent HAC intervals.</caption>
+<thead>
+<tr class="header">
+<th align="left">Sample</th>
+<th align="right">Lags</th>
+<th align="right">Estimate</th>
+<th align="right">Lower</th>
+<th align="right">Upper</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">1969-03 to 1996-12</td>
+<td align="right">12</td>
+<td align="right">0.7</td>
+<td align="right">0.37</td>
+<td align="right">1.02</td>
+</tr>
+<tr class="even">
+<td align="left">1969-03 to 2007-12</td>
+<td align="right">12</td>
+<td align="right">0.5</td>
+<td align="right">0.16</td>
+<td align="right">0.84</td>
+</tr>
+<tr class="odd">
+<td align="left">1985-01 to 2000-01</td>
+<td align="right">6</td>
+<td align="right">0.9</td>
+<td align="right">0.18</td>
+<td align="right">1.61</td>
+</tr>
+<tr class="even">
+<td align="left">1985-01 to 2007-12</td>
+<td align="right">6</td>
+<td align="right">0.4</td>
+<td align="right">-0.45</td>
+<td align="right">1.24</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="LPIV-BRW-weak" class="section level3 hasAnchor" number="8.3.5">
+<h3><span class="header-section-number">8.3.5</span> Diagnostic counterexample: a weak BRW proxy<a href="Projections.html#LPIV-BRW-weak" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<p>We now consider the BRW proxy in an SVAR-IV calculation and then in LP-IV. This is deliberately a case in which conventional strong-instrument inference is unconvincing, rather than the principal illustration of monetary transmission. The diagnosis concerns this sample, policy variable and set of controls; it is not a general verdict on the BRW measure.</p>
+<p>The empirical calculation below uses the monthly BRW proxy of Bu, Rogers, and Wu, distributed by the Board of Governors and included in <code>USmonthly</code>. In this particular sample and specification, its first stage is very weak. The calculation illustrates why a published shock proxy must still be checked for relevance in the chosen application; the conventional bands below are not reliable confidence statements here.</p>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="Projections.html#cb92-1" tabindex="-1"></a><span class="fu">library</span>(vars);<span class="fu">library</span>(IdSS)</span>
+<span id="cb92-2"><a href="Projections.html#cb92-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
+<span id="cb92-3"><a href="Projections.html#cb92-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1994-01-01&quot;</span>;Last.date <span class="ot">&lt;-</span> <span class="st">&quot;2012-06-01&quot;</span></span>
+<span id="cb92-4"><a href="Projections.html#cb92-4" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
+<span id="cb92-5"><a href="Projections.html#cb92-5" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
+<span id="cb92-6"><a href="Projections.html#cb92-6" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
+<span id="cb92-7"><a href="Projections.html#cb92-7" tabindex="-1"></a>Z <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[,<span class="st">&quot;BRW&quot;</span>,<span class="at">drop=</span><span class="cn">FALSE</span>])</span>
+<span id="cb92-8"><a href="Projections.html#cb92-8" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">1</span>,.<span class="dv">95</span>))</span>
+<span id="cb92-9"><a href="Projections.html#cb92-9" tabindex="-1"></a><span class="fu">plot</span>(USmonthly<span class="sc">$</span>DATES,Z[,<span class="dv">1</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span></code></pre></div>
+</details>
+<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:essaiIV0"></span>
+<img src="IdentifStructShocks_files/figure-html/essaiIV0-1.png" alt="Monthly BRW monetary-policy shock over the 1994--2012 estimation sample. The measure is due to Bu, Rogers, and Wu and is distributed by the Board of Governors of the Federal Reserve System." width="95%" />
+<p class="caption">
+Figure 8.6: Monthly BRW monetary-policy shock over the 1994–2012 estimation sample. The measure is due to Bu, Rogers, and Wu and is distributed by the Board of Governors of the Federal Reserve System.
+</p>
+</div>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="Projections.html#cb93-1" tabindex="-1"></a>considered.variables <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;GS1&quot;</span>,<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;EBP&quot;</span>)</span>
+<span id="cb93-2"><a href="Projections.html#cb93-2" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[,considered.variables])</span>
+<span id="cb93-3"><a href="Projections.html#cb93-3" tabindex="-1"></a>keep <span class="ot">&lt;-</span> <span class="fu">complete.cases</span>(Y,Z)</span>
+<span id="cb93-4"><a href="Projections.html#cb93-4" tabindex="-1"></a><span class="co"># Deleting interior missing months would silently change the lag spacing.</span></span>
+<span id="cb93-5"><a href="Projections.html#cb93-5" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(<span class="fu">diff</span>(<span class="fu">which</span>(keep))<span class="sc">==</span><span class="dv">1</span><span class="dt">L</span>))</span>
+<span id="cb93-6"><a href="Projections.html#cb93-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> Y[keep,,drop<span class="ot">=</span><span class="cn">FALSE</span>]</span>
+<span id="cb93-7"><a href="Projections.html#cb93-7" tabindex="-1"></a>Z <span class="ot">&lt;-</span> Z[keep,,drop<span class="ot">=</span><span class="cn">FALSE</span>]</span>
+<span id="cb93-8"><a href="Projections.html#cb93-8" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(considered.variables)</span>
+<span id="cb93-9"><a href="Projections.html#cb93-9" tabindex="-1"></a><span class="fu">colnames</span>(Y) <span class="ot">&lt;-</span> considered.variables</span>
+<span id="cb93-10"><a href="Projections.html#cb93-10" tabindex="-1"></a>var.dates <span class="ot">&lt;-</span> <span class="dv">5</span><span class="sc">:</span><span class="fu">nrow</span>(Y)</span>
+<span id="cb93-11"><a href="Projections.html#cb93-11" tabindex="-1"></a>var.controls <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>, <span class="fu">do.call</span>(cbind, <span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>, <span class="cf">function</span>(j)</span>
+<span id="cb93-12"><a href="Projections.html#cb93-12" tabindex="-1"></a>  Y[var.dates<span class="sc">-</span>j, , <span class="at">drop=</span><span class="cn">FALSE</span>])))</span>
+<span id="cb93-13"><a href="Projections.html#cb93-13" tabindex="-1"></a>proxy.stage <span class="ot">&lt;-</span> <span class="fu">proxy_diagnostics</span>(Y[var.dates,<span class="dv">1</span>], Z[var.dates,<span class="dv">1</span>],</span>
+<span id="cb93-14"><a href="Projections.html#cb93-14" tabindex="-1"></a>  var.controls, <span class="at">hac.lag=</span><span class="dv">4</span>)</span>
+<span id="cb93-15"><a href="Projections.html#cb93-15" tabindex="-1"></a>proxy.F <span class="ot">&lt;-</span> proxy.stage<span class="sc">$</span>F</span>
+<span id="cb93-16"><a href="Projections.html#cb93-16" tabindex="-1"></a>proxy.F <span class="co"># conventional first-stage diagnostic, not an exclusion test</span></span></code></pre></div>
+</details>
+<pre><code>## [1] 0.78413</code></pre>
+<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
+<div class="sourceCode" id="cb95"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb95-1"><a href="Projections.html#cb95-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">15</span>,.<span class="dv">8</span>))</span>
+<span id="cb95-2"><a href="Projections.html#cb95-2" tabindex="-1"></a>res.svar.iv <span class="ot">&lt;-</span> </span>
+<span id="cb95-3"><a href="Projections.html#cb95-3" tabindex="-1"></a>  <span class="fu">svar.iv</span>(Y,Z,<span class="at">p =</span> <span class="dv">4</span>,<span class="at">names.of.variables=</span>considered.variables,</span>
+<span id="cb95-4"><a href="Projections.html#cb95-4" tabindex="-1"></a>          <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
+<span id="cb95-5"><a href="Projections.html#cb95-5" tabindex="-1"></a>          <span class="at">z.AR.order=</span><span class="dv">1</span>, </span>
+<span id="cb95-6"><a href="Projections.html#cb95-6" tabindex="-1"></a>          <span class="at">nb.bootstrap.replications =</span> <span class="dv">100</span>, </span>
+<span id="cb95-7"><a href="Projections.html#cb95-7" tabindex="-1"></a>          <span class="at">confidence.interval =</span> <span class="fl">0.90</span>,</span>
+<span id="cb95-8"><a href="Projections.html#cb95-8" tabindex="-1"></a>          <span class="at">indic.plot=</span><span class="dv">1</span>)</span></code></pre></div>
+</details>
+<div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:essaiIV1"></span>
+<img src="IdentifStructShocks_files/figure-html/essaiIV1-1.png" alt="Empirical SVAR-IV calculation with a weak proxy. Conventional bootstrap bands are shown for diagnosis; their nominal coverage is not warranted here." width="95%" />
+<p class="caption">
+Figure 8.7: Empirical SVAR-IV calculation with a weak proxy. Conventional bootstrap bands are shown for diagnosis; their nominal coverage is not warranted here.
+</p>
+</div>
+<p>The conventional first-stage F statistic for this SVAR calculation is 0.78, indicating very little proxy relevance in this sample. A fitted curve or narrow parametric band cannot establish identification. The controlled example at the end of this chapter separates method implementation from this empirical weakness.</p>
 <p>The next example uses four lags of both outcomes and proxy. It illustrates LP-IV conditional on those moment assumptions, with a unit contemporaneous effect on <code>GS1</code> (one percentage point). HAC bands are pointwise; they do not establish proxy validity or provide weak-instrument-robust inference. Compare the first-stage relevance statistic as a diagnostic, rather than interpreting a response plot as evidence of a valid instrument.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb91"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb91-1"><a href="Projections.html#cb91-1" tabindex="-1"></a>lags.iv <span class="ot">&lt;-</span> <span class="dv">4</span></span>
-<span id="cb91-2"><a href="Projections.html#cb91-2" tabindex="-1"></a>iv.dates <span class="ot">&lt;-</span> (lags.iv<span class="sc">+</span><span class="dv">1</span>)<span class="sc">:</span><span class="fu">nrow</span>(Y)</span>
-<span id="cb91-3"><a href="Projections.html#cb91-3" tabindex="-1"></a>controls.iv <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>,<span class="fu">do.call</span>(cbind,<span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>lags.iv,<span class="cf">function</span>(j)</span>
-<span id="cb91-4"><a href="Projections.html#cb91-4" tabindex="-1"></a>  <span class="fu">cbind</span>(Y[iv.dates<span class="sc">-</span>j,,<span class="at">drop=</span><span class="cn">FALSE</span>],Z[iv.dates<span class="sc">-</span>j,,<span class="at">drop=</span><span class="cn">FALSE</span>]))))</span>
-<span id="cb91-5"><a href="Projections.html#cb91-5" tabindex="-1"></a>x.iv <span class="ot">&lt;-</span> <span class="fu">lm.fit</span>(controls.iv,Y[iv.dates,<span class="dv">1</span>])<span class="sc">$</span>residuals</span>
-<span id="cb91-6"><a href="Projections.html#cb91-6" tabindex="-1"></a>z.iv <span class="ot">&lt;-</span> <span class="fu">lm.fit</span>(controls.iv,Z[iv.dates,<span class="dv">1</span>])<span class="sc">$</span>residuals</span>
-<span id="cb91-7"><a href="Projections.html#cb91-7" tabindex="-1"></a>first.stage <span class="ot">&lt;-</span> <span class="fu">lm</span>(x.iv<span class="sc">~</span>z.iv)</span>
-<span id="cb91-8"><a href="Projections.html#cb91-8" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;First-stage conventional F statistic: %.2f. This diagnostic uses an i.i.d. reference and is not a validity test.</span><span class="sc">\n</span><span class="st">&quot;</span>,</span>
-<span id="cb91-9"><a href="Projections.html#cb91-9" tabindex="-1"></a>            <span class="fu">unname</span>(<span class="fu">summary</span>(first.stage)<span class="sc">$</span>fstatistic[<span class="dv">1</span>])))</span></code></pre></div>
+<div class="sourceCode" id="cb96"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb96-1"><a href="Projections.html#cb96-1" tabindex="-1"></a>lags.iv <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb96-2"><a href="Projections.html#cb96-2" tabindex="-1"></a>iv.dates <span class="ot">&lt;-</span> (lags.iv<span class="sc">+</span><span class="dv">1</span>)<span class="sc">:</span><span class="fu">nrow</span>(Y)</span>
+<span id="cb96-3"><a href="Projections.html#cb96-3" tabindex="-1"></a>controls.iv <span class="ot">&lt;-</span> <span class="fu">cbind</span>(<span class="dv">1</span>,<span class="fu">do.call</span>(cbind,<span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span>lags.iv,<span class="cf">function</span>(j)</span>
+<span id="cb96-4"><a href="Projections.html#cb96-4" tabindex="-1"></a>  <span class="fu">cbind</span>(Y[iv.dates<span class="sc">-</span>j,,<span class="at">drop=</span><span class="cn">FALSE</span>],Z[iv.dates<span class="sc">-</span>j,,<span class="at">drop=</span><span class="cn">FALSE</span>]))))</span>
+<span id="cb96-5"><a href="Projections.html#cb96-5" tabindex="-1"></a>first.stage <span class="ot">&lt;-</span> <span class="fu">proxy_diagnostics</span>(Y[iv.dates,<span class="dv">1</span>], Z[iv.dates,<span class="dv">1</span>],</span>
+<span id="cb96-6"><a href="Projections.html#cb96-6" tabindex="-1"></a>  controls.iv, <span class="at">hac.lag=</span>lags.iv)</span>
+<span id="cb96-7"><a href="Projections.html#cb96-7" tabindex="-1"></a><span class="fu">cat</span>(<span class="fu">sprintf</span>(<span class="st">&quot;First-stage conventional partial F statistic: %.2f. This diagnostic uses an i.i.d. reference and is not a validity test.</span><span class="sc">\n</span><span class="st">&quot;</span>,</span>
+<span id="cb96-8"><a href="Projections.html#cb96-8" tabindex="-1"></a>            first.stage<span class="sc">$</span>F))</span></code></pre></div>
 </details>
-<p>First-stage conventional F statistic: 0.43. This diagnostic uses an i.i.d. reference and is not a validity test.</p>
+<p>First-stage conventional partial F statistic: 0.39. This diagnostic uses an i.i.d. reference and is not a validity test.</p>
 <p>In this sample the displayed F statistic is below one. The proxy explains very little of the residualized policy variable, so the usual strong-instrument normal approximation is not credible. Treat the following plot as a diagnostic calculation; its sign and size should not be read as precise estimates of monetary-policy effects. Credible empirical inference would require an appropriate weak-instrument-robust procedure and a separate defense of exclusion.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb92"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb92-1"><a href="Projections.html#cb92-1" tabindex="-1"></a>res.LP.IV <span class="ot">&lt;-</span> <span class="fu">make.LPIV.irf</span>(Y,Z,</span>
-<span id="cb92-2"><a href="Projections.html#cb92-2" tabindex="-1"></a>                           <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
-<span id="cb92-3"><a href="Projections.html#cb92-3" tabindex="-1"></a>                           <span class="at">nb.lags.Y.4.control=</span><span class="dv">4</span>,</span>
-<span id="cb92-4"><a href="Projections.html#cb92-4" tabindex="-1"></a>                           <span class="at">nb.lags.Z.4.control=</span><span class="dv">4</span>,</span>
-<span id="cb92-5"><a href="Projections.html#cb92-5" tabindex="-1"></a>                           <span class="at">indic.plot =</span> <span class="dv">1</span>, <span class="co"># Plots are displayed if = 1.</span></span>
-<span id="cb92-6"><a href="Projections.html#cb92-6" tabindex="-1"></a>                           <span class="at">confidence.interval =</span> <span class="fl">0.90</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb97"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb97-1"><a href="Projections.html#cb97-1" tabindex="-1"></a>res.LP.IV <span class="ot">&lt;-</span> <span class="fu">make.LPIV.irf</span>(Y,Z,</span>
+<span id="cb97-2"><a href="Projections.html#cb97-2" tabindex="-1"></a>                           <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
+<span id="cb97-3"><a href="Projections.html#cb97-3" tabindex="-1"></a>                           <span class="at">nb.lags.Y.4.control=</span><span class="dv">4</span>,</span>
+<span id="cb97-4"><a href="Projections.html#cb97-4" tabindex="-1"></a>                           <span class="at">nb.lags.Z.4.control=</span><span class="dv">4</span>,</span>
+<span id="cb97-5"><a href="Projections.html#cb97-5" tabindex="-1"></a>                           <span class="at">indic.plot =</span> <span class="dv">1</span>, <span class="co"># Plots are displayed if = 1.</span></span>
+<span id="cb97-6"><a href="Projections.html#cb97-6" tabindex="-1"></a>                           <span class="at">confidence.interval =</span> <span class="fl">0.90</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:essaiIV"></span>
 <img src="IdentifStructShocks_files/figure-html/essaiIV-1.png" alt="Empirical LP-IV calculation with a weak proxy. Conventional 90% HAC bands do not provide reliable weak-instrument inference." width="95%" />
 <p class="caption">
-Figure 8.7: Empirical LP-IV calculation with a weak proxy. Conventional 90% HAC bands do not provide reliable weak-instrument inference.
+Figure 8.8: Empirical LP-IV calculation with a weak proxy. Conventional 90% HAC bands do not provide reliable weak-instrument inference.
 </p>
 </div>
 </div>
-<div id="controlled-example-a-known-shock-and-a-strong-proxy" class="section level3 hasAnchor" number="8.3.4">
-<h3><span class="header-section-number">8.3.4</span> Controlled example: a known shock and a strong proxy<a href="Projections.html#controlled-example-a-known-shock-and-a-strong-proxy" class="anchor-section" aria-label="Anchor link to header"></a></h3>
+<div id="controlled-example-a-known-shock-and-a-strong-proxy" class="section level3 hasAnchor" number="8.3.6">
+<h3><span class="header-section-number">8.3.6</span> Controlled example: a known shock and a strong proxy<a href="Projections.html#controlled-example-a-known-shock-and-a-strong-proxy" class="anchor-section" aria-label="Anchor link to header"></a></h3>
 <p>A simulation makes the identification assumptions transparent. Let
 <span class="math display">\[
 y_t=\begin{pmatrix}.5&amp;.1\\.1&amp;.6\end{pmatrix}y_{t-1}
@@ -615,37 +723,37 @@ y_t=\begin{pmatrix}.5&amp;.1\\.1&amp;.6\end{pmatrix}y_{t-1}
 \]</span>
 with mutually independent i.i.d. standard normal components of <span class="math inline">\(\eta_t\)</span> and <span class="math inline">\(\xi_t\)</span>. The VAR is stable; the proxy is relevant and orthogonal to all other shocks at every lead and lag by construction. The impact on the first variable is one, so its unit-effect responses are <span class="math inline">\(\Phi^hB_1\)</span>. A discarded initialization segment approximates the stationary experiment.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb93"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb93-1"><a href="Projections.html#cb93-1" tabindex="-1"></a>Phi.true <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">5</span>,.<span class="dv">1</span>,.<span class="dv">1</span>,.<span class="dv">6</span>),<span class="dv">2</span>))</span>
-<span id="cb93-2"><a href="Projections.html#cb93-2" tabindex="-1"></a>B.true <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,.<span class="dv">7</span>,.<span class="dv">3</span>,<span class="dv">1</span>),<span class="dv">2</span>)</span>
-<span id="cb93-3"><a href="Projections.html#cb93-3" tabindex="-1"></a>eta.true <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">600</span><span class="sc">*</span><span class="dv">2</span>),<span class="dv">600</span>,<span class="dv">2</span>)</span>
-<span id="cb93-4"><a href="Projections.html#cb93-4" tabindex="-1"></a>z.true <span class="ot">&lt;-</span> eta.true[,<span class="dv">1</span>]<span class="sc">+</span>.<span class="dv">6</span><span class="sc">*</span><span class="fu">rnorm</span>(<span class="dv">600</span>)</span>
-<span id="cb93-5"><a href="Projections.html#cb93-5" tabindex="-1"></a>y.true <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>),Phi.true,B.true,<span class="at">nb.sim=</span><span class="dv">600</span>,</span>
-<span id="cb93-6"><a href="Projections.html#cb93-6" tabindex="-1"></a>  <span class="at">y0.star=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>),<span class="at">eta=</span>eta.true)</span>
-<span id="cb93-7"><a href="Projections.html#cb93-7" tabindex="-1"></a>keep.true <span class="ot">&lt;-</span> <span class="dv">201</span><span class="sc">:</span><span class="dv">600</span></span>
-<span id="cb93-8"><a href="Projections.html#cb93-8" tabindex="-1"></a>y.true <span class="ot">&lt;-</span> y.true[keep.true,]</span>
-<span id="cb93-9"><a href="Projections.html#cb93-9" tabindex="-1"></a>z.true <span class="ot">&lt;-</span> <span class="fu">matrix</span>(z.true[keep.true],<span class="at">ncol=</span><span class="dv">1</span>)</span>
-<span id="cb93-10"><a href="Projections.html#cb93-10" tabindex="-1"></a><span class="fu">colnames</span>(y.true) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Policy variable&quot;</span>,<span class="st">&quot;Outcome&quot;</span>)</span>
-<span id="cb93-11"><a href="Projections.html#cb93-11" tabindex="-1"></a>fit.true <span class="ot">&lt;-</span> <span class="fu">make.LPIV.irf</span>(y.true,z.true,<span class="at">nb.periods.IRF=</span><span class="dv">12</span>,</span>
-<span id="cb93-12"><a href="Projections.html#cb93-12" tabindex="-1"></a>  <span class="at">nb.lags.Y.4.control=</span><span class="dv">1</span>,<span class="at">nb.lags.Z.4.control=</span><span class="dv">1</span>,<span class="at">indic.plot=</span><span class="dv">0</span>)</span>
-<span id="cb93-13"><a href="Projections.html#cb93-13" tabindex="-1"></a>irf.true <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>),Phi.true,B.true,<span class="at">nb.sim=</span><span class="dv">13</span>,</span>
-<span id="cb93-14"><a href="Projections.html#cb93-14" tabindex="-1"></a>  <span class="at">y0.star=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>),<span class="at">indic.IRF=</span><span class="dv">1</span>,<span class="at">u.shock=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>))</span>
-<span id="cb93-15"><a href="Projections.html#cb93-15" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(fit.true<span class="sc">$</span>IRFs[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">-</span><span class="dv">1</span>)<span class="sc">&lt;</span><span class="fl">1e-10</span>)</span>
-<span id="cb93-16"><a href="Projections.html#cb93-16" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>),<span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
-<span id="cb93-17"><a href="Projections.html#cb93-17" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
-<span id="cb93-18"><a href="Projections.html#cb93-18" tabindex="-1"></a>  low <span class="ot">&lt;-</span> fit.true<span class="sc">$</span>IRFs[,i]<span class="sc">-</span><span class="fu">qnorm</span>(.<span class="dv">95</span>)<span class="sc">*</span>fit.true<span class="sc">$</span>all.stdv.IRFs[,i]</span>
-<span id="cb93-19"><a href="Projections.html#cb93-19" tabindex="-1"></a>  high <span class="ot">&lt;-</span> fit.true<span class="sc">$</span>IRFs[,i]<span class="sc">+</span><span class="fu">qnorm</span>(.<span class="dv">95</span>)<span class="sc">*</span>fit.true<span class="sc">$</span>all.stdv.IRFs[,i]</span>
-<span id="cb93-20"><a href="Projections.html#cb93-20" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>,fit.true<span class="sc">$</span>IRFs[,i],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
-<span id="cb93-21"><a href="Projections.html#cb93-21" tabindex="-1"></a>    <span class="at">ylim=</span><span class="fu">range</span>(low,high,irf.true[,i]),<span class="at">xlab=</span><span class="st">&quot;Horizon&quot;</span>,</span>
-<span id="cb93-22"><a href="Projections.html#cb93-22" tabindex="-1"></a>    <span class="at">ylab=</span><span class="st">&quot;Response&quot;</span>,<span class="at">main=</span><span class="fu">colnames</span>(y.true)[i])</span>
-<span id="cb93-23"><a href="Projections.html#cb93-23" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>,low,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>);<span class="fu">lines</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>,high,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>)</span>
-<span id="cb93-24"><a href="Projections.html#cb93-24" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>,irf.true[,i],<span class="at">col=</span><span class="st">&quot;blue&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
-<span id="cb93-25"><a href="Projections.html#cb93-25" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>)</span>
-<span id="cb93-26"><a href="Projections.html#cb93-26" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb98"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb98-1"><a href="Projections.html#cb98-1" tabindex="-1"></a>Phi.true <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">5</span>,.<span class="dv">1</span>,.<span class="dv">1</span>,.<span class="dv">6</span>),<span class="dv">2</span>))</span>
+<span id="cb98-2"><a href="Projections.html#cb98-2" tabindex="-1"></a>B.true <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,.<span class="dv">7</span>,.<span class="dv">3</span>,<span class="dv">1</span>),<span class="dv">2</span>)</span>
+<span id="cb98-3"><a href="Projections.html#cb98-3" tabindex="-1"></a>eta.true <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">600</span><span class="sc">*</span><span class="dv">2</span>),<span class="dv">600</span>,<span class="dv">2</span>)</span>
+<span id="cb98-4"><a href="Projections.html#cb98-4" tabindex="-1"></a>z.true <span class="ot">&lt;-</span> eta.true[,<span class="dv">1</span>]<span class="sc">+</span>.<span class="dv">6</span><span class="sc">*</span><span class="fu">rnorm</span>(<span class="dv">600</span>)</span>
+<span id="cb98-5"><a href="Projections.html#cb98-5" tabindex="-1"></a>y.true <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>),Phi.true,B.true,<span class="at">nb.sim=</span><span class="dv">600</span>,</span>
+<span id="cb98-6"><a href="Projections.html#cb98-6" tabindex="-1"></a>  <span class="at">y0.star=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>),<span class="at">eta=</span>eta.true)</span>
+<span id="cb98-7"><a href="Projections.html#cb98-7" tabindex="-1"></a>keep.true <span class="ot">&lt;-</span> <span class="dv">201</span><span class="sc">:</span><span class="dv">600</span></span>
+<span id="cb98-8"><a href="Projections.html#cb98-8" tabindex="-1"></a>y.true <span class="ot">&lt;-</span> y.true[keep.true,]</span>
+<span id="cb98-9"><a href="Projections.html#cb98-9" tabindex="-1"></a>z.true <span class="ot">&lt;-</span> <span class="fu">matrix</span>(z.true[keep.true],<span class="at">ncol=</span><span class="dv">1</span>)</span>
+<span id="cb98-10"><a href="Projections.html#cb98-10" tabindex="-1"></a><span class="fu">colnames</span>(y.true) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Policy variable&quot;</span>,<span class="st">&quot;Outcome&quot;</span>)</span>
+<span id="cb98-11"><a href="Projections.html#cb98-11" tabindex="-1"></a>fit.true <span class="ot">&lt;-</span> <span class="fu">make.LPIV.irf</span>(y.true,z.true,<span class="at">nb.periods.IRF=</span><span class="dv">12</span>,</span>
+<span id="cb98-12"><a href="Projections.html#cb98-12" tabindex="-1"></a>  <span class="at">nb.lags.Y.4.control=</span><span class="dv">1</span>,<span class="at">nb.lags.Z.4.control=</span><span class="dv">1</span>,<span class="at">indic.plot=</span><span class="dv">0</span>)</span>
+<span id="cb98-13"><a href="Projections.html#cb98-13" tabindex="-1"></a>irf.true <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>),Phi.true,B.true,<span class="at">nb.sim=</span><span class="dv">13</span>,</span>
+<span id="cb98-14"><a href="Projections.html#cb98-14" tabindex="-1"></a>  <span class="at">y0.star=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>),<span class="at">indic.IRF=</span><span class="dv">1</span>,<span class="at">u.shock=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>))</span>
+<span id="cb98-15"><a href="Projections.html#cb98-15" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">abs</span>(fit.true<span class="sc">$</span>IRFs[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">-</span><span class="dv">1</span>)<span class="sc">&lt;</span><span class="fl">1e-10</span>)</span>
+<span id="cb98-16"><a href="Projections.html#cb98-16" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>),<span class="at">mar=</span><span class="fu">c</span>(<span class="dv">4</span>,<span class="dv">4</span>,<span class="dv">3</span>,<span class="dv">1</span>))</span>
+<span id="cb98-17"><a href="Projections.html#cb98-17" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>) {</span>
+<span id="cb98-18"><a href="Projections.html#cb98-18" tabindex="-1"></a>  low <span class="ot">&lt;-</span> fit.true<span class="sc">$</span>IRFs[,i]<span class="sc">-</span><span class="fu">qnorm</span>(.<span class="dv">95</span>)<span class="sc">*</span>fit.true<span class="sc">$</span>all.stdv.IRFs[,i]</span>
+<span id="cb98-19"><a href="Projections.html#cb98-19" tabindex="-1"></a>  high <span class="ot">&lt;-</span> fit.true<span class="sc">$</span>IRFs[,i]<span class="sc">+</span><span class="fu">qnorm</span>(.<span class="dv">95</span>)<span class="sc">*</span>fit.true<span class="sc">$</span>all.stdv.IRFs[,i]</span>
+<span id="cb98-20"><a href="Projections.html#cb98-20" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>,fit.true<span class="sc">$</span>IRFs[,i],<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,</span>
+<span id="cb98-21"><a href="Projections.html#cb98-21" tabindex="-1"></a>    <span class="at">ylim=</span><span class="fu">range</span>(low,high,irf.true[,i]),<span class="at">xlab=</span><span class="st">&quot;Horizon&quot;</span>,</span>
+<span id="cb98-22"><a href="Projections.html#cb98-22" tabindex="-1"></a>    <span class="at">ylab=</span><span class="st">&quot;Response&quot;</span>,<span class="at">main=</span><span class="fu">colnames</span>(y.true)[i])</span>
+<span id="cb98-23"><a href="Projections.html#cb98-23" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>,low,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>);<span class="fu">lines</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>,high,<span class="at">col=</span><span class="st">&quot;grey45&quot;</span>)</span>
+<span id="cb98-24"><a href="Projections.html#cb98-24" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">12</span>,irf.true[,i],<span class="at">col=</span><span class="st">&quot;blue&quot;</span>,<span class="at">lty=</span><span class="dv">2</span>,<span class="at">lwd=</span><span class="dv">2</span>)</span>
+<span id="cb98-25"><a href="Projections.html#cb98-25" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>)</span>
+<span id="cb98-26"><a href="Projections.html#cb98-26" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 <div class="figure"><span style="display:block;" id="fig:lpiv-known-shock"></span>
 <img src="IdentifStructShocks_files/figure-html/lpiv-known-shock-1.png" alt="Controlled LP-IV example: estimated responses (black), true responses (blue dashed) and conventional pointwise 90 percent HAC bands (grey). Here proxy validity and strong relevance follow from the constructed experiment." width="95%" />
 <p class="caption">
-Figure 8.8: Controlled LP-IV example: estimated responses (black), true responses (blue dashed) and conventional pointwise 90 percent HAC bands (grey). Here proxy validity and strong relevance follow from the constructed experiment.
+Figure 8.9: Controlled LP-IV example: estimated responses (black), true responses (blue dashed) and conventional pointwise 90 percent HAC bands (grey). Here proxy validity and strong relevance follow from the constructed experiment.
 </p>
 </div>
 <p>The true curve is known in this experiment; it is not a fit used to label an unknown economic shock. Pointwise bands describe repeated-sample uncertainty under these maintained assumptions and do not guarantee simultaneous coverage of the whole path.</p>
@@ -661,6 +769,9 @@ Christiano, Lawrence J., Martin Eichenbaum, and Charles Evans. 1996. <span>“Th
 <div id="ref-Cochrane_Piazzesi_2002" class="csl-entry">
 Cochrane, John H, and Monika Piazzesi. 2002. <span>“<span class="nocase">The Fed and Interest Rates - A High-Frequency Identification</span>.”</span> <em>American Economic Review</em> 92 (2): 90–95. <a href="https://ideas.repec.org/a/aea/aecrev/v92y2002i2p90-95.html">https://ideas.repec.org/a/aea/aecrev/v92y2002i2p90-95.html</a>.
 </div>
+<div id="ref-Coibion_et_al_2017" class="csl-entry">
+Coibion, Olivier, Yuriy Gorodnichenko, Lorenz Kueng, and John Silvia. 2017. <span>“Innocent Bystanders? Monetary Policy and Inequality.”</span> <em>Journal of Monetary Economics</em> 88: 70–89. <a href="https://doi.org/10.1016/j.jmoneco.2017.05.005">https://doi.org/10.1016/j.jmoneco.2017.05.005</a>.
+</div>
 <div id="ref-Gertler_Karadi_2015" class="csl-entry">
 Gertler, Mark, and Peter Karadi. 2015. <span>“<span class="nocase">Monetary Policy Surprises, Credit Costs, and Economic Activity</span>.”</span> <em>American Economic Journal: Macroeconomics</em> 7 (1): 44–76. <a href="https://ideas.repec.org/a/aea/aejmac/v7y2015i1p44-76.html">https://ideas.repec.org/a/aea/aejmac/v7y2015i1p44-76.html</a>.
 </div>
@@ -669,6 +780,9 @@ Gürkaynak, Refet S, Brian Sack, and Eric Swanson. 2005. <span>“<span class="n
 </div>
 <div id="ref-Jorda_2005" class="csl-entry">
 Jordà, Òscar. 2005. <span>“<span class="nocase">Estimation and Inference of Impulse Responses by Local Projections</span>.”</span> <em>American Economic Review</em> 95 (1): 161–82. <a href="https://ideas.repec.org/a/aea/aecrev/v95y2005i1p161-182.html">https://ideas.repec.org/a/aea/aecrev/v95y2005i1p161-182.html</a>.
+</div>
+<div id="ref-Jorda_Taylor_2025" class="csl-entry">
+Jordà, Oscar, and Alan M. Taylor. 2025. <span>“Local Projections.”</span> <em>Journal of Economic Literature</em> 63 (1): 59–110. <a href="https://doi.org/10.1257/jel.20241521">https://doi.org/10.1257/jel.20241521</a>.
 </div>
 <div id="ref-KUTTNER2001523" class="csl-entry">
 Kuttner, Kenneth N. 2001. <span>“Monetary Policy Surprises and Interest Rates: Evidence from the Fed Funds Futures Market.”</span> <em>Journal of Monetary Economics</em> 47 (3): 523–44. https://doi.org/<a href="https://doi.org/10.1016/S0304-3932(01)00055-1">https://doi.org/10.1016/S0304-3932(01)00055-1</a>.

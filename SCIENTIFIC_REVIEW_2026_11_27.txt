@@ -105,7 +105,8 @@ OLS/IV claims. Correct the normal-CDF table's row/column allocation and
 caption; use page-breaking statistical tables with repeated headers.
 
 Companion package
-The course pins IdSS 0.3.1 through a source archive and SHA-256 manifest.
+At the time of the initial review, the course pinned IdSS 0.3.1 through a
+source archive and SHA-256 manifest; the follow-up below upgrades that pin.
 The library changes fix shared implementations instead of introducing
 course-specific substitutes. No datasets, exports or dependencies are added.
 International-data metadata now distinguishes quarterly arithmetic growth,
@@ -146,3 +147,30 @@ Validation
 - Local scientific review and validation are complete. Publication is a
   separate operation; the review does not assert that a remote deployment
   has already occurred.
+
+
+FOLLOW-UP: NARRATIVE-SHOCK LP-IV APPLICATION, 27 NOVEMBER 2026
+
+The course now pins IdSS 0.3.2. Chapter 8 uses the new documented
+USmonetaryRR extraction as its principal IV application and retains BRW as
+a diagnostic example of weak relevance in its chosen specification.
+The main pre-zero-lower-bound sample spans March 1969--December 2007.
+Twelve monthly lags are controls, the rate impact is one percentage point,
+and the displayed intervals are pointwise 95 percent HAC intervals.
+The conventional partial first-stage F is 101.77 (416 residual df); the
+squared HAC t statistic is 69.78. The 24-month unemployment response is
+0.4954 percentage points, with a pointwise Wald interval [0.1551, 0.8357].
+The chapter compares LP-IV and SVAR-IV point estimates with the same impact
+identification and explicitly distinguishes their dynamic restrictions.
+A four-specification sensitivity table retains the later, imprecise case.
+The partial-F diagnostics for both BRW calculations now account for all
+controls in their residual degrees of freedom.
+
+USmonetaryRR has 466 rows and five documented fields, with no imputation or
+interior date deletion. The official Jorda--Taylor repository at commit
+655696c1c576b7537c5a939d2c261f0a111ae663 applies CC0-1.0; the source licence,
+README and provenance hashes are installed with IdSS. Existing data and
+function interfaces are unchanged. These data are archived vintages, and
+the R exercise is not an exact replication of the original joint-GMM
+estimator or its particular sample. Instrument exclusion and lead-lag
+exogeneity remain maintained assumptions, distinct from relevance.

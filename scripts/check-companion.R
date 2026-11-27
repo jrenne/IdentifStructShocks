@@ -9,7 +9,8 @@ if ('AEC' %in% manifest$package) {
 }
 if ('IdSS' %in% manifest$package) {
   stopifnot('x_lags' %in% names(formals(IdSS::estim.armax)),
-            nrow(data(package='IdSS')$results)==12L)
+            nrow(data(package='IdSS')$results)==13L,
+            nrow(IdSS::USmonetaryRR)==466L)
 }
 # A wrong or edited archive must fail before installation or data evaluation.
 fixture <- tempfile('companion-integrity-');dir.create(fixture)

@@ -20,6 +20,8 @@ jobs:
         run: Rscript --vanilla scripts/check-companion.R
       - name: Verify scientific identities
         run: Rscript --vanilla scripts/check-science.R
+      - name: Verify strong- and weak-proxy teaching applications
+        run: Rscript --vanilla scripts/check-lp-application.R
       - name: Rebuild HTML and PDF
         run: Rscript --vanilla scripts/build.R all
       - uses: actions/upload-artifact@v4
