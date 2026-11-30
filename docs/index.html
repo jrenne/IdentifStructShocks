@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -283,7 +283,7 @@ div.csl-indent {
 <div id="header">
 <h1 class="title">The Identification of Dynamic Structural Shocks</h1>
 <p class="author"><em>Kenza Benhima and Jean-Paul Renne</em></p>
-<p class="date"><em>2026-11-27</em></p>
+<p class="date"><em>2026-11-30</em></p>
 </div>
 <div id="intro" class="section level1 unlisted unnumbered hasAnchor">
 <h1>The Identification of Dynamic Structural Shocks<a href="index.html#intro" class="anchor-section" aria-label="Anchor link to header"></a></h1>
@@ -301,16 +301,15 @@ div.csl-indent {
 <!--        col=c("blue","red")) -->
 <!-- ``` -->
 <p>Over the last decades, several methodologies have been proposed so as to estimate these responses. The objective of this course, developed by <a href="https://sites.google.com/site/benhimakenza/">Kenza Benhima</a> and <a href="https://www.jprenne.com">Jean-Paul Renne</a>, is to provide an exhaustive view of these methodologies and to provide students with tools enabling them to implement them in various contexts.</p>
-<p>The computational examples use <strong>IdSS 0.3.2</strong>. The checked source
-archive is supplied in this course’s <code>packages/</code> directory. From the complete
-course source directory, first run <code>Rscript --vanilla scripts/setup.R</code> to
-restore the recorded environment. The following R commands then select the
-course’s private package installation. See the repository README for details.</p>
-<details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">source</span>(<span class="st">&quot;R/companion-packages.R&quot;</span>)</span>
-<span id="cb1-2"><a href="index.html#cb1-2" tabindex="-1"></a><span class="fu">use_companion_packages</span>()</span>
-<span id="cb1-3"><a href="index.html#cb1-3" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span></code></pre></div>
-</details>
+<div id="running-examples" class="section level2 unnumbered hasAnchor">
+<h2>Running the examples in RStudio<a href="index.html#running-examples" class="anchor-section" aria-label="Anchor link to header"></a></h2>
+<p>The course uses <strong>IdSS</strong> for time-series functions and datasets.</p>
+<p><strong>Install once.</strong> Open RStudio and click the <strong>Console</strong> tab (the pane with the <code>&gt;</code> prompt). Paste these two lines and press <strong>Enter</strong>. An internet connection is needed for installation.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb1-1"><a href="index.html#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="st">&quot;remotes&quot;</span>)</span>
+<span id="cb1-2"><a href="index.html#cb1-2" tabindex="-1"></a>remotes<span class="sc">::</span><span class="fu">install_github</span>(<span class="st">&quot;jrenne/IdSS@v0.3.2&quot;</span>, <span class="at">upgrade =</span> <span class="st">&quot;never&quot;</span>)</span></code></pre></div>
+<p><strong>At the start of each session.</strong> Run this line in the RStudio Console:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r fold-none"><code class="sourceCode r"><span id="cb2-1"><a href="index.html#cb2-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span></code></pre></div>
+<p>You can then copy an example into a new R script and click <strong>Run</strong> to execute it. Additional R packages are introduced in the chapters that use them.</p>
 <p><strong>Useful (R) links:</strong></p>
 <ul>
 <li><p>Download R:</p>
@@ -326,6 +325,7 @@ course’s private package installation. See the repository README for details.<
 </ul></li>
 </ul>
 
+</div>
 </div>
             </section>
 

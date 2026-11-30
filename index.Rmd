@@ -46,17 +46,24 @@ The identification and estimation of dynamic responses to structural shocks is o
 
 Over the last decades, several methodologies have been proposed so as to estimate these responses. The objective of this course, developed by [Kenza Benhima](https://sites.google.com/site/benhimakenza/) and [Jean-Paul Renne](https://www.jprenne.com), is to provide an exhaustive view of these methodologies and to provide students with tools enabling them to implement them in various contexts.
 
-The computational examples use **IdSS 0.3.2**. The checked source
-archive is supplied in this course's `packages/` directory. From the complete
-course source directory, first run `Rscript --vanilla scripts/setup.R` to
-restore the recorded environment. The following R commands then select the
-course's private package installation. See the repository README for details.
+## Running the examples in RStudio {#running-examples .unnumbered}
 
-```{r installCompanion, eval=FALSE}
-source("R/companion-packages.R")
-use_companion_packages()
+The course uses **IdSS** for time-series functions and datasets.
+
+**Install once.** Open RStudio and click the **Console** tab (the pane with the `>` prompt). Paste these two lines and press **Enter**. An internet connection is needed for installation.
+
+```{r setupCompanion, eval=FALSE, class.source="fold-none"}
+install.packages("remotes")
+remotes::install_github("jrenne/IdSS@v0.3.2", upgrade = "never")
+```
+
+**At the start of each session.** Run this line in the RStudio Console:
+
+```{r installCompanion, eval=FALSE, class.source="fold-none"}
 library(IdSS)
 ```
+
+You can then copy an example into a new R script and click **Run** to execute it. Additional R packages are introduced in the chapters that use them.
 
 **Useful (R) links:**
 

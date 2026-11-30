@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -742,29 +742,29 @@ y_{i,t} = \phi_i y_{t-1} + \varepsilon_{i,t},
 \]</span>
 where <span class="math inline">\(\phi_i\)</span> is the <span class="math inline">\(i^{th}\)</span> row of <span class="math inline">\(\Phi_1\)</span>, and where <span class="math inline">\(\varepsilon_{i,t}\)</span> is a linear combination of <span class="math inline">\(\eta_t\)</span> and <span class="math inline">\(\eta_{t-1}\)</span>. The regressor <span class="math inline">\(y_{t-1}\)</span> and the composite disturbance generally share <span class="math inline">\(\eta_{t-1}\)</span>; their covariance can be nonzero. Special cancellations or zero MA coefficients can remove this endogeneity, so the conclusion is generic rather than universal. The OLS regression of <span class="math inline">\(y_{i,t}\)</span> on <span class="math inline">\(y_{t-1}\)</span> generally yields an inconsistent estimator of <span class="math inline">\(\phi_i\)</span> (see Figure <a href="append.html#fig:simulARMAbiased">11.1</a>). For a causal VARMA(<span class="math inline">\(p,q\)</span>) with i.i.d. innovations, sufficiently old lags <span class="math inline">\(y_{t-q-1},y_{t-q-2},\ldots\)</span> are orthogonal to that composite disturbance. An IV estimator of the AR coefficients also needs enough relevant instruments and a full-rank population moment matrix; old lags alone do not ensure identification of all AR and MA parameters (see, e.g., <span class="citation">Gouriéroux, Monfort, and Renne (<a href="#ref-Gourieroux_Monfort_Renne_2020">2020</a>)</span>).</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb102"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb102-1"><a href="append.html#cb102-1" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">1000</span> <span class="co"># number of replications</span></span>
-<span id="cb102-2"><a href="append.html#cb102-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="co"># sample length</span></span>
-<span id="cb102-3"><a href="append.html#cb102-3" tabindex="-1"></a>phi <span class="ot">&lt;-</span> .<span class="dv">8</span> <span class="co"># autoregressive parameter</span></span>
-<span id="cb102-4"><a href="append.html#cb102-4" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb102-5"><a href="append.html#cb102-5" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
-<span id="cb102-6"><a href="append.html#cb102-6" tabindex="-1"></a><span class="cf">for</span>(theta <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="sc">-</span><span class="fl">0.4</span>)){</span>
-<span id="cb102-7"><a href="append.html#cb102-7" tabindex="-1"></a>  all.y <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,<span class="dv">1</span>,N)</span>
-<span id="cb102-8"><a href="append.html#cb102-8" tabindex="-1"></a>  y     <span class="ot">&lt;-</span> all.y</span>
-<span id="cb102-9"><a href="append.html#cb102-9" tabindex="-1"></a>  eta_1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(N)</span>
-<span id="cb102-10"><a href="append.html#cb102-10" tabindex="-1"></a>  <span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>(T<span class="sc">+</span><span class="dv">1</span>)){</span>
-<span id="cb102-11"><a href="append.html#cb102-11" tabindex="-1"></a>    eta <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(N)</span>
-<span id="cb102-12"><a href="append.html#cb102-12" tabindex="-1"></a>    y <span class="ot">&lt;-</span> phi <span class="sc">*</span> y <span class="sc">+</span> sigma <span class="sc">*</span> eta <span class="sc">+</span> theta <span class="sc">*</span> sigma <span class="sc">*</span> eta_1</span>
-<span id="cb102-13"><a href="append.html#cb102-13" tabindex="-1"></a>    all.y <span class="ot">&lt;-</span> <span class="fu">rbind</span>(all.y,y)</span>
-<span id="cb102-14"><a href="append.html#cb102-14" tabindex="-1"></a>    eta_1 <span class="ot">&lt;-</span> eta</span>
-<span id="cb102-15"><a href="append.html#cb102-15" tabindex="-1"></a>  }</span>
-<span id="cb102-16"><a href="append.html#cb102-16" tabindex="-1"></a>  all.y_1 <span class="ot">&lt;-</span> all.y[<span class="dv">1</span><span class="sc">:</span>T,]</span>
-<span id="cb102-17"><a href="append.html#cb102-17" tabindex="-1"></a>  all.y   <span class="ot">&lt;-</span> all.y[<span class="dv">2</span><span class="sc">:</span>(T<span class="sc">+</span><span class="dv">1</span>),]</span>
-<span id="cb102-18"><a href="append.html#cb102-18" tabindex="-1"></a>  XX_1 <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">/</span><span class="fu">apply</span>(all.y_1 <span class="sc">*</span> all.y_1,<span class="dv">2</span>,sum)</span>
-<span id="cb102-19"><a href="append.html#cb102-19" tabindex="-1"></a>  XY   <span class="ot">&lt;-</span> <span class="fu">apply</span>(all.y_1 <span class="sc">*</span> all.y,<span class="dv">2</span>,sum)</span>
-<span id="cb102-20"><a href="append.html#cb102-20" tabindex="-1"></a>  phi.est.OLS <span class="ot">&lt;-</span> XX_1 <span class="sc">*</span> XY</span>
-<span id="cb102-21"><a href="append.html#cb102-21" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="fu">density</span>(phi.est.OLS),<span class="at">xlab=</span><span class="st">&quot;OLS estimate of phi&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb102-22"><a href="append.html#cb102-22" tabindex="-1"></a>       <span class="at">main=</span><span class="fu">paste</span>(<span class="st">&quot;theta = &quot;</span>,theta,<span class="at">sep=</span><span class="st">&quot;&quot;</span>))</span>
-<span id="cb102-23"><a href="append.html#cb102-23" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v=</span>phi,<span class="at">col=</span><span class="st">&quot;red&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)}</span></code></pre></div>
+<div class="sourceCode" id="cb103"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb103-1"><a href="append.html#cb103-1" tabindex="-1"></a>N <span class="ot">&lt;-</span> <span class="dv">1000</span> <span class="co"># number of replications</span></span>
+<span id="cb103-2"><a href="append.html#cb103-2" tabindex="-1"></a>T <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="co"># sample length</span></span>
+<span id="cb103-3"><a href="append.html#cb103-3" tabindex="-1"></a>phi <span class="ot">&lt;-</span> .<span class="dv">8</span> <span class="co"># autoregressive parameter</span></span>
+<span id="cb103-4"><a href="append.html#cb103-4" tabindex="-1"></a>sigma <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb103-5"><a href="append.html#cb103-5" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb103-6"><a href="append.html#cb103-6" tabindex="-1"></a><span class="cf">for</span>(theta <span class="cf">in</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="sc">-</span><span class="fl">0.4</span>)){</span>
+<span id="cb103-7"><a href="append.html#cb103-7" tabindex="-1"></a>  all.y <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,<span class="dv">1</span>,N)</span>
+<span id="cb103-8"><a href="append.html#cb103-8" tabindex="-1"></a>  y     <span class="ot">&lt;-</span> all.y</span>
+<span id="cb103-9"><a href="append.html#cb103-9" tabindex="-1"></a>  eta_1 <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(N)</span>
+<span id="cb103-10"><a href="append.html#cb103-10" tabindex="-1"></a>  <span class="cf">for</span>(t <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>(T<span class="sc">+</span><span class="dv">1</span>)){</span>
+<span id="cb103-11"><a href="append.html#cb103-11" tabindex="-1"></a>    eta <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(N)</span>
+<span id="cb103-12"><a href="append.html#cb103-12" tabindex="-1"></a>    y <span class="ot">&lt;-</span> phi <span class="sc">*</span> y <span class="sc">+</span> sigma <span class="sc">*</span> eta <span class="sc">+</span> theta <span class="sc">*</span> sigma <span class="sc">*</span> eta_1</span>
+<span id="cb103-13"><a href="append.html#cb103-13" tabindex="-1"></a>    all.y <span class="ot">&lt;-</span> <span class="fu">rbind</span>(all.y,y)</span>
+<span id="cb103-14"><a href="append.html#cb103-14" tabindex="-1"></a>    eta_1 <span class="ot">&lt;-</span> eta</span>
+<span id="cb103-15"><a href="append.html#cb103-15" tabindex="-1"></a>  }</span>
+<span id="cb103-16"><a href="append.html#cb103-16" tabindex="-1"></a>  all.y_1 <span class="ot">&lt;-</span> all.y[<span class="dv">1</span><span class="sc">:</span>T,]</span>
+<span id="cb103-17"><a href="append.html#cb103-17" tabindex="-1"></a>  all.y   <span class="ot">&lt;-</span> all.y[<span class="dv">2</span><span class="sc">:</span>(T<span class="sc">+</span><span class="dv">1</span>),]</span>
+<span id="cb103-18"><a href="append.html#cb103-18" tabindex="-1"></a>  XX_1 <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">/</span><span class="fu">apply</span>(all.y_1 <span class="sc">*</span> all.y_1,<span class="dv">2</span>,sum)</span>
+<span id="cb103-19"><a href="append.html#cb103-19" tabindex="-1"></a>  XY   <span class="ot">&lt;-</span> <span class="fu">apply</span>(all.y_1 <span class="sc">*</span> all.y,<span class="dv">2</span>,sum)</span>
+<span id="cb103-20"><a href="append.html#cb103-20" tabindex="-1"></a>  phi.est.OLS <span class="ot">&lt;-</span> XX_1 <span class="sc">*</span> XY</span>
+<span id="cb103-21"><a href="append.html#cb103-21" tabindex="-1"></a>  <span class="fu">plot</span>(<span class="fu">density</span>(phi.est.OLS),<span class="at">xlab=</span><span class="st">&quot;OLS estimate of phi&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb103-22"><a href="append.html#cb103-22" tabindex="-1"></a>       <span class="at">main=</span><span class="fu">paste</span>(<span class="st">&quot;theta = &quot;</span>,theta,<span class="at">sep=</span><span class="st">&quot;&quot;</span>))</span>
+<span id="cb103-23"><a href="append.html#cb103-23" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="at">v=</span>phi,<span class="at">col=</span><span class="st">&quot;red&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>)}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:simulARMAbiased"></span>
 <img src="IdentifStructShocks_files/figure-html/simulARMAbiased-1.png" alt="Illustration of the bias obtained when estimating the auto-regressive parameters of an ARMA process by (standard) OLS." width="95%" />

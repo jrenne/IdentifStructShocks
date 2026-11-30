@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -356,10 +356,10 @@ If the <span class="math inline">\(\eta_t\)</span>’s are independent, we have 
 \]</span>
 Hence, the <strong>impulse response function (IRF)</strong> at horizon <span class="math inline">\(h\)</span> is simply <span class="math inline">\(\Psi_h=\phi^h b\)</span>.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="basics.html#cb2-1" tabindex="-1"></a>phi <span class="ot">&lt;-</span> .<span class="dv">8</span></span>
-<span id="cb2-2"><a href="basics.html#cb2-2" tabindex="-1"></a>b <span class="ot">&lt;-</span> .<span class="dv">5</span></span>
-<span id="cb2-3"><a href="basics.html#cb2-3" tabindex="-1"></a><span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">30</span>,phi<span class="sc">^</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">30</span>)<span class="sc">*</span>b,<span class="at">type=</span><span class="st">&quot;b&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;Periods after shock&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
-<span id="cb2-4"><a href="basics.html#cb2-4" tabindex="-1"></a><span class="fu">grid</span>()</span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="basics.html#cb3-1" tabindex="-1"></a>phi <span class="ot">&lt;-</span> .<span class="dv">8</span></span>
+<span id="cb3-2"><a href="basics.html#cb3-2" tabindex="-1"></a>b <span class="ot">&lt;-</span> .<span class="dv">5</span></span>
+<span id="cb3-3"><a href="basics.html#cb3-3" tabindex="-1"></a><span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">30</span>,phi<span class="sc">^</span>(<span class="dv">0</span><span class="sc">:</span><span class="dv">30</span>)<span class="sc">*</span>b,<span class="at">type=</span><span class="st">&quot;b&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">xlab=</span><span class="st">&quot;Periods after shock&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb3-4"><a href="basics.html#cb3-4" tabindex="-1"></a><span class="fu">grid</span>()</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:simAR1"></span>
 <img src="IdentifStructShocks_files/figure-html/simAR1-1.png" alt="Impulse response functions for an AR(1) process: $y_t = \phi y_{t-1} + b \eta_t$, $\eta_t \sim i.i.d. \mathcal{N}(0,1)$." width="90%" />
@@ -418,31 +418,31 @@ y_{t-1} +
 \end{eqnarray}\]</span></p>
 <p>We can use function <code>simul.VARMA</code> of package <code>IdSS</code> to produce IRFs (using <code>indic.IRF=1</code> in the list of arguments):</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="basics.html#cb3-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
-<span id="cb3-2"><a href="basics.html#cb3-2" tabindex="-1"></a><span class="co"># ---- Specify model: ----</span></span>
-<span id="cb3-3"><a href="basics.html#cb3-3" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">2</span>)) <span class="co"># (2,2,2) for (n,n,p)</span></span>
-<span id="cb3-4"><a href="basics.html#cb3-4" tabindex="-1"></a>Phi[,,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">6</span>,<span class="dv">0</span>,.<span class="dv">2</span>,.<span class="dv">5</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb3-5"><a href="basics.html#cb3-5" tabindex="-1"></a>Phi[,,<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span>.<span class="dv">1</span>,.<span class="dv">2</span>,.<span class="dv">1</span>,.<span class="dv">3</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb3-6"><a href="basics.html#cb3-6" tabindex="-1"></a>c <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>)</span>
-<span id="cb3-7"><a href="basics.html#cb3-7" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">5</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="fl">1.5</span>,.<span class="dv">8</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb3-8"><a href="basics.html#cb3-8" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">c =</span> c,<span class="at">Phi =</span> Phi,<span class="at">B =</span> B)</span>
-<span id="cb3-9"><a href="basics.html#cb3-9" tabindex="-1"></a><span class="co"># ---- Define first shock: ----</span></span>
-<span id="cb3-10"><a href="basics.html#cb3-10" tabindex="-1"></a>eta0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>)</span>
-<span id="cb3-11"><a href="basics.html#cb3-11" tabindex="-1"></a>res.sim<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">simul.VARMA</span>(Model,<span class="at">nb.sim=</span><span class="dv">30</span>,<span class="at">eta0=</span>eta0,<span class="at">indic.IRF=</span><span class="dv">1</span>)</span>
-<span id="cb3-12"><a href="basics.html#cb3-12" tabindex="-1"></a><span class="co"># ---- Define second shock: ----</span></span>
-<span id="cb3-13"><a href="basics.html#cb3-13" tabindex="-1"></a>eta0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>)</span>
-<span id="cb3-14"><a href="basics.html#cb3-14" tabindex="-1"></a>res.sim<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">simul.VARMA</span>(Model,<span class="at">nb.sim=</span><span class="dv">30</span>,<span class="at">eta0=</span>eta0,<span class="at">indic.IRF=</span><span class="dv">1</span>)</span>
-<span id="cb3-15"><a href="basics.html#cb3-15" tabindex="-1"></a><span class="co"># ---- Prepare plots: ----</span></span>
-<span id="cb3-16"><a href="basics.html#cb3-16" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">25</span>,.<span class="dv">8</span>)) <span class="co"># define margins</span></span>
-<span id="cb3-17"><a href="basics.html#cb3-17" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)) <span class="co"># 2 rows and 2 columns of plots</span></span>
-<span id="cb3-18"><a href="basics.html#cb3-18" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
-<span id="cb3-19"><a href="basics.html#cb3-19" tabindex="-1"></a>  <span class="cf">if</span>(i <span class="sc">==</span> <span class="dv">1</span>){res.sim <span class="ot">&lt;-</span> res.sim<span class="fl">.1</span>}<span class="cf">else</span>{res.sim <span class="ot">&lt;-</span> res.sim<span class="fl">.2</span>}</span>
-<span id="cb3-20"><a href="basics.html#cb3-20" tabindex="-1"></a>  <span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
-<span id="cb3-21"><a href="basics.html#cb3-21" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">ncol</span>(res.sim<span class="sc">$</span>Y)<span class="sc">-</span><span class="dv">1</span>),res.sim<span class="sc">$</span>Y[j,],<span class="at">las=</span><span class="dv">1</span>,</span>
-<span id="cb3-22"><a href="basics.html#cb3-22" tabindex="-1"></a>         <span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">3</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb3-23"><a href="basics.html#cb3-23" tabindex="-1"></a>         <span class="at">main=</span><span class="fu">bquote</span>(<span class="st">&quot;Resp. of &quot;</span><span class="sc">*</span>y[.(j)]<span class="sc">*</span><span class="st">&quot; to a unit &quot;</span><span class="sc">*</span>eta[.(i)]<span class="sc">*</span><span class="st">&quot; shock&quot;</span>))</span>
-<span id="cb3-24"><a href="basics.html#cb3-24" tabindex="-1"></a>    <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
-<span id="cb3-25"><a href="basics.html#cb3-25" tabindex="-1"></a>  }}</span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="basics.html#cb4-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
+<span id="cb4-2"><a href="basics.html#cb4-2" tabindex="-1"></a><span class="co"># ---- Specify model: ----</span></span>
+<span id="cb4-3"><a href="basics.html#cb4-3" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">2</span>)) <span class="co"># (2,2,2) for (n,n,p)</span></span>
+<span id="cb4-4"><a href="basics.html#cb4-4" tabindex="-1"></a>Phi[,,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">6</span>,<span class="dv">0</span>,.<span class="dv">2</span>,.<span class="dv">5</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb4-5"><a href="basics.html#cb4-5" tabindex="-1"></a>Phi[,,<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span>.<span class="dv">1</span>,.<span class="dv">2</span>,.<span class="dv">1</span>,.<span class="dv">3</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb4-6"><a href="basics.html#cb4-6" tabindex="-1"></a>c <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>)</span>
+<span id="cb4-7"><a href="basics.html#cb4-7" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">5</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="fl">1.5</span>,.<span class="dv">8</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb4-8"><a href="basics.html#cb4-8" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">c =</span> c,<span class="at">Phi =</span> Phi,<span class="at">B =</span> B)</span>
+<span id="cb4-9"><a href="basics.html#cb4-9" tabindex="-1"></a><span class="co"># ---- Define first shock: ----</span></span>
+<span id="cb4-10"><a href="basics.html#cb4-10" tabindex="-1"></a>eta0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>)</span>
+<span id="cb4-11"><a href="basics.html#cb4-11" tabindex="-1"></a>res.sim<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">simul.VARMA</span>(Model,<span class="at">nb.sim=</span><span class="dv">30</span>,<span class="at">eta0=</span>eta0,<span class="at">indic.IRF=</span><span class="dv">1</span>)</span>
+<span id="cb4-12"><a href="basics.html#cb4-12" tabindex="-1"></a><span class="co"># ---- Define second shock: ----</span></span>
+<span id="cb4-13"><a href="basics.html#cb4-13" tabindex="-1"></a>eta0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>)</span>
+<span id="cb4-14"><a href="basics.html#cb4-14" tabindex="-1"></a>res.sim<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">simul.VARMA</span>(Model,<span class="at">nb.sim=</span><span class="dv">30</span>,<span class="at">eta0=</span>eta0,<span class="at">indic.IRF=</span><span class="dv">1</span>)</span>
+<span id="cb4-15"><a href="basics.html#cb4-15" tabindex="-1"></a><span class="co"># ---- Prepare plots: ----</span></span>
+<span id="cb4-16"><a href="basics.html#cb4-16" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">25</span>,.<span class="dv">8</span>)) <span class="co"># define margins</span></span>
+<span id="cb4-17"><a href="basics.html#cb4-17" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)) <span class="co"># 2 rows and 2 columns of plots</span></span>
+<span id="cb4-18"><a href="basics.html#cb4-18" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
+<span id="cb4-19"><a href="basics.html#cb4-19" tabindex="-1"></a>  <span class="cf">if</span>(i <span class="sc">==</span> <span class="dv">1</span>){res.sim <span class="ot">&lt;-</span> res.sim<span class="fl">.1</span>}<span class="cf">else</span>{res.sim <span class="ot">&lt;-</span> res.sim<span class="fl">.2</span>}</span>
+<span id="cb4-20"><a href="basics.html#cb4-20" tabindex="-1"></a>  <span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
+<span id="cb4-21"><a href="basics.html#cb4-21" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">ncol</span>(res.sim<span class="sc">$</span>Y)<span class="sc">-</span><span class="dv">1</span>),res.sim<span class="sc">$</span>Y[j,],<span class="at">las=</span><span class="dv">1</span>,</span>
+<span id="cb4-22"><a href="basics.html#cb4-22" tabindex="-1"></a>         <span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">3</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb4-23"><a href="basics.html#cb4-23" tabindex="-1"></a>         <span class="at">main=</span><span class="fu">bquote</span>(<span class="st">&quot;Resp. of &quot;</span><span class="sc">*</span>y[.(j)]<span class="sc">*</span><span class="st">&quot; to a unit &quot;</span><span class="sc">*</span>eta[.(i)]<span class="sc">*</span><span class="st">&quot; shock&quot;</span>))</span>
+<span id="cb4-24"><a href="basics.html#cb4-24" tabindex="-1"></a>    <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
+<span id="cb4-25"><a href="basics.html#cb4-25" tabindex="-1"></a>  }}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:simVAR2"></span>
 <img src="IdentifStructShocks_files/figure-html/simVAR2-1.png" alt="Impulse response functions (VAR(2) specified above)." width="95%" />
@@ -452,7 +452,7 @@ Figure 1.2: Impulse response functions (VAR(2) specified above).
 </div>
 <p>The same type of output would be obtained by using the function <code>simul.VAR</code> of package <code>IdSS</code>:<a href="#fn1" class="footnote-ref" id="fnref1"><sup>1</sup></a></p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="basics.html#cb4-1" tabindex="-1"></a>res.sim <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c=</span>c,<span class="at">Phi=</span>Phi,<span class="at">B=</span>B,<span class="at">nb.sim=</span><span class="dv">30</span>,<span class="at">indic.IRF=</span><span class="dv">1</span>,<span class="at">u.shock=</span>eta0)</span></code></pre></div>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="basics.html#cb5-1" tabindex="-1"></a>res.sim <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c=</span>c,<span class="at">Phi=</span>Phi,<span class="at">B=</span>B,<span class="at">nb.sim=</span><span class="dv">30</span>,<span class="at">indic.IRF=</span><span class="dv">1</span>,<span class="at">u.shock=</span>eta0)</span></code></pre></div>
 </details>
 </div>
 <div class="example">
@@ -478,33 +478,33 @@ y_{t-1} +  \\
 \end{eqnarray}\]</span></p>
 <p>We can use function <code>simul.VARMA</code> of package <code>IdSS</code> to produce IRFs (using <code>indic.IRF=1</code> in the list of arguments):</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="basics.html#cb5-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
-<span id="cb5-2"><a href="basics.html#cb5-2" tabindex="-1"></a><span class="co"># ---- Specify model: ----</span></span>
-<span id="cb5-3"><a href="basics.html#cb5-3" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">1</span>)) <span class="co"># (2,2,1) for (n,n,p)</span></span>
-<span id="cb5-4"><a href="basics.html#cb5-4" tabindex="-1"></a>Phi[,,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">5</span>,<span class="sc">-</span>.<span class="dv">4</span>,.<span class="dv">3</span>,.<span class="dv">7</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb5-5"><a href="basics.html#cb5-5" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">dim</span>(Phi)[<span class="dv">3</span>]</span>
-<span id="cb5-6"><a href="basics.html#cb5-6" tabindex="-1"></a>Theta <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">1</span>))</span>
-<span id="cb5-7"><a href="basics.html#cb5-7" tabindex="-1"></a>Theta[,,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">4</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="dv">0</span>,<span class="sc">-</span>.<span class="dv">5</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb5-8"><a href="basics.html#cb5-8" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">dim</span>(Theta)[<span class="dv">3</span>]</span>
-<span id="cb5-9"><a href="basics.html#cb5-9" tabindex="-1"></a>c <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">2</span>)</span>
-<span id="cb5-10"><a href="basics.html#cb5-10" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb5-11"><a href="basics.html#cb5-11" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">c =</span> c,<span class="at">Phi =</span> Phi,<span class="at">Theta =</span> Theta,<span class="at">B =</span> B)</span>
-<span id="cb5-12"><a href="basics.html#cb5-12" tabindex="-1"></a><span class="co"># ---- Define first shock: ----</span></span>
-<span id="cb5-13"><a href="basics.html#cb5-13" tabindex="-1"></a>eta0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>)</span>
-<span id="cb5-14"><a href="basics.html#cb5-14" tabindex="-1"></a>res.sim<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">simul.VARMA</span>(Model,<span class="at">nb.sim=</span><span class="dv">30</span>,<span class="at">eta0=</span>eta0,<span class="at">indic.IRF=</span><span class="dv">1</span>)</span>
-<span id="cb5-15"><a href="basics.html#cb5-15" tabindex="-1"></a><span class="co"># ---- Define second shock: ----</span></span>
-<span id="cb5-16"><a href="basics.html#cb5-16" tabindex="-1"></a>eta0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>)</span>
-<span id="cb5-17"><a href="basics.html#cb5-17" tabindex="-1"></a>res.sim<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">simul.VARMA</span>(Model,<span class="at">nb.sim=</span><span class="dv">30</span>,<span class="at">eta0=</span>eta0,<span class="at">indic.IRF=</span><span class="dv">1</span>)</span>
-<span id="cb5-18"><a href="basics.html#cb5-18" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">25</span>,.<span class="dv">8</span>))</span>
-<span id="cb5-19"><a href="basics.html#cb5-19" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>))</span>
-<span id="cb5-20"><a href="basics.html#cb5-20" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
-<span id="cb5-21"><a href="basics.html#cb5-21" tabindex="-1"></a>  <span class="cf">if</span>(i <span class="sc">==</span> <span class="dv">1</span>){res.sim <span class="ot">&lt;-</span> res.sim<span class="fl">.1</span>}<span class="cf">else</span>{res.sim <span class="ot">&lt;-</span> res.sim<span class="fl">.2</span>}</span>
-<span id="cb5-22"><a href="basics.html#cb5-22" tabindex="-1"></a>  <span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
-<span id="cb5-23"><a href="basics.html#cb5-23" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">ncol</span>(res.sim<span class="sc">$</span>Y)<span class="sc">-</span><span class="dv">1</span>),res.sim<span class="sc">$</span>Y[j,],<span class="at">las=</span><span class="dv">1</span>,</span>
-<span id="cb5-24"><a href="basics.html#cb5-24" tabindex="-1"></a>         <span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">3</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb5-25"><a href="basics.html#cb5-25" tabindex="-1"></a>         <span class="at">main=</span><span class="fu">bquote</span>(<span class="st">&quot;Resp. of &quot;</span><span class="sc">*</span>y[.(j)]<span class="sc">*</span><span class="st">&quot; to a unit &quot;</span><span class="sc">*</span>eta[.(i)]<span class="sc">*</span><span class="st">&quot; shock&quot;</span>))</span>
-<span id="cb5-26"><a href="basics.html#cb5-26" tabindex="-1"></a>    <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
-<span id="cb5-27"><a href="basics.html#cb5-27" tabindex="-1"></a>  }}</span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="basics.html#cb6-1" tabindex="-1"></a><span class="fu">library</span>(IdSS)</span>
+<span id="cb6-2"><a href="basics.html#cb6-2" tabindex="-1"></a><span class="co"># ---- Specify model: ----</span></span>
+<span id="cb6-3"><a href="basics.html#cb6-3" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">1</span>)) <span class="co"># (2,2,1) for (n,n,p)</span></span>
+<span id="cb6-4"><a href="basics.html#cb6-4" tabindex="-1"></a>Phi[,,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">5</span>,<span class="sc">-</span>.<span class="dv">4</span>,.<span class="dv">3</span>,.<span class="dv">7</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb6-5"><a href="basics.html#cb6-5" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">dim</span>(Phi)[<span class="dv">3</span>]</span>
+<span id="cb6-6"><a href="basics.html#cb6-6" tabindex="-1"></a>Theta <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">1</span>))</span>
+<span id="cb6-7"><a href="basics.html#cb6-7" tabindex="-1"></a>Theta[,,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">4</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="dv">0</span>,<span class="sc">-</span>.<span class="dv">5</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb6-8"><a href="basics.html#cb6-8" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">dim</span>(Theta)[<span class="dv">3</span>]</span>
+<span id="cb6-9"><a href="basics.html#cb6-9" tabindex="-1"></a>c <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>,<span class="dv">2</span>)</span>
+<span id="cb6-10"><a href="basics.html#cb6-10" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">1</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb6-11"><a href="basics.html#cb6-11" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">c =</span> c,<span class="at">Phi =</span> Phi,<span class="at">Theta =</span> Theta,<span class="at">B =</span> B)</span>
+<span id="cb6-12"><a href="basics.html#cb6-12" tabindex="-1"></a><span class="co"># ---- Define first shock: ----</span></span>
+<span id="cb6-13"><a href="basics.html#cb6-13" tabindex="-1"></a>eta0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">0</span>)</span>
+<span id="cb6-14"><a href="basics.html#cb6-14" tabindex="-1"></a>res.sim<span class="fl">.1</span> <span class="ot">&lt;-</span> <span class="fu">simul.VARMA</span>(Model,<span class="at">nb.sim=</span><span class="dv">30</span>,<span class="at">eta0=</span>eta0,<span class="at">indic.IRF=</span><span class="dv">1</span>)</span>
+<span id="cb6-15"><a href="basics.html#cb6-15" tabindex="-1"></a><span class="co"># ---- Define second shock: ----</span></span>
+<span id="cb6-16"><a href="basics.html#cb6-16" tabindex="-1"></a>eta0 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>)</span>
+<span id="cb6-17"><a href="basics.html#cb6-17" tabindex="-1"></a>res.sim<span class="fl">.2</span> <span class="ot">&lt;-</span> <span class="fu">simul.VARMA</span>(Model,<span class="at">nb.sim=</span><span class="dv">30</span>,<span class="at">eta0=</span>eta0,<span class="at">indic.IRF=</span><span class="dv">1</span>)</span>
+<span id="cb6-18"><a href="basics.html#cb6-18" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">25</span>,.<span class="dv">8</span>))</span>
+<span id="cb6-19"><a href="basics.html#cb6-19" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>))</span>
+<span id="cb6-20"><a href="basics.html#cb6-20" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
+<span id="cb6-21"><a href="basics.html#cb6-21" tabindex="-1"></a>  <span class="cf">if</span>(i <span class="sc">==</span> <span class="dv">1</span>){res.sim <span class="ot">&lt;-</span> res.sim<span class="fl">.1</span>}<span class="cf">else</span>{res.sim <span class="ot">&lt;-</span> res.sim<span class="fl">.2</span>}</span>
+<span id="cb6-22"><a href="basics.html#cb6-22" tabindex="-1"></a>  <span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>){</span>
+<span id="cb6-23"><a href="basics.html#cb6-23" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">ncol</span>(res.sim<span class="sc">$</span>Y)<span class="sc">-</span><span class="dv">1</span>),res.sim<span class="sc">$</span>Y[j,],<span class="at">las=</span><span class="dv">1</span>,</span>
+<span id="cb6-24"><a href="basics.html#cb6-24" tabindex="-1"></a>         <span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">3</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb6-25"><a href="basics.html#cb6-25" tabindex="-1"></a>         <span class="at">main=</span><span class="fu">bquote</span>(<span class="st">&quot;Resp. of &quot;</span><span class="sc">*</span>y[.(j)]<span class="sc">*</span><span class="st">&quot; to a unit &quot;</span><span class="sc">*</span>eta[.(i)]<span class="sc">*</span><span class="st">&quot; shock&quot;</span>))</span>
+<span id="cb6-26"><a href="basics.html#cb6-26" tabindex="-1"></a>    <span class="fu">abline</span>(<span class="at">h=</span><span class="dv">0</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lty=</span><span class="dv">3</span>)</span>
+<span id="cb6-27"><a href="basics.html#cb6-27" tabindex="-1"></a>  }}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:simVAR"></span>
 <img src="IdentifStructShocks_files/figure-html/simVAR-1.png" alt="Impulse response functions (SVARMA(1,1) specified above)." width="95%" />
@@ -595,11 +595,11 @@ where <span class="math inline">\(\psi_{k,i}\)</span> denotes the <span class="m
 <div class="example">
 <p><span id="exm:IRFVARvardec" class="example"><strong>Example 1.4  (Variance decomposition in the context of a VAR(2) defined.) </strong></span>The chunk below computes, for different horizons, the shares of the variances of the two variables that are accounted for by each of the two components of <span class="math inline">\(\eta_t\)</span> in the context of the model proposed in Example <a href="basics.html#exm:IRFVAR">1.2</a>.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="basics.html#cb6-1" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">2</span>)) <span class="co"># (2,2,2) for (n,n,p)</span></span>
-<span id="cb6-2"><a href="basics.html#cb6-2" tabindex="-1"></a>Phi[,,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">6</span>,<span class="dv">0</span>,.<span class="dv">2</span>,.<span class="dv">5</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb6-3"><a href="basics.html#cb6-3" tabindex="-1"></a>Phi[,,<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span>.<span class="dv">1</span>,.<span class="dv">2</span>,.<span class="dv">1</span>,.<span class="dv">3</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb6-4"><a href="basics.html#cb6-4" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">5</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="fl">1.5</span>,.<span class="dv">8</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb6-5"><a href="basics.html#cb6-5" tabindex="-1"></a><span class="fu">make.variance.decompo</span>(Phi,B,<span class="at">maxHorizon=</span><span class="dv">30</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="basics.html#cb7-1" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="cn">NaN</span>,<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">2</span>)) <span class="co"># (2,2,2) for (n,n,p)</span></span>
+<span id="cb7-2"><a href="basics.html#cb7-2" tabindex="-1"></a>Phi[,,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">6</span>,<span class="dv">0</span>,.<span class="dv">2</span>,.<span class="dv">5</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb7-3"><a href="basics.html#cb7-3" tabindex="-1"></a>Phi[,,<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="sc">-</span>.<span class="dv">1</span>,.<span class="dv">2</span>,.<span class="dv">1</span>,.<span class="dv">3</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb7-4"><a href="basics.html#cb7-4" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(.<span class="dv">5</span>,<span class="sc">-</span><span class="dv">1</span>,<span class="fl">1.5</span>,.<span class="dv">8</span>),<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb7-5"><a href="basics.html#cb7-5" tabindex="-1"></a><span class="fu">make.variance.decompo</span>(Phi,B,<span class="at">maxHorizon=</span><span class="dv">30</span>)</span></code></pre></div>
 </details>
 <div class="figure"><span style="display:block;" id="fig:simVAR2vardec"></span>
 <img src="IdentifStructShocks_files/figure-html/simVAR2vardec-1.png" alt="Variance decomposition of a VAR(2) model." width="95%" />
@@ -692,17 +692,17 @@ where <span class="math inline">\(N=n(1+np)+n(n+1)/2\)</span> counts the estimat
 <p><span id="exm:US3varselect" class="example"><strong>Example 1.6  (Three-variable VAR model) </strong></span>The following example illustrates how to estimate and analyze a three-variable VAR model using U.S. quarterly data on annualized GDP-deflator inflation, the output gap, and the federal funds rate. Both rates are in annual percent; the output gap is in percent.</p>
 <p>We begin by using the <code>VARselect</code> function from the <code>vars</code> package to determine the optimal lag length for the VAR specification.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="basics.html#cb7-1" tabindex="-1"></a><span class="fu">library</span>(vars)   <span class="co"># provides &#39;VARselect&#39; function</span></span>
-<span id="cb7-2"><a href="basics.html#cb7-2" tabindex="-1"></a><span class="fu">library</span>(IdSS)   <span class="co"># dataset is included here</span></span>
-<span id="cb7-3"><a href="basics.html#cb7-3" tabindex="-1"></a></span>
-<span id="cb7-4"><a href="basics.html#cb7-4" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1959-04-01&quot;</span></span>
-<span id="cb7-5"><a href="basics.html#cb7-5" tabindex="-1"></a>Last.date  <span class="ot">&lt;-</span> <span class="st">&quot;2015-01-01&quot;</span></span>
-<span id="cb7-6"><a href="basics.html#cb7-6" tabindex="-1"></a></span>
-<span id="cb7-7"><a href="basics.html#cb7-7" tabindex="-1"></a>data <span class="ot">&lt;-</span> US3var</span>
-<span id="cb7-8"><a href="basics.html#cb7-8" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[(data<span class="sc">$</span>Date <span class="sc">&gt;=</span> First.date) <span class="sc">&amp;</span> (data<span class="sc">$</span>Date <span class="sc">&lt;=</span> Last.date), ]</span>
-<span id="cb7-9"><a href="basics.html#cb7-9" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(data[<span class="fu">c</span>(<span class="st">&quot;infl&quot;</span>, <span class="st">&quot;y.gdp.gap&quot;</span>, <span class="st">&quot;r&quot;</span>)])</span>
-<span id="cb7-10"><a href="basics.html#cb7-10" tabindex="-1"></a></span>
-<span id="cb7-11"><a href="basics.html#cb7-11" tabindex="-1"></a><span class="fu">VARselect</span>(Y, <span class="at">lag.max =</span> <span class="dv">12</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="basics.html#cb8-1" tabindex="-1"></a><span class="fu">library</span>(vars)   <span class="co"># provides &#39;VARselect&#39; function</span></span>
+<span id="cb8-2"><a href="basics.html#cb8-2" tabindex="-1"></a><span class="fu">library</span>(IdSS)   <span class="co"># dataset is included here</span></span>
+<span id="cb8-3"><a href="basics.html#cb8-3" tabindex="-1"></a></span>
+<span id="cb8-4"><a href="basics.html#cb8-4" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1959-04-01&quot;</span></span>
+<span id="cb8-5"><a href="basics.html#cb8-5" tabindex="-1"></a>Last.date  <span class="ot">&lt;-</span> <span class="st">&quot;2015-01-01&quot;</span></span>
+<span id="cb8-6"><a href="basics.html#cb8-6" tabindex="-1"></a></span>
+<span id="cb8-7"><a href="basics.html#cb8-7" tabindex="-1"></a>data <span class="ot">&lt;-</span> US3var</span>
+<span id="cb8-8"><a href="basics.html#cb8-8" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[(data<span class="sc">$</span>Date <span class="sc">&gt;=</span> First.date) <span class="sc">&amp;</span> (data<span class="sc">$</span>Date <span class="sc">&lt;=</span> Last.date), ]</span>
+<span id="cb8-9"><a href="basics.html#cb8-9" tabindex="-1"></a>Y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(data[<span class="fu">c</span>(<span class="st">&quot;infl&quot;</span>, <span class="st">&quot;y.gdp.gap&quot;</span>, <span class="st">&quot;r&quot;</span>)])</span>
+<span id="cb8-10"><a href="basics.html#cb8-10" tabindex="-1"></a></span>
+<span id="cb8-11"><a href="basics.html#cb8-11" tabindex="-1"></a><span class="fu">VARselect</span>(Y, <span class="at">lag.max =</span> <span class="dv">12</span>)</span></code></pre></div>
 </details>
 <pre><code>## $selection
 ## AIC(n)  HQ(n)  SC(n) FPE(n) 
@@ -721,17 +721,17 @@ where <span class="math inline">\(N=n(1+np)+n(n+1)/2\)</span> counts the estimat
 ## FPE(n)  0.614989  0.60758  0.643083  0.61339  0.58929  0.61433</code></pre>
 <p>Next, we estimate a pure three-variable VAR. Treating a contemporaneous commodity-price variable as exogenous would require additional identifying moment conditions, so it is not included in this basic illustration.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="basics.html#cb9-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">6</span></span>
-<span id="cb9-2"><a href="basics.html#cb9-2" tabindex="-1"></a>estVAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(Y, <span class="at">p =</span> p) <span class="co"># estimate the VAR model</span></span>
-<span id="cb9-3"><a href="basics.html#cb9-3" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(estVAR)</span>
-<span id="cb9-4"><a href="basics.html#cb9-4" tabindex="-1"></a>eps <span class="ot">&lt;-</span> <span class="fu">residuals</span>(estVAR)</span>
-<span id="cb9-5"><a href="basics.html#cb9-5" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(eps)<span class="sc">/</span><span class="fu">nrow</span>(eps) <span class="co"># conditional Gaussian covariance estimate</span></span>
-<span id="cb9-6"><a href="basics.html#cb9-6" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega)) <span class="co"># Cholesky decomposition of Omega (lower triangular)</span></span></code></pre></div>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="basics.html#cb10-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">6</span></span>
+<span id="cb10-2"><a href="basics.html#cb10-2" tabindex="-1"></a>estVAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(Y, <span class="at">p =</span> p) <span class="co"># estimate the VAR model</span></span>
+<span id="cb10-3"><a href="basics.html#cb10-3" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(estVAR)</span>
+<span id="cb10-4"><a href="basics.html#cb10-4" tabindex="-1"></a>eps <span class="ot">&lt;-</span> <span class="fu">residuals</span>(estVAR)</span>
+<span id="cb10-5"><a href="basics.html#cb10-5" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(eps)<span class="sc">/</span><span class="fu">nrow</span>(eps) <span class="co"># conditional Gaussian covariance estimate</span></span>
+<span id="cb10-6"><a href="basics.html#cb10-6" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega)) <span class="co"># Cholesky decomposition of Omega (lower triangular)</span></span></code></pre></div>
 </details>
 <p>We can now verify whether the estimated VAR is stationary:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="basics.html#cb10-1" tabindex="-1"></a>PHI <span class="ot">&lt;-</span> <span class="fu">make.PHI</span>(Phi) <span class="co"># autoregressive matrix in companion form</span></span>
-<span id="cb10-2"><a href="basics.html#cb10-2" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">Mod</span>(<span class="fu">eigen</span>(PHI)<span class="sc">$</span>values)) <span class="co"># eigenvalues must be &lt; 1 for stationarity</span></span></code></pre></div>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="basics.html#cb11-1" tabindex="-1"></a>PHI <span class="ot">&lt;-</span> <span class="fu">make.PHI</span>(Phi) <span class="co"># autoregressive matrix in companion form</span></span>
+<span id="cb11-2"><a href="basics.html#cb11-2" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">Mod</span>(<span class="fu">eigen</span>(PHI)<span class="sc">$</span>values)) <span class="co"># eigenvalues must be &lt; 1 for stationarity</span></span></code></pre></div>
 </details>
 <pre><code>##  [1] 0.96137 0.96137 0.92073 0.85441 0.85441 0.77938 0.77938
 ##  [8] 0.75408 0.75408 0.74869 0.74869 0.74154 0.74154 0.67973
@@ -739,25 +739,25 @@ where <span class="math inline">\(N=n(1+np)+n(n+1)/2\)</span> counts the estimat
 <p>The estimated companion eigenvalues must have moduli below one for this fitted model to be stable. This numerical check does not establish stationarity of the observed economy.</p>
 <p>We then compute and display the impulse response functions (IRFs) using the Cholesky identification approach (see Section <a href="identifStruct.html#Cholesky">2.3</a>), where the impact matrix <span class="math inline">\(B\)</span> comes from the Cholesky factorization of <span class="math inline">\(\Omega = \mathbb{V}ar(\varepsilon_t)\)</span>.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="basics.html#cb12-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">dim</span>(Y)[<span class="dv">2</span>] <span class="co"># number of endogenous variables</span></span>
-<span id="cb12-2"><a href="basics.html#cb12-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(n, n))</span>
-<span id="cb12-3"><a href="basics.html#cb12-3" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt =</span> <span class="fu">c</span>(.<span class="dv">3</span>, .<span class="dv">95</span>, .<span class="dv">2</span>, .<span class="dv">8</span>))</span>
-<span id="cb12-4"><a href="basics.html#cb12-4" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">c =</span> c, <span class="at">Phi =</span> Phi, <span class="at">B =</span> B)</span>
-<span id="cb12-5"><a href="basics.html#cb12-5" tabindex="-1"></a>names.var <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Inflation&quot;</span>, <span class="st">&quot;Output gap&quot;</span>, <span class="st">&quot;Interest rate&quot;</span>)</span>
-<span id="cb12-6"><a href="basics.html#cb12-6" tabindex="-1"></a></span>
-<span id="cb12-7"><a href="basics.html#cb12-7" tabindex="-1"></a><span class="cf">for</span> (variable <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
-<span id="cb12-8"><a href="basics.html#cb12-8" tabindex="-1"></a>  <span class="cf">for</span> (shock <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
-<span id="cb12-9"><a href="basics.html#cb12-9" tabindex="-1"></a>    eta0 <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, n)</span>
-<span id="cb12-10"><a href="basics.html#cb12-10" tabindex="-1"></a>    eta0[shock] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb12-11"><a href="basics.html#cb12-11" tabindex="-1"></a>    res.sim <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c =</span> <span class="cn">NaN</span>, Phi, B, <span class="at">nb.sim =</span> <span class="dv">30</span>, <span class="at">indic.IRF =</span> <span class="dv">1</span>,</span>
-<span id="cb12-12"><a href="basics.html#cb12-12" tabindex="-1"></a>                         <span class="at">u.shock =</span> eta0)</span>
-<span id="cb12-13"><a href="basics.html#cb12-13" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">nrow</span>(res.sim)<span class="sc">-</span><span class="dv">1</span>),res.sim[, variable], <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">las =</span> <span class="dv">1</span>,</span>
-<span id="cb12-14"><a href="basics.html#cb12-14" tabindex="-1"></a>         <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="fu">ifelse</span>(shock<span class="sc">==</span><span class="dv">1</span>,</span>
-<span id="cb12-15"><a href="basics.html#cb12-15" tabindex="-1"></a>                                  <span class="fu">paste</span>(<span class="st">&quot;Resp. of &quot;</span>,</span>
-<span id="cb12-16"><a href="basics.html#cb12-16" tabindex="-1"></a>                                              names.var[variable],<span class="st">&quot;...&quot;</span>,<span class="at">sep=</span><span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>),</span>
-<span id="cb12-17"><a href="basics.html#cb12-17" tabindex="-1"></a>         <span class="at">main =</span> <span class="cf">if</span> (variable<span class="sc">==</span><span class="dv">1</span>) <span class="fu">bquote</span>(<span class="st">&quot;... to shock &quot;</span><span class="sc">*</span>eta[.(shock)]) <span class="cf">else</span> <span class="st">&quot;&quot;</span></span>
-<span id="cb12-18"><a href="basics.html#cb12-18" tabindex="-1"></a>         )}</span>
-<span id="cb12-19"><a href="basics.html#cb12-19" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="basics.html#cb13-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">dim</span>(Y)[<span class="dv">2</span>] <span class="co"># number of endogenous variables</span></span>
+<span id="cb13-2"><a href="basics.html#cb13-2" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(n, n))</span>
+<span id="cb13-3"><a href="basics.html#cb13-3" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt =</span> <span class="fu">c</span>(.<span class="dv">3</span>, .<span class="dv">95</span>, .<span class="dv">2</span>, .<span class="dv">8</span>))</span>
+<span id="cb13-4"><a href="basics.html#cb13-4" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">c =</span> c, <span class="at">Phi =</span> Phi, <span class="at">B =</span> B)</span>
+<span id="cb13-5"><a href="basics.html#cb13-5" tabindex="-1"></a>names.var <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;Inflation&quot;</span>, <span class="st">&quot;Output gap&quot;</span>, <span class="st">&quot;Interest rate&quot;</span>)</span>
+<span id="cb13-6"><a href="basics.html#cb13-6" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="basics.html#cb13-7" tabindex="-1"></a><span class="cf">for</span> (variable <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
+<span id="cb13-8"><a href="basics.html#cb13-8" tabindex="-1"></a>  <span class="cf">for</span> (shock <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
+<span id="cb13-9"><a href="basics.html#cb13-9" tabindex="-1"></a>    eta0 <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, n)</span>
+<span id="cb13-10"><a href="basics.html#cb13-10" tabindex="-1"></a>    eta0[shock] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb13-11"><a href="basics.html#cb13-11" tabindex="-1"></a>    res.sim <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c =</span> <span class="cn">NaN</span>, Phi, B, <span class="at">nb.sim =</span> <span class="dv">30</span>, <span class="at">indic.IRF =</span> <span class="dv">1</span>,</span>
+<span id="cb13-12"><a href="basics.html#cb13-12" tabindex="-1"></a>                         <span class="at">u.shock =</span> eta0)</span>
+<span id="cb13-13"><a href="basics.html#cb13-13" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">nrow</span>(res.sim)<span class="sc">-</span><span class="dv">1</span>),res.sim[, variable], <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">las =</span> <span class="dv">1</span>,</span>
+<span id="cb13-14"><a href="basics.html#cb13-14" tabindex="-1"></a>         <span class="at">xlab =</span> <span class="st">&quot;&quot;</span>, <span class="at">ylab =</span> <span class="fu">ifelse</span>(shock<span class="sc">==</span><span class="dv">1</span>,</span>
+<span id="cb13-15"><a href="basics.html#cb13-15" tabindex="-1"></a>                                  <span class="fu">paste</span>(<span class="st">&quot;Resp. of &quot;</span>,</span>
+<span id="cb13-16"><a href="basics.html#cb13-16" tabindex="-1"></a>                                              names.var[variable],<span class="st">&quot;...&quot;</span>,<span class="at">sep=</span><span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>),</span>
+<span id="cb13-17"><a href="basics.html#cb13-17" tabindex="-1"></a>         <span class="at">main =</span> <span class="cf">if</span> (variable<span class="sc">==</span><span class="dv">1</span>) <span class="fu">bquote</span>(<span class="st">&quot;... to shock &quot;</span><span class="sc">*</span>eta[.(shock)]) <span class="cf">else</span> <span class="st">&quot;&quot;</span></span>
+<span id="cb13-18"><a href="basics.html#cb13-18" tabindex="-1"></a>         )}</span>
+<span id="cb13-19"><a href="basics.html#cb13-19" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:US3varIRFs1"></span>
 <img src="IdentifStructShocks_files/figure-html/US3varIRFs1-1.png" alt="Impulse response functions for a 3-variable VAR model estimated on U.S. quarterly data." width="95%" />
@@ -767,9 +767,9 @@ Figure 1.5: Impulse response functions for a 3-variable VAR model estimated on U
 </div>
 <p>Finally, we compute the variance decomposition associated with the same model.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="basics.html#cb13-1" tabindex="-1"></a><span class="fu">make.variance.decompo</span>(Phi, B, <span class="at">maxHorizon =</span> <span class="dv">50</span>,</span>
-<span id="cb13-2"><a href="basics.html#cb13-2" tabindex="-1"></a>                      <span class="at">names.var =</span> <span class="fu">c</span>(<span class="st">&quot;Inflation&quot;</span>, <span class="st">&quot;Real activity&quot;</span>,</span>
-<span id="cb13-3"><a href="basics.html#cb13-3" tabindex="-1"></a>                                    <span class="st">&quot;Short-term rate&quot;</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="basics.html#cb14-1" tabindex="-1"></a><span class="fu">make.variance.decompo</span>(Phi, B, <span class="at">maxHorizon =</span> <span class="dv">50</span>,</span>
+<span id="cb14-2"><a href="basics.html#cb14-2" tabindex="-1"></a>                      <span class="at">names.var =</span> <span class="fu">c</span>(<span class="st">&quot;Inflation&quot;</span>, <span class="st">&quot;Real activity&quot;</span>,</span>
+<span id="cb14-3"><a href="basics.html#cb14-3" tabindex="-1"></a>                                    <span class="st">&quot;Short-term rate&quot;</span>))</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:US3varVARdecomp"></span>
 <img src="IdentifStructShocks_files/figure-html/US3varVARdecomp-1.png" alt="Variance decomposition for a 3-variable VAR model estimated on U.S. quarterly data." width="95%" />
@@ -845,17 +845,17 @@ For non-Gaussian i.i.d. innovations, fourth cumulants change this covariance, an
 <div class="example">
 <p><span id="exm:BivariateVARCHE" class="example"><strong>Example 1.7  (Bivariate model for Switzerland) </strong></span>In this example, we consider a bivariate model capturing the joint dynamics of Swiss inflation and GDP growth rates.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="basics.html#cb14-1" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1980-01-01&quot;</span></span>
-<span id="cb14-2"><a href="basics.html#cb14-2" tabindex="-1"></a>Last.date  <span class="ot">&lt;-</span> <span class="st">&quot;2025-01-01&quot;</span></span>
-<span id="cb14-3"><a href="basics.html#cb14-3" tabindex="-1"></a>data <span class="ot">&lt;-</span> international[,<span class="fu">c</span>(<span class="st">&quot;date&quot;</span>,<span class="st">&quot;CPI_CHE&quot;</span>,<span class="st">&quot;GDP_CHE&quot;</span>)]</span>
-<span id="cb14-4"><a href="basics.html#cb14-4" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[(data<span class="sc">$</span>date <span class="sc">&gt;=</span> First.date) <span class="sc">&amp;</span> (data<span class="sc">$</span>date <span class="sc">&lt;=</span> Last.date), ]</span>
-<span id="cb14-5"><a href="basics.html#cb14-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[<span class="fu">complete.cases</span>(data),]</span>
-<span id="cb14-6"><a href="basics.html#cb14-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> data[,<span class="fu">c</span>(<span class="st">&quot;CPI_CHE&quot;</span>,<span class="st">&quot;GDP_CHE&quot;</span>)]</span>
-<span id="cb14-7"><a href="basics.html#cb14-7" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>));<span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">15</span>,.<span class="dv">95</span>))</span>
-<span id="cb14-8"><a href="basics.html#cb14-8" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>CPI_CHE,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">las=</span><span class="dv">1</span>,<span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">7</span>,<span class="dv">11</span>),</span>
-<span id="cb14-9"><a href="basics.html#cb14-9" tabindex="-1"></a>     <span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>)</span>
-<span id="cb14-10"><a href="basics.html#cb14-10" tabindex="-1"></a><span class="fu">grid</span>()</span>
-<span id="cb14-11"><a href="basics.html#cb14-11" tabindex="-1"></a><span class="fu">lines</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>GDP_CHE,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="basics.html#cb15-1" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1980-01-01&quot;</span></span>
+<span id="cb15-2"><a href="basics.html#cb15-2" tabindex="-1"></a>Last.date  <span class="ot">&lt;-</span> <span class="st">&quot;2025-01-01&quot;</span></span>
+<span id="cb15-3"><a href="basics.html#cb15-3" tabindex="-1"></a>data <span class="ot">&lt;-</span> international[,<span class="fu">c</span>(<span class="st">&quot;date&quot;</span>,<span class="st">&quot;CPI_CHE&quot;</span>,<span class="st">&quot;GDP_CHE&quot;</span>)]</span>
+<span id="cb15-4"><a href="basics.html#cb15-4" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[(data<span class="sc">$</span>date <span class="sc">&gt;=</span> First.date) <span class="sc">&amp;</span> (data<span class="sc">$</span>date <span class="sc">&lt;=</span> Last.date), ]</span>
+<span id="cb15-5"><a href="basics.html#cb15-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[<span class="fu">complete.cases</span>(data),]</span>
+<span id="cb15-6"><a href="basics.html#cb15-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> data[,<span class="fu">c</span>(<span class="st">&quot;CPI_CHE&quot;</span>,<span class="st">&quot;GDP_CHE&quot;</span>)]</span>
+<span id="cb15-7"><a href="basics.html#cb15-7" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>));<span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">1</span>,.<span class="dv">95</span>,.<span class="dv">15</span>,.<span class="dv">95</span>))</span>
+<span id="cb15-8"><a href="basics.html#cb15-8" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>CPI_CHE,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">las=</span><span class="dv">1</span>,<span class="at">ylim=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">7</span>,<span class="dv">11</span>),</span>
+<span id="cb15-9"><a href="basics.html#cb15-9" tabindex="-1"></a>     <span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>)</span>
+<span id="cb15-10"><a href="basics.html#cb15-10" tabindex="-1"></a><span class="fu">grid</span>()</span>
+<span id="cb15-11"><a href="basics.html#cb15-11" tabindex="-1"></a><span class="fu">lines</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>GDP_CHE,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:US2varCHE"></span>
 <img src="IdentifStructShocks_files/figure-html/US2varCHE-1.png" alt="Swiss annual CPI inflation (black) and quarterly real-GDP growth (grey), in arithmetic percent. The two series use different growth horizons." width="95%" />
@@ -864,33 +864,33 @@ Figure 1.7: Swiss annual CPI inflation (black) and quarterly real-GDP growth (gr
 </p>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="basics.html#cb15-1" tabindex="-1"></a><span class="fu">library</span>(tseries)</span></code></pre></div>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="basics.html#cb16-1" tabindex="-1"></a><span class="fu">library</span>(tseries)</span></code></pre></div>
 </details>
 <pre><code>## Registered S3 method overwritten by &#39;quantmod&#39;:
 ##   method            from
 ##   as.zoo.data.frame zoo</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="basics.html#cb17-1" tabindex="-1"></a>test.adf.Y1  <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(Y[,<span class="dv">1</span>],<span class="at">k=</span><span class="dv">16</span>)<span class="sc">$</span>p.value</span>
-<span id="cb17-2"><a href="basics.html#cb17-2" tabindex="-1"></a>test.adf.Y2  <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(Y[,<span class="dv">2</span>],<span class="at">k=</span><span class="dv">16</span>)<span class="sc">$</span>p.value</span>
-<span id="cb17-3"><a href="basics.html#cb17-3" tabindex="-1"></a>test.pp.Y1   <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(Y[,<span class="dv">1</span>])<span class="sc">$</span>p.value</span>
-<span id="cb17-4"><a href="basics.html#cb17-4" tabindex="-1"></a>test.pp.Y2   <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(Y[,<span class="dv">2</span>])<span class="sc">$</span>p.value</span></code></pre></div>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="basics.html#cb18-1" tabindex="-1"></a>test.adf.Y1  <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(Y[,<span class="dv">1</span>],<span class="at">k=</span><span class="dv">16</span>)<span class="sc">$</span>p.value</span>
+<span id="cb18-2"><a href="basics.html#cb18-2" tabindex="-1"></a>test.adf.Y2  <span class="ot">&lt;-</span> <span class="fu">adf.test</span>(Y[,<span class="dv">2</span>],<span class="at">k=</span><span class="dv">16</span>)<span class="sc">$</span>p.value</span>
+<span id="cb18-3"><a href="basics.html#cb18-3" tabindex="-1"></a>test.pp.Y1   <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(Y[,<span class="dv">1</span>])<span class="sc">$</span>p.value</span>
+<span id="cb18-4"><a href="basics.html#cb18-4" tabindex="-1"></a>test.pp.Y2   <span class="ot">&lt;-</span> <span class="fu">pp.test</span>(Y[,<span class="dv">2</span>])<span class="sc">$</span>p.value</span></code></pre></div>
 </details>
 <pre><code>## Warning in pp.test(Y[, 2]): p-value smaller than printed p-value</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="basics.html#cb19-1" tabindex="-1"></a>test.kpss.Y1 <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(Y[,<span class="dv">1</span>])<span class="sc">$</span>p.value</span></code></pre></div>
+<div class="sourceCode" id="cb20"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb20-1"><a href="basics.html#cb20-1" tabindex="-1"></a>test.kpss.Y1 <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(Y[,<span class="dv">1</span>])<span class="sc">$</span>p.value</span></code></pre></div>
 </details>
 <pre><code>## Warning in kpss.test(Y[, 1]): p-value smaller than printed
 ## p-value</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb21"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb21-1"><a href="basics.html#cb21-1" tabindex="-1"></a>test.kpss.Y2 <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(Y[,<span class="dv">2</span>])<span class="sc">$</span>p.value</span></code></pre></div>
+<div class="sourceCode" id="cb22"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb22-1"><a href="basics.html#cb22-1" tabindex="-1"></a>test.kpss.Y2 <span class="ot">&lt;-</span> <span class="fu">kpss.test</span>(Y[,<span class="dv">2</span>])<span class="sc">$</span>p.value</span></code></pre></div>
 </details>
 <pre><code>## Warning in kpss.test(Y[, 2]): p-value greater than printed
 ## p-value</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="basics.html#cb23-1" tabindex="-1"></a>test.adf  <span class="ot">&lt;-</span> <span class="fu">c</span>(test.adf.Y1,test.adf.Y2)</span>
-<span id="cb23-2"><a href="basics.html#cb23-2" tabindex="-1"></a>test.pp   <span class="ot">&lt;-</span> <span class="fu">c</span>(test.pp.Y1,test.pp.Y2)</span>
-<span id="cb23-3"><a href="basics.html#cb23-3" tabindex="-1"></a>test.kpss <span class="ot">&lt;-</span> <span class="fu">c</span>(test.kpss.Y1,test.kpss.Y2)</span>
-<span id="cb23-4"><a href="basics.html#cb23-4" tabindex="-1"></a><span class="fu">rbind</span>(test.adf,test.pp,test.kpss)</span></code></pre></div>
+<div class="sourceCode" id="cb24"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb24-1"><a href="basics.html#cb24-1" tabindex="-1"></a>test.adf  <span class="ot">&lt;-</span> <span class="fu">c</span>(test.adf.Y1,test.adf.Y2)</span>
+<span id="cb24-2"><a href="basics.html#cb24-2" tabindex="-1"></a>test.pp   <span class="ot">&lt;-</span> <span class="fu">c</span>(test.pp.Y1,test.pp.Y2)</span>
+<span id="cb24-3"><a href="basics.html#cb24-3" tabindex="-1"></a>test.kpss <span class="ot">&lt;-</span> <span class="fu">c</span>(test.kpss.Y1,test.kpss.Y2)</span>
+<span id="cb24-4"><a href="basics.html#cb24-4" tabindex="-1"></a><span class="fu">rbind</span>(test.adf,test.pp,test.kpss)</span></code></pre></div>
 </details>
 <pre><code>##               [,1]     [,2]
 ## test.adf  0.263390 0.039105
@@ -898,12 +898,12 @@ Figure 1.7: Swiss annual CPI inflation (black) and quarterly real-GDP growth (gr
 ## test.kpss 0.010000 0.100000</code></pre>
 <p>Estimate the model parameters for a given lag choice:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="basics.html#cb25-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">2</span></span>
-<span id="cb25-2"><a href="basics.html#cb25-2" tabindex="-1"></a>estVAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(Y, <span class="at">p =</span> p) <span class="co"># estimate the VAR model</span></span></code></pre></div>
+<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="basics.html#cb26-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">2</span></span>
+<span id="cb26-2"><a href="basics.html#cb26-2" tabindex="-1"></a>estVAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(Y, <span class="at">p =</span> p) <span class="co"># estimate the VAR model</span></span></code></pre></div>
 </details>
 <p>Check for residual autocorrelation (Portmanteau test) using the Portmanteau test or the one developed by <span class="citation">Breusch (<a href="#ref-Breusch_1978">1978</a>)</span> and <span class="citation">Godfrey (<a href="#ref-Godfrey_1978">1978</a>)</span> (a high p-value fails to reject the tested serial-correlation restrictions; it does not prove serial independence):</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb26"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb26-1"><a href="basics.html#cb26-1" tabindex="-1"></a><span class="fu">serial.test</span>(estVAR, <span class="at">lags.pt =</span> <span class="dv">20</span>, <span class="at">type =</span> <span class="st">&quot;PT.asymptotic&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb27"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb27-1"><a href="basics.html#cb27-1" tabindex="-1"></a><span class="fu">serial.test</span>(estVAR, <span class="at">lags.pt =</span> <span class="dv">20</span>, <span class="at">type =</span> <span class="st">&quot;PT.asymptotic&quot;</span>)</span></code></pre></div>
 </details>
 <pre><code>## 
 ##  Portmanteau Test (asymptotic)
@@ -911,7 +911,7 @@ Figure 1.7: Swiss annual CPI inflation (black) and quarterly real-GDP growth (gr
 ## data:  Residuals of VAR object estVAR
 ## Chi-squared = 63, df = 72, p-value = 0.77</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb28"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb28-1"><a href="basics.html#cb28-1" tabindex="-1"></a><span class="fu">serial.test</span>(estVAR, <span class="at">lags.bg =</span> <span class="dv">4</span>, <span class="at">type =</span> <span class="st">&quot;BG&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb29"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb29-1"><a href="basics.html#cb29-1" tabindex="-1"></a><span class="fu">serial.test</span>(estVAR, <span class="at">lags.bg =</span> <span class="dv">4</span>, <span class="at">type =</span> <span class="st">&quot;BG&quot;</span>)</span></code></pre></div>
 </details>
 <pre><code>## 
 ##  Breusch-Godfrey LM test
@@ -920,7 +920,7 @@ Figure 1.7: Swiss annual CPI inflation (black) and quarterly real-GDP growth (gr
 ## Chi-squared = 30.9, df = 16, p-value = 0.014</code></pre>
 <p>Let us now test for heteroskedasticity that would take place in the form of ARCH (see <span class="citation">Engle (<a href="#ref-Engle_1982">1982</a>)</span>). For that, we can use the <code>arch.test</code> function (a high p-value fails to reject the tested ARCH restrictions):</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb30"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb30-1"><a href="basics.html#cb30-1" tabindex="-1"></a><span class="fu">arch.test</span>(estVAR, <span class="at">lags.multi =</span> <span class="dv">12</span>, <span class="at">multivariate.only =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb31"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb31-1"><a href="basics.html#cb31-1" tabindex="-1"></a><span class="fu">arch.test</span>(estVAR, <span class="at">lags.multi =</span> <span class="dv">12</span>, <span class="at">multivariate.only =</span> <span class="cn">TRUE</span>)</span></code></pre></div>
 </details>
 <pre><code>## 
 ##  ARCH (multivariate)
@@ -929,7 +929,7 @@ Figure 1.7: Swiss annual CPI inflation (black) and quarterly real-GDP growth (gr
 ## Chi-squared = 129, df = 108, p-value = 0.086</code></pre>
 <p>Normality test can be performed using function <code>normality.test</code> (a high p-value fails to reject the tested normality restrictions; it does not establish Gaussianity):</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb32"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb32-1"><a href="basics.html#cb32-1" tabindex="-1"></a><span class="fu">normality.test</span>(estVAR)</span></code></pre></div>
+<div class="sourceCode" id="cb33"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb33-1"><a href="basics.html#cb33-1" tabindex="-1"></a><span class="fu">normality.test</span>(estVAR)</span></code></pre></div>
 </details>
 <pre><code>## $JB
 ## 
@@ -986,20 +986,20 @@ y^{(2)}_{t-1}
 A regular Gaussian LR test is possible when both models maximize the joint system likelihood on the same sample. The example below instead uses a system Wald test, because equation-by-equation restricted OLS need not maximize that joint likelihood when regressors differ across equations. The same logic extends straightforwardly to a VAR(<span class="math inline">\(p\)</span>) model by imposing <span class="math inline">\(\Phi^{(2,1)}_i = 0\)</span> for all <span class="math inline">\(i = 1,\dots,p\)</span>.</p>
 <p>Consider a model of the joint dynamics of US and Korean GDP growth and inflation rates. Figure <a href="basics.html#fig:VARdataUSAKOR">1.8</a> shows the data used in the estimation.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb34"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb34-1"><a href="basics.html#cb34-1" tabindex="-1"></a><span class="fu">library</span>(IdSS) <span class="co"># this package contains the data</span></span>
-<span id="cb34-2"><a href="basics.html#cb34-2" tabindex="-1"></a><span class="fu">library</span>(vars) <span class="co"># this package contains standard VAR estimation tools</span></span>
-<span id="cb34-3"><a href="basics.html#cb34-3" tabindex="-1"></a>names.var <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;GDP_USA&quot;</span>,<span class="st">&quot;CPI_USA&quot;</span>,<span class="st">&quot;GDP_KOR&quot;</span>,<span class="st">&quot;CPI_KOR&quot;</span>)</span>
-<span id="cb34-4"><a href="basics.html#cb34-4" tabindex="-1"></a>data <span class="ot">&lt;-</span> international[,<span class="fu">c</span>(<span class="st">&quot;date&quot;</span>,names.var)]</span>
-<span id="cb34-5"><a href="basics.html#cb34-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[<span class="fu">complete.cases</span>(data),]</span>
-<span id="cb34-6"><a href="basics.html#cb34-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> data[,<span class="fu">c</span>(<span class="st">&quot;GDP_USA&quot;</span>,<span class="st">&quot;CPI_USA&quot;</span>,<span class="st">&quot;GDP_KOR&quot;</span>,<span class="st">&quot;CPI_KOR&quot;</span>)]</span>
-<span id="cb34-7"><a href="basics.html#cb34-7" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
-<span id="cb34-8"><a href="basics.html#cb34-8" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">15</span>,.<span class="dv">8</span>))</span>
-<span id="cb34-9"><a href="basics.html#cb34-9" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>GDP_KOR,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">las=</span><span class="dv">1</span>,</span>
-<span id="cb34-10"><a href="basics.html#cb34-10" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;GDP growth rate (q-o-q)&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>);<span class="fu">grid</span>()</span>
-<span id="cb34-11"><a href="basics.html#cb34-11" tabindex="-1"></a><span class="fu">lines</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>GDP_USA,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
-<span id="cb34-12"><a href="basics.html#cb34-12" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>CPI_KOR,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">las=</span><span class="dv">1</span>,</span>
-<span id="cb34-13"><a href="basics.html#cb34-13" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;Inflation (y-o-y)&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>);<span class="fu">grid</span>()</span>
-<span id="cb34-14"><a href="basics.html#cb34-14" tabindex="-1"></a><span class="fu">lines</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>CPI_USA,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">las=</span><span class="dv">1</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="basics.html#cb35-1" tabindex="-1"></a><span class="fu">library</span>(IdSS) <span class="co"># this package contains the data</span></span>
+<span id="cb35-2"><a href="basics.html#cb35-2" tabindex="-1"></a><span class="fu">library</span>(vars) <span class="co"># this package contains standard VAR estimation tools</span></span>
+<span id="cb35-3"><a href="basics.html#cb35-3" tabindex="-1"></a>names.var <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">&quot;GDP_USA&quot;</span>,<span class="st">&quot;CPI_USA&quot;</span>,<span class="st">&quot;GDP_KOR&quot;</span>,<span class="st">&quot;CPI_KOR&quot;</span>)</span>
+<span id="cb35-4"><a href="basics.html#cb35-4" tabindex="-1"></a>data <span class="ot">&lt;-</span> international[,<span class="fu">c</span>(<span class="st">&quot;date&quot;</span>,names.var)]</span>
+<span id="cb35-5"><a href="basics.html#cb35-5" tabindex="-1"></a>data <span class="ot">&lt;-</span> data[<span class="fu">complete.cases</span>(data),]</span>
+<span id="cb35-6"><a href="basics.html#cb35-6" tabindex="-1"></a>Y <span class="ot">&lt;-</span> data[,<span class="fu">c</span>(<span class="st">&quot;GDP_USA&quot;</span>,<span class="st">&quot;CPI_USA&quot;</span>,<span class="st">&quot;GDP_KOR&quot;</span>,<span class="st">&quot;CPI_KOR&quot;</span>)]</span>
+<span id="cb35-7"><a href="basics.html#cb35-7" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">2</span>))</span>
+<span id="cb35-8"><a href="basics.html#cb35-8" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt=</span><span class="fu">c</span>(.<span class="dv">15</span>,.<span class="dv">95</span>,.<span class="dv">15</span>,.<span class="dv">8</span>))</span>
+<span id="cb35-9"><a href="basics.html#cb35-9" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>GDP_KOR,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">las=</span><span class="dv">1</span>,</span>
+<span id="cb35-10"><a href="basics.html#cb35-10" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;GDP growth rate (q-o-q)&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>);<span class="fu">grid</span>()</span>
+<span id="cb35-11"><a href="basics.html#cb35-11" tabindex="-1"></a><span class="fu">lines</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>GDP_USA,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">las=</span><span class="dv">1</span>)</span>
+<span id="cb35-12"><a href="basics.html#cb35-12" tabindex="-1"></a><span class="fu">plot</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>CPI_KOR,<span class="at">type=</span><span class="st">&quot;l&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">las=</span><span class="dv">1</span>,</span>
+<span id="cb35-13"><a href="basics.html#cb35-13" tabindex="-1"></a>     <span class="at">main=</span><span class="st">&quot;Inflation (y-o-y)&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>);<span class="fu">grid</span>()</span>
+<span id="cb35-14"><a href="basics.html#cb35-14" tabindex="-1"></a><span class="fu">lines</span>(data<span class="sc">$</span>date,data<span class="sc">$</span>CPI_USA,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>,<span class="at">lwd=</span><span class="dv">2</span>,<span class="at">las=</span><span class="dv">1</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:VARdataUSAKOR"></span>
 <img src="IdentifStructShocks_files/figure-html/VARdataUSAKOR-1.png" alt="Quarterly real-GDP growth and annual CPI inflation for the US and Korea, in arithmetic percent. Black: Korea; grey: US. GDP-growth fields are quarter-on-quarter changes; CPI-inflation fields are changes from a year earlier." width="95%" />
@@ -1009,68 +1009,68 @@ Figure 1.8: Quarterly real-GDP growth and annual CPI inflation for the US and Ko
 </div>
 <p>Let us first estimate an unrestricted VAR(<span class="math inline">\(p\)</span>) model using these data.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb35"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb35-1"><a href="basics.html#cb35-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">4</span></span>
-<span id="cb35-2"><a href="basics.html#cb35-2" tabindex="-1"></a>estVAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(Y, <span class="at">p =</span> p) <span class="co"># estimate the VAR model</span></span>
-<span id="cb35-3"><a href="basics.html#cb35-3" tabindex="-1"></a>L0 <span class="ot">&lt;-</span> <span class="fu">logLik</span>(estVAR)</span></code></pre></div>
+<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="basics.html#cb36-1" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="dv">4</span></span>
+<span id="cb36-2"><a href="basics.html#cb36-2" tabindex="-1"></a>estVAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(Y, <span class="at">p =</span> p) <span class="co"># estimate the VAR model</span></span>
+<span id="cb36-3"><a href="basics.html#cb36-3" tabindex="-1"></a>L0 <span class="ot">&lt;-</span> <span class="fu">logLik</span>(estVAR)</span></code></pre></div>
 </details>
 <p>Impose that Korean lags do not enter either US equation. The US block is ordered first, so the zero block here is <span class="math inline">\(\Phi_i^{(1,2)}=0\)</span>.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb36"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb36-1"><a href="basics.html#cb36-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">ncol</span>(Y)</span>
-<span id="cb36-2"><a href="basics.html#cb36-2" tabindex="-1"></a>restrictions <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">1</span>,n,<span class="dv">1</span><span class="sc">+</span>p<span class="sc">*</span>n)</span>
-<span id="cb36-3"><a href="basics.html#cb36-3" tabindex="-1"></a><span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>p) restrictions[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,(<span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>)<span class="sc">+</span>n<span class="sc">*</span>(j<span class="dv">-1</span>)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
-<span id="cb36-4"><a href="basics.html#cb36-4" tabindex="-1"></a>estVARrestr <span class="ot">&lt;-</span> vars<span class="sc">::</span><span class="fu">restrict</span>(estVAR,<span class="at">method=</span><span class="st">&quot;man&quot;</span>,<span class="at">resmat=</span>restrictions)</span></code></pre></div>
+<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="basics.html#cb37-1" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">ncol</span>(Y)</span>
+<span id="cb37-2"><a href="basics.html#cb37-2" tabindex="-1"></a>restrictions <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">1</span>,n,<span class="dv">1</span><span class="sc">+</span>p<span class="sc">*</span>n)</span>
+<span id="cb37-3"><a href="basics.html#cb37-3" tabindex="-1"></a><span class="cf">for</span>(j <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>p) restrictions[<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,(<span class="dv">3</span><span class="sc">:</span><span class="dv">4</span>)<span class="sc">+</span>n<span class="sc">*</span>(j<span class="dv">-1</span>)] <span class="ot">&lt;-</span> <span class="dv">0</span></span>
+<span id="cb37-4"><a href="basics.html#cb37-4" tabindex="-1"></a>estVARrestr <span class="ot">&lt;-</span> vars<span class="sc">::</span><span class="fu">restrict</span>(estVAR,<span class="at">method=</span><span class="st">&quot;man&quot;</span>,<span class="at">resmat=</span>restrictions)</span></code></pre></div>
 </details>
 <p>This restricted OLS fit is useful for comparing dynamics, but its <code>logLik</code> value is not automatically the restricted system maximum. Test the restrictions using the unrestricted coefficient covariance instead:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb37"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb37-1"><a href="basics.html#cb37-1" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(estVAR<span class="sc">$</span>datamat[,<span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span>n),<span class="at">drop=</span><span class="cn">FALSE</span>])</span>
-<span id="cb37-2"><a href="basics.html#cb37-2" tabindex="-1"></a>coef.matrix <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">Bcoef</span>(estVAR))</span>
-<span id="cb37-3"><a href="basics.html#cb37-3" tabindex="-1"></a>resid.matrix <span class="ot">&lt;-</span> <span class="fu">residuals</span>(estVAR)</span>
-<span id="cb37-4"><a href="basics.html#cb37-4" tabindex="-1"></a>Omega.wald <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(resid.matrix)<span class="sc">/</span><span class="fu">nrow</span>(resid.matrix)</span>
-<span id="cb37-5"><a href="basics.html#cb37-5" tabindex="-1"></a>V <span class="ot">&lt;-</span> <span class="fu">kronecker</span>(Omega.wald,<span class="fu">solve</span>(<span class="fu">crossprod</span>(X)))</span></code></pre></div>
+<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="basics.html#cb38-1" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(estVAR<span class="sc">$</span>datamat[,<span class="sc">-</span>(<span class="dv">1</span><span class="sc">:</span>n),<span class="at">drop=</span><span class="cn">FALSE</span>])</span>
+<span id="cb38-2"><a href="basics.html#cb38-2" tabindex="-1"></a>coef.matrix <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">Bcoef</span>(estVAR))</span>
+<span id="cb38-3"><a href="basics.html#cb38-3" tabindex="-1"></a>resid.matrix <span class="ot">&lt;-</span> <span class="fu">residuals</span>(estVAR)</span>
+<span id="cb38-4"><a href="basics.html#cb38-4" tabindex="-1"></a>Omega.wald <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(resid.matrix)<span class="sc">/</span><span class="fu">nrow</span>(resid.matrix)</span>
+<span id="cb38-5"><a href="basics.html#cb38-5" tabindex="-1"></a>V <span class="ot">&lt;-</span> <span class="fu">kronecker</span>(Omega.wald,<span class="fu">solve</span>(<span class="fu">crossprod</span>(X)))</span></code></pre></div>
 </details>
 <p>Select the coefficients constrained to zero and form their joint Wald statistic:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb38"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb38-1"><a href="basics.html#cb38-1" tabindex="-1"></a>indices <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,<span class="cf">function</span>(i) (i<span class="dv">-1</span>)<span class="sc">*</span><span class="fu">ncol</span>(X)<span class="sc">+</span><span class="fu">which</span>(restrictions[i,]<span class="sc">==</span><span class="dv">0</span>)))</span>
-<span id="cb38-2"><a href="basics.html#cb38-2" tabindex="-1"></a>b.restricted <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(coef.matrix)[indices]</span>
-<span id="cb38-3"><a href="basics.html#cb38-3" tabindex="-1"></a>Wald <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">crossprod</span>(b.restricted,<span class="fu">solve</span>(V[indices,indices],b.restricted)))</span>
-<span id="cb38-4"><a href="basics.html#cb38-4" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">length</span>(indices)</span>
-<span id="cb38-5"><a href="basics.html#cb38-5" tabindex="-1"></a>pvalue <span class="ot">&lt;-</span> <span class="fu">pchisq</span>(Wald,<span class="at">df=</span>df,<span class="at">lower.tail=</span><span class="cn">FALSE</span>)</span>
-<span id="cb38-6"><a href="basics.html#cb38-6" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Wald=</span>Wald,<span class="at">df=</span>df,<span class="at">p.value=</span>pvalue)</span></code></pre></div>
+<div class="sourceCode" id="cb39"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb39-1"><a href="basics.html#cb39-1" tabindex="-1"></a>indices <span class="ot">&lt;-</span> <span class="fu">unlist</span>(<span class="fu">lapply</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">2</span>,<span class="cf">function</span>(i) (i<span class="dv">-1</span>)<span class="sc">*</span><span class="fu">ncol</span>(X)<span class="sc">+</span><span class="fu">which</span>(restrictions[i,]<span class="sc">==</span><span class="dv">0</span>)))</span>
+<span id="cb39-2"><a href="basics.html#cb39-2" tabindex="-1"></a>b.restricted <span class="ot">&lt;-</span> <span class="fu">as.vector</span>(coef.matrix)[indices]</span>
+<span id="cb39-3"><a href="basics.html#cb39-3" tabindex="-1"></a>Wald <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(<span class="fu">crossprod</span>(b.restricted,<span class="fu">solve</span>(V[indices,indices],b.restricted)))</span>
+<span id="cb39-4"><a href="basics.html#cb39-4" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">length</span>(indices)</span>
+<span id="cb39-5"><a href="basics.html#cb39-5" tabindex="-1"></a>pvalue <span class="ot">&lt;-</span> <span class="fu">pchisq</span>(Wald,<span class="at">df=</span>df,<span class="at">lower.tail=</span><span class="cn">FALSE</span>)</span>
+<span id="cb39-6"><a href="basics.html#cb39-6" tabindex="-1"></a><span class="fu">c</span>(<span class="at">Wald=</span>Wald,<span class="at">df=</span>df,<span class="at">p.value=</span>pvalue)</span></code></pre></div>
 </details>
 <pre><code>##     Wald       df  p.value 
 ## 16.43309 16.00000  0.42316</code></pre>
 <p>Under the maintained stable i.i.d. innovation model and the null, this statistic converges to <span class="math inline">\(\chi^2_{pn_1n_2}\)</span>. The sample p-value is 0.423. A non-rejection does not prove block exogeneity. With conditional heteroskedasticity, a suitable robust system covariance is needed.</p>
 <p>Let us compare the IRFs in both models (w/ and w/o block exogeneity). In Figure <a href="basics.html#fig:IRFblockexog">1.9</a>, the grey lines correspond to a constrained model, where Korean variables do not affect US ones. (In other words, in the restricted model, US variables are exogenous.) The last two shocks have no impact on US variables because the example combines the dynamic zero block with a Cholesky ordering that places the US first. This is not a general consequence of a lag restriction alone.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb40"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb40-1"><a href="basics.html#cb40-1" tabindex="-1"></a><span class="co"># Unrestricted model:</span></span>
-<span id="cb40-2"><a href="basics.html#cb40-2" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(estVAR)</span>
-<span id="cb40-3"><a href="basics.html#cb40-3" tabindex="-1"></a>eps <span class="ot">&lt;-</span> <span class="fu">residuals</span>(estVAR)</span>
-<span id="cb40-4"><a href="basics.html#cb40-4" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(eps)<span class="sc">/</span><span class="fu">nrow</span>(eps) <span class="co"># conditional Gaussian covariance estimate</span></span>
-<span id="cb40-5"><a href="basics.html#cb40-5" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega)) <span class="co"># Cholesky decomposition of Omega (lower triangular)</span></span>
-<span id="cb40-6"><a href="basics.html#cb40-6" tabindex="-1"></a><span class="co"># Restricted model:</span></span>
-<span id="cb40-7"><a href="basics.html#cb40-7" tabindex="-1"></a>Phi_restr <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(estVARrestr)</span>
-<span id="cb40-8"><a href="basics.html#cb40-8" tabindex="-1"></a>eps_restr <span class="ot">&lt;-</span> <span class="fu">residuals</span>(estVARrestr)</span>
-<span id="cb40-9"><a href="basics.html#cb40-9" tabindex="-1"></a>Omega_restr <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(eps_restr)<span class="sc">/</span><span class="fu">nrow</span>(eps_restr)</span>
-<span id="cb40-10"><a href="basics.html#cb40-10" tabindex="-1"></a>B_restr <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega_restr))</span>
-<span id="cb40-11"><a href="basics.html#cb40-11" tabindex="-1"></a></span>
-<span id="cb40-12"><a href="basics.html#cb40-12" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(n, n))</span>
-<span id="cb40-13"><a href="basics.html#cb40-13" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt =</span> <span class="fu">c</span>(.<span class="dv">35</span>, .<span class="dv">97</span>, .<span class="dv">25</span>, .<span class="dv">68</span>))</span>
-<span id="cb40-14"><a href="basics.html#cb40-14" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">c =</span> c, <span class="at">Phi =</span> Phi, <span class="at">B =</span> B)</span>
-<span id="cb40-15"><a href="basics.html#cb40-15" tabindex="-1"></a><span class="cf">for</span> (shock <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
-<span id="cb40-16"><a href="basics.html#cb40-16" tabindex="-1"></a>  eta0 <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, n)</span>
-<span id="cb40-17"><a href="basics.html#cb40-17" tabindex="-1"></a>  eta0[shock] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb40-18"><a href="basics.html#cb40-18" tabindex="-1"></a>  res.sim <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c =</span> <span class="cn">NaN</span>, Phi, B, <span class="at">nb.sim =</span> <span class="dv">30</span>, <span class="at">indic.IRF =</span> <span class="dv">1</span>,</span>
-<span id="cb40-19"><a href="basics.html#cb40-19" tabindex="-1"></a>                       <span class="at">u.shock =</span> eta0)</span>
-<span id="cb40-20"><a href="basics.html#cb40-20" tabindex="-1"></a>  res.sim_restr <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c =</span> <span class="cn">NaN</span>, Phi_restr, B_restr, <span class="at">nb.sim =</span> <span class="dv">30</span>,</span>
-<span id="cb40-21"><a href="basics.html#cb40-21" tabindex="-1"></a>                             <span class="at">indic.IRF =</span> <span class="dv">1</span>,<span class="at">u.shock =</span> eta0)</span>
-<span id="cb40-22"><a href="basics.html#cb40-22" tabindex="-1"></a>  <span class="cf">for</span> (variable <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
-<span id="cb40-23"><a href="basics.html#cb40-23" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">nrow</span>(res.sim)<span class="sc">-</span><span class="dv">1</span>),res.sim[, variable], <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">las =</span> <span class="dv">1</span>,</span>
-<span id="cb40-24"><a href="basics.html#cb40-24" tabindex="-1"></a>         <span class="at">ylab =</span> <span class="cf">if</span> (variable<span class="sc">==</span><span class="dv">1</span>) <span class="fu">bquote</span>(<span class="st">&quot;Shock &quot;</span><span class="sc">*</span>eta[.(shock)]) <span class="cf">else</span> <span class="st">&quot;&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb40-25"><a href="basics.html#cb40-25" tabindex="-1"></a>         <span class="at">main =</span> <span class="fu">ifelse</span>(shock<span class="sc">==</span><span class="dv">1</span>,</span>
-<span id="cb40-26"><a href="basics.html#cb40-26" tabindex="-1"></a>                       <span class="fu">paste</span>(<span class="st">&quot;Resp. of &quot;</span>, names.var[variable],<span class="at">sep =</span> <span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>))</span>
-<span id="cb40-27"><a href="basics.html#cb40-27" tabindex="-1"></a>    <span class="fu">lines</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">nrow</span>(res.sim_restr)<span class="sc">-</span><span class="dv">1</span>),res.sim_restr[, variable], <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>)</span>
-<span id="cb40-28"><a href="basics.html#cb40-28" tabindex="-1"></a>  }</span>
-<span id="cb40-29"><a href="basics.html#cb40-29" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="basics.html#cb41-1" tabindex="-1"></a><span class="co"># Unrestricted model:</span></span>
+<span id="cb41-2"><a href="basics.html#cb41-2" tabindex="-1"></a>Phi <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(estVAR)</span>
+<span id="cb41-3"><a href="basics.html#cb41-3" tabindex="-1"></a>eps <span class="ot">&lt;-</span> <span class="fu">residuals</span>(estVAR)</span>
+<span id="cb41-4"><a href="basics.html#cb41-4" tabindex="-1"></a>Omega <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(eps)<span class="sc">/</span><span class="fu">nrow</span>(eps) <span class="co"># conditional Gaussian covariance estimate</span></span>
+<span id="cb41-5"><a href="basics.html#cb41-5" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega)) <span class="co"># Cholesky decomposition of Omega (lower triangular)</span></span>
+<span id="cb41-6"><a href="basics.html#cb41-6" tabindex="-1"></a><span class="co"># Restricted model:</span></span>
+<span id="cb41-7"><a href="basics.html#cb41-7" tabindex="-1"></a>Phi_restr <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(estVARrestr)</span>
+<span id="cb41-8"><a href="basics.html#cb41-8" tabindex="-1"></a>eps_restr <span class="ot">&lt;-</span> <span class="fu">residuals</span>(estVARrestr)</span>
+<span id="cb41-9"><a href="basics.html#cb41-9" tabindex="-1"></a>Omega_restr <span class="ot">&lt;-</span> <span class="fu">crossprod</span>(eps_restr)<span class="sc">/</span><span class="fu">nrow</span>(eps_restr)</span>
+<span id="cb41-10"><a href="basics.html#cb41-10" tabindex="-1"></a>B_restr <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega_restr))</span>
+<span id="cb41-11"><a href="basics.html#cb41-11" tabindex="-1"></a></span>
+<span id="cb41-12"><a href="basics.html#cb41-12" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(n, n))</span>
+<span id="cb41-13"><a href="basics.html#cb41-13" tabindex="-1"></a><span class="fu">par</span>(<span class="at">plt =</span> <span class="fu">c</span>(.<span class="dv">35</span>, .<span class="dv">97</span>, .<span class="dv">25</span>, .<span class="dv">68</span>))</span>
+<span id="cb41-14"><a href="basics.html#cb41-14" tabindex="-1"></a>Model <span class="ot">&lt;-</span> <span class="fu">list</span>(<span class="at">c =</span> c, <span class="at">Phi =</span> Phi, <span class="at">B =</span> B)</span>
+<span id="cb41-15"><a href="basics.html#cb41-15" tabindex="-1"></a><span class="cf">for</span> (shock <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
+<span id="cb41-16"><a href="basics.html#cb41-16" tabindex="-1"></a>  eta0 <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="dv">0</span>, n)</span>
+<span id="cb41-17"><a href="basics.html#cb41-17" tabindex="-1"></a>  eta0[shock] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb41-18"><a href="basics.html#cb41-18" tabindex="-1"></a>  res.sim <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c =</span> <span class="cn">NaN</span>, Phi, B, <span class="at">nb.sim =</span> <span class="dv">30</span>, <span class="at">indic.IRF =</span> <span class="dv">1</span>,</span>
+<span id="cb41-19"><a href="basics.html#cb41-19" tabindex="-1"></a>                       <span class="at">u.shock =</span> eta0)</span>
+<span id="cb41-20"><a href="basics.html#cb41-20" tabindex="-1"></a>  res.sim_restr <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c =</span> <span class="cn">NaN</span>, Phi_restr, B_restr, <span class="at">nb.sim =</span> <span class="dv">30</span>,</span>
+<span id="cb41-21"><a href="basics.html#cb41-21" tabindex="-1"></a>                             <span class="at">indic.IRF =</span> <span class="dv">1</span>,<span class="at">u.shock =</span> eta0)</span>
+<span id="cb41-22"><a href="basics.html#cb41-22" tabindex="-1"></a>  <span class="cf">for</span> (variable <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n) {</span>
+<span id="cb41-23"><a href="basics.html#cb41-23" tabindex="-1"></a>    <span class="fu">plot</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">nrow</span>(res.sim)<span class="sc">-</span><span class="dv">1</span>),res.sim[, variable], <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">las =</span> <span class="dv">1</span>,</span>
+<span id="cb41-24"><a href="basics.html#cb41-24" tabindex="-1"></a>         <span class="at">ylab =</span> <span class="cf">if</span> (variable<span class="sc">==</span><span class="dv">1</span>) <span class="fu">bquote</span>(<span class="st">&quot;Shock &quot;</span><span class="sc">*</span>eta[.(shock)]) <span class="cf">else</span> <span class="st">&quot;&quot;</span>,<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb41-25"><a href="basics.html#cb41-25" tabindex="-1"></a>         <span class="at">main =</span> <span class="fu">ifelse</span>(shock<span class="sc">==</span><span class="dv">1</span>,</span>
+<span id="cb41-26"><a href="basics.html#cb41-26" tabindex="-1"></a>                       <span class="fu">paste</span>(<span class="st">&quot;Resp. of &quot;</span>, names.var[variable],<span class="at">sep =</span> <span class="st">&quot;&quot;</span>),<span class="st">&quot;&quot;</span>))</span>
+<span id="cb41-27"><a href="basics.html#cb41-27" tabindex="-1"></a>    <span class="fu">lines</span>(<span class="dv">0</span><span class="sc">:</span>(<span class="fu">nrow</span>(res.sim_restr)<span class="sc">-</span><span class="dv">1</span>),res.sim_restr[, variable], <span class="at">type =</span> <span class="st">&quot;l&quot;</span>, <span class="at">lwd =</span> <span class="dv">2</span>,<span class="at">col=</span><span class="st">&quot;grey&quot;</span>)</span>
+<span id="cb41-28"><a href="basics.html#cb41-28" tabindex="-1"></a>  }</span>
+<span id="cb41-29"><a href="basics.html#cb41-29" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:IRFblockexog"></span>
 <img src="IdentifStructShocks_files/figure-html/IRFblockexog-1.png" alt="Impulse response functions in the context of VAR models depicting the joint dynamics of US and Korean GDP growth and inflation rates. Structural shocks are identified by using the Cholesky decomposition. The grey lines correspond to a constrained model, where Korean variables do not affect US ones. (In other words, in the restricted model, US variables are exogenous.)" width="95%" />
@@ -1080,8 +1080,8 @@ Figure 1.9: Impulse response functions in the context of VAR models depicting th
 </div>
 <p>Finally, let us compute the variance decomposition in both models. Let us start with the unrestricted model:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb41"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb41-1"><a href="basics.html#cb41-1" tabindex="-1"></a><span class="fu">make.variance.decompo</span>(Phi, B, <span class="at">maxHorizon =</span> <span class="dv">50</span>,</span>
-<span id="cb41-2"><a href="basics.html#cb41-2" tabindex="-1"></a>                      <span class="at">names.var =</span> <span class="fu">names</span>(Y),<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="basics.html#cb42-1" tabindex="-1"></a><span class="fu">make.variance.decompo</span>(Phi, B, <span class="at">maxHorizon =</span> <span class="dv">50</span>,</span>
+<span id="cb42-2"><a href="basics.html#cb42-2" tabindex="-1"></a>                      <span class="at">names.var =</span> <span class="fu">names</span>(Y),<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>))</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:VARdecblockexogUS"></span>
 <img src="IdentifStructShocks_files/figure-html/VARdecblockexogUS-1.png" alt="Variance decomposition in the context of a VAR model depicting the joint dynamics of US and Korean GDP growth and inflation rates. Structural shocks are identified by using the Cholesky decomposition. The plotted shares are for the unrestricted model with Cholesky ordering (US first)." width="95%" />
@@ -1091,8 +1091,8 @@ Figure 1.10: Variance decomposition in the context of a VAR model depicting the 
 </div>
 <p>Figure <a href="basics.html#fig:VARdecblockexogCH">1.11</a> shows the variance decomposition in the context of the restricted model, that entails block exogeneity:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb42"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb42-1"><a href="basics.html#cb42-1" tabindex="-1"></a><span class="fu">make.variance.decompo</span>(Phi_restr, B_restr, <span class="at">maxHorizon =</span> <span class="dv">50</span>,</span>
-<span id="cb42-2"><a href="basics.html#cb42-2" tabindex="-1"></a>                      <span class="at">names.var =</span> <span class="fu">names</span>(Y),<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>))</span></code></pre></div>
+<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="basics.html#cb43-1" tabindex="-1"></a><span class="fu">make.variance.decompo</span>(Phi_restr, B_restr, <span class="at">maxHorizon =</span> <span class="dv">50</span>,</span>
+<span id="cb43-2"><a href="basics.html#cb43-2" tabindex="-1"></a>                      <span class="at">names.var =</span> <span class="fu">names</span>(Y),<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>))</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:VARdecblockexogCH"></span>
 <img src="IdentifStructShocks_files/figure-html/VARdecblockexogCH-1.png" alt="Variance decomposition in the context of a VAR model depicting the joint dynamics of US and Korean GDP growth and inflation rates. Structural shocks are identified by using the Cholesky decomposition. The model is constrained in such a way that Korean variables do not affect US ones. (In other words, in this restricted model, US variables are exogenous.)" width="95%" />
@@ -1137,7 +1137,7 @@ F=\frac{(RSS-USS)/p}{USS/(T-2p-1)},
 where RSS is the Restricted sum of squared residuals and USS is the Unrestricted sum of squared residuals. With lagged dependent variables, the familiar <span class="math inline">\(\mathcal F(p,T-2p-1)\)</span> reference is not an exact finite-sample law. Under the regular stable null, <span class="math inline">\(pF\)</span> has an asymptotic chi-square reference (see Table <a href="append.html#tab:Fstat">11.4</a> for the conventional finite-sample approximation).<a href="#fn4" class="footnote-ref" id="fnref4"><sup>4</sup></a></p>
 <p>The following tests examine the two directional joint nulls at three lags. Their conclusions are conditional on this specification and its innovation assumptions:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb43"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb43-1"><a href="basics.html#cb43-1" tabindex="-1"></a><span class="fu">grangertest</span>(infl <span class="sc">~</span> y.gdp.gap,<span class="at">order=</span><span class="dv">3</span>,<span class="at">data=</span>US3var)</span></code></pre></div>
+<div class="sourceCode" id="cb44"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb44-1"><a href="basics.html#cb44-1" tabindex="-1"></a><span class="fu">grangertest</span>(infl <span class="sc">~</span> y.gdp.gap,<span class="at">order=</span><span class="dv">3</span>,<span class="at">data=</span>US3var)</span></code></pre></div>
 </details>
 <pre><code>## Granger causality test
 ## 
@@ -1149,7 +1149,7 @@ where RSS is the Restricted sum of squared residuals and USS is the Unrestricted
 ## ---
 ## Signif. codes:  0 &#39;***&#39; 0.001 &#39;**&#39; 0.01 &#39;*&#39; 0.05 &#39;.&#39; 0.1 &#39; &#39; 1</code></pre>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb45"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb45-1"><a href="basics.html#cb45-1" tabindex="-1"></a><span class="fu">grangertest</span>(y.gdp.gap <span class="sc">~</span> infl,<span class="at">order=</span><span class="dv">3</span>,<span class="at">data=</span>US3var)</span></code></pre></div>
+<div class="sourceCode" id="cb46"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb46-1"><a href="basics.html#cb46-1" tabindex="-1"></a><span class="fu">grangertest</span>(y.gdp.gap <span class="sc">~</span> infl,<span class="at">order=</span><span class="dv">3</span>,<span class="at">data=</span>US3var)</span></code></pre></div>
 </details>
 <pre><code>## Granger causality test
 ## 

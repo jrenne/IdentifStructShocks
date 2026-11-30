@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -341,40 +341,40 @@ positive. The random matrix <span class="math inline">\(Q\)</span> is orthogonal
 </ul>
 <p>Output is the response of interest and is left unrestricted. The illustration below uses the 1965–1995 eight-variable teaching system, not Uhlig’s original sample and specification. The bands hold the fitted reduced form fixed.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb68"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb68-1"><a href="Signs.html#cb68-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars);<span class="fu">library</span>(Matrix)</span>
-<span id="cb68-2"><a href="Signs.html#cb68-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
-<span id="cb68-3"><a href="Signs.html#cb68-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span></span>
-<span id="cb68-4"><a href="Signs.html#cb68-4" tabindex="-1"></a>Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
-<span id="cb68-5"><a href="Signs.html#cb68-5" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
-<span id="cb68-6"><a href="Signs.html#cb68-6" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
-<span id="cb68-7"><a href="Signs.html#cb68-7" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
-<span id="cb68-8"><a href="Signs.html#cb68-8" tabindex="-1"></a>considered.variables<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
-<span id="cb68-9"><a href="Signs.html#cb68-9" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(considered.variables)</span>
-<span id="cb68-10"><a href="Signs.html#cb68-10" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
-<span id="cb68-11"><a href="Signs.html#cb68-11" tabindex="-1"></a>sign.restrictions <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb68-12"><a href="Signs.html#cb68-12" tabindex="-1"></a>horizon <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb68-13"><a href="Signs.html#cb68-13" tabindex="-1"></a><span class="co">#Define sign restrictions and horizon for restrictions</span></span>
-<span id="cb68-14"><a href="Signs.html#cb68-14" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
-<span id="cb68-15"><a href="Signs.html#cb68-15" tabindex="-1"></a>  sign.restrictions[[i]] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,n,n)</span>
-<span id="cb68-16"><a href="Signs.html#cb68-16" tabindex="-1"></a>  horizon[[i]] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb68-17"><a href="Signs.html#cb68-17" tabindex="-1"></a>}</span>
-<span id="cb68-18"><a href="Signs.html#cb68-18" tabindex="-1"></a><span class="co"># Sign restrictions on shock 1 (monetary shock)</span></span>
-<span id="cb68-19"><a href="Signs.html#cb68-19" tabindex="-1"></a>sign.restrictions[[<span class="dv">1</span>]][<span class="dv">1</span>,<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="dv">1</span>  <span class="co"># positive impact on price level</span></span>
-<span id="cb68-20"><a href="Signs.html#cb68-20" tabindex="-1"></a>sign.restrictions[[<span class="dv">1</span>]][<span class="dv">2</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">1</span> <span class="co"># negative impact on interest rate</span></span>
-<span id="cb68-21"><a href="Signs.html#cb68-21" tabindex="-1"></a>sign.restrictions[[<span class="dv">1</span>]][<span class="dv">3</span>,<span class="dv">6</span>] <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="co"># positive impact on non-borrowed reserves</span></span>
-<span id="cb68-22"><a href="Signs.html#cb68-22" tabindex="-1"></a>horizon[[<span class="dv">1</span>]] <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span> <span class="co"># response-array indices 1:5 are horizons 0:4</span></span>
-<span id="cb68-23"><a href="Signs.html#cb68-23" tabindex="-1"></a>res.svar.signs <span class="ot">&lt;-</span> </span>
-<span id="cb68-24"><a href="Signs.html#cb68-24" tabindex="-1"></a>  <span class="fu">svar.signs</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
-<span id="cb68-25"><a href="Signs.html#cb68-25" tabindex="-1"></a>             <span class="at">nb.shocks =</span> <span class="dv">1</span>, <span class="co">#number of identified shocks</span></span>
-<span id="cb68-26"><a href="Signs.html#cb68-26" tabindex="-1"></a>             <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
-<span id="cb68-27"><a href="Signs.html#cb68-27" tabindex="-1"></a>             <span class="at">bootstrap.replications =</span> <span class="dv">1</span>, <span class="co"># = 1 if no bootstrap, = N if bootstrap</span></span>
-<span id="cb68-28"><a href="Signs.html#cb68-28" tabindex="-1"></a>             <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
-<span id="cb68-29"><a href="Signs.html#cb68-29" tabindex="-1"></a>             <span class="at">indic.plot =</span> <span class="dv">1</span>, <span class="co"># Plots are displayed if = 1.</span></span>
-<span id="cb68-30"><a href="Signs.html#cb68-30" tabindex="-1"></a>             <span class="at">nb.draws =</span> <span class="dv">10000</span>, <span class="co"># number of draws</span></span>
-<span id="cb68-31"><a href="Signs.html#cb68-31" tabindex="-1"></a>             sign.restrictions,</span>
-<span id="cb68-32"><a href="Signs.html#cb68-32" tabindex="-1"></a>             horizon,</span>
-<span id="cb68-33"><a href="Signs.html#cb68-33" tabindex="-1"></a>             <span class="at">recursive =</span><span class="dv">1</span> <span class="co">#  =0 &lt;- draw Q directly, =1 &lt;- draw q recursively</span></span>
-<span id="cb68-34"><a href="Signs.html#cb68-34" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="Signs.html#cb69-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars);<span class="fu">library</span>(Matrix)</span>
+<span id="cb69-2"><a href="Signs.html#cb69-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
+<span id="cb69-3"><a href="Signs.html#cb69-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span></span>
+<span id="cb69-4"><a href="Signs.html#cb69-4" tabindex="-1"></a>Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
+<span id="cb69-5"><a href="Signs.html#cb69-5" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
+<span id="cb69-6"><a href="Signs.html#cb69-6" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
+<span id="cb69-7"><a href="Signs.html#cb69-7" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
+<span id="cb69-8"><a href="Signs.html#cb69-8" tabindex="-1"></a>considered.variables<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
+<span id="cb69-9"><a href="Signs.html#cb69-9" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(considered.variables)</span>
+<span id="cb69-10"><a href="Signs.html#cb69-10" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
+<span id="cb69-11"><a href="Signs.html#cb69-11" tabindex="-1"></a>sign.restrictions <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb69-12"><a href="Signs.html#cb69-12" tabindex="-1"></a>horizon <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb69-13"><a href="Signs.html#cb69-13" tabindex="-1"></a><span class="co">#Define sign restrictions and horizon for restrictions</span></span>
+<span id="cb69-14"><a href="Signs.html#cb69-14" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
+<span id="cb69-15"><a href="Signs.html#cb69-15" tabindex="-1"></a>  sign.restrictions[[i]] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,n,n)</span>
+<span id="cb69-16"><a href="Signs.html#cb69-16" tabindex="-1"></a>  horizon[[i]] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb69-17"><a href="Signs.html#cb69-17" tabindex="-1"></a>}</span>
+<span id="cb69-18"><a href="Signs.html#cb69-18" tabindex="-1"></a><span class="co"># Sign restrictions on shock 1 (monetary shock)</span></span>
+<span id="cb69-19"><a href="Signs.html#cb69-19" tabindex="-1"></a>sign.restrictions[[<span class="dv">1</span>]][<span class="dv">1</span>,<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="dv">1</span>  <span class="co"># positive impact on price level</span></span>
+<span id="cb69-20"><a href="Signs.html#cb69-20" tabindex="-1"></a>sign.restrictions[[<span class="dv">1</span>]][<span class="dv">2</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">1</span> <span class="co"># negative impact on interest rate</span></span>
+<span id="cb69-21"><a href="Signs.html#cb69-21" tabindex="-1"></a>sign.restrictions[[<span class="dv">1</span>]][<span class="dv">3</span>,<span class="dv">6</span>] <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="co"># positive impact on non-borrowed reserves</span></span>
+<span id="cb69-22"><a href="Signs.html#cb69-22" tabindex="-1"></a>horizon[[<span class="dv">1</span>]] <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span> <span class="co"># response-array indices 1:5 are horizons 0:4</span></span>
+<span id="cb69-23"><a href="Signs.html#cb69-23" tabindex="-1"></a>res.svar.signs <span class="ot">&lt;-</span> </span>
+<span id="cb69-24"><a href="Signs.html#cb69-24" tabindex="-1"></a>  <span class="fu">svar.signs</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
+<span id="cb69-25"><a href="Signs.html#cb69-25" tabindex="-1"></a>             <span class="at">nb.shocks =</span> <span class="dv">1</span>, <span class="co">#number of identified shocks</span></span>
+<span id="cb69-26"><a href="Signs.html#cb69-26" tabindex="-1"></a>             <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
+<span id="cb69-27"><a href="Signs.html#cb69-27" tabindex="-1"></a>             <span class="at">bootstrap.replications =</span> <span class="dv">1</span>, <span class="co"># = 1 if no bootstrap, = N if bootstrap</span></span>
+<span id="cb69-28"><a href="Signs.html#cb69-28" tabindex="-1"></a>             <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
+<span id="cb69-29"><a href="Signs.html#cb69-29" tabindex="-1"></a>             <span class="at">indic.plot =</span> <span class="dv">1</span>, <span class="co"># Plots are displayed if = 1.</span></span>
+<span id="cb69-30"><a href="Signs.html#cb69-30" tabindex="-1"></a>             <span class="at">nb.draws =</span> <span class="dv">10000</span>, <span class="co"># number of draws</span></span>
+<span id="cb69-31"><a href="Signs.html#cb69-31" tabindex="-1"></a>             sign.restrictions,</span>
+<span id="cb69-32"><a href="Signs.html#cb69-32" tabindex="-1"></a>             horizon,</span>
+<span id="cb69-33"><a href="Signs.html#cb69-33" tabindex="-1"></a>             <span class="at">recursive =</span><span class="dv">1</span> <span class="co">#  =0 &lt;- draw Q directly, =1 &lt;- draw q recursively</span></span>
+<span id="cb69-34"><a href="Signs.html#cb69-34" tabindex="-1"></a>  )</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:signrestr1"></span>
 <img src="IdentifStructShocks_files/figure-html/signrestr1-1.png" alt="Conditional monetary-policy response medians and central 90 percent rotation quantiles. Reduced-form estimates are held fixed; the bands do not include parameter uncertainty or establish frequentist coverage." width="95%" />
@@ -383,12 +383,12 @@ Figure 4.1: Conditional monetary-policy response medians and central 90 percent 
 </p>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb69"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb69-1"><a href="Signs.html#cb69-1" tabindex="-1"></a><span class="co"># Output</span></span>
-<span id="cb69-2"><a href="Signs.html#cb69-2" tabindex="-1"></a>IRFs.signs <span class="ot">&lt;-</span> res.svar.signs<span class="sc">$</span>IRFs.signs <span class="co"># all the simulated IRFs</span></span>
-<span id="cb69-3"><a href="Signs.html#cb69-3" tabindex="-1"></a>nb.rotations <span class="ot">&lt;-</span> res.svar.signs<span class="sc">$</span>xx <span class="co"># total number of rotations</span></span>
-<span id="cb69-4"><a href="Signs.html#cb69-4" tabindex="-1"></a>all.CI.median <span class="ot">&lt;-</span> res.svar.signs<span class="sc">$</span>all.CI.median <span class="co"># median IRFs for the selected shocks</span></span>
-<span id="cb69-5"><a href="Signs.html#cb69-5" tabindex="-1"></a>all.CI.lower.bounds <span class="ot">&lt;-</span> res.svar.signs<span class="sc">$</span>all.CI.lower.bounds <span class="co"># lower-bound IRFs for the selected shocks</span></span>
-<span id="cb69-6"><a href="Signs.html#cb69-6" tabindex="-1"></a>all.CI.upper.bounds <span class="ot">&lt;-</span> res.svar.signs<span class="sc">$</span>all.CI.upper.bounds <span class="co"># upper-bound IRFs for the selected shocks</span></span></code></pre></div>
+<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="Signs.html#cb70-1" tabindex="-1"></a><span class="co"># Output</span></span>
+<span id="cb70-2"><a href="Signs.html#cb70-2" tabindex="-1"></a>IRFs.signs <span class="ot">&lt;-</span> res.svar.signs<span class="sc">$</span>IRFs.signs <span class="co"># all the simulated IRFs</span></span>
+<span id="cb70-3"><a href="Signs.html#cb70-3" tabindex="-1"></a>nb.rotations <span class="ot">&lt;-</span> res.svar.signs<span class="sc">$</span>xx <span class="co"># total number of rotations</span></span>
+<span id="cb70-4"><a href="Signs.html#cb70-4" tabindex="-1"></a>all.CI.median <span class="ot">&lt;-</span> res.svar.signs<span class="sc">$</span>all.CI.median <span class="co"># median IRFs for the selected shocks</span></span>
+<span id="cb70-5"><a href="Signs.html#cb70-5" tabindex="-1"></a>all.CI.lower.bounds <span class="ot">&lt;-</span> res.svar.signs<span class="sc">$</span>all.CI.lower.bounds <span class="co"># lower-bound IRFs for the selected shocks</span></span>
+<span id="cb70-6"><a href="Signs.html#cb70-6" tabindex="-1"></a>all.CI.upper.bounds <span class="ot">&lt;-</span> res.svar.signs<span class="sc">$</span>all.CI.upper.bounds <span class="co"># upper-bound IRFs for the selected shocks</span></span></code></pre></div>
 </details>
 <!-- Another approach -->
 <!-- If $B$ satisfies $BB'=\Omega_\varepsilon$, the vectors of $B$ are called **impulse vectors** -->

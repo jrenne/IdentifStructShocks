@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -323,29 +323,29 @@ where <span class="math inline">\(\{X^{(i)}\}_{i=1,...,N}\)</span> are <span cla
 <p>Keep the fitted IRF as the point estimate and use simulated quantiles for approximate <strong>pointwise</strong> intervals. Componentwise medians are optional summaries and need not form an IRF path satisfying one common structural model.</p>
 <p>The following code implements the Monte Carlo method.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb55"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb55-1"><a href="Inference.html#cb55-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars);<span class="fu">library</span>(Matrix)</span>
-<span id="cb55-2"><a href="Inference.html#cb55-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
-<span id="cb55-3"><a href="Inference.html#cb55-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span></span>
-<span id="cb55-4"><a href="Inference.html#cb55-4" tabindex="-1"></a>Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
-<span id="cb55-5"><a href="Inference.html#cb55-5" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
-<span id="cb55-6"><a href="Inference.html#cb55-6" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
-<span id="cb55-7"><a href="Inference.html#cb55-7" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
-<span id="cb55-8"><a href="Inference.html#cb55-8" tabindex="-1"></a>considered.variables<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
-<span id="cb55-9"><a href="Inference.html#cb55-9" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
-<span id="cb55-10"><a href="Inference.html#cb55-10" tabindex="-1"></a><span class="co"># ===================================</span></span>
-<span id="cb55-11"><a href="Inference.html#cb55-11" tabindex="-1"></a><span class="co"># CEE with Monte Carlo</span></span>
-<span id="cb55-12"><a href="Inference.html#cb55-12" tabindex="-1"></a><span class="co"># ===================================</span></span>
-<span id="cb55-13"><a href="Inference.html#cb55-13" tabindex="-1"></a>res.svar.ordering <span class="ot">&lt;-</span></span>
-<span id="cb55-14"><a href="Inference.html#cb55-14" tabindex="-1"></a>  <span class="fu">svar.ordering</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
-<span id="cb55-15"><a href="Inference.html#cb55-15" tabindex="-1"></a>                <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
-<span id="cb55-16"><a href="Inference.html#cb55-16" tabindex="-1"></a>                <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
-<span id="cb55-17"><a href="Inference.html#cb55-17" tabindex="-1"></a>                <span class="at">inference =</span> <span class="dv">3</span>,<span class="co"># 0 -&gt; no inference, 1 -&gt; parametric bootst.,</span></span>
-<span id="cb55-18"><a href="Inference.html#cb55-18" tabindex="-1"></a>                <span class="co"># 2 &lt;- non-parametric bootstrap, 3 &lt;- Monte Carlo,</span></span>
-<span id="cb55-19"><a href="Inference.html#cb55-19" tabindex="-1"></a>                <span class="co"># 4 &lt;- bootstrap-after-bootstrap</span></span>
-<span id="cb55-20"><a href="Inference.html#cb55-20" tabindex="-1"></a>                <span class="at">nb.draws =</span> <span class="dv">200</span>,</span>
-<span id="cb55-21"><a href="Inference.html#cb55-21" tabindex="-1"></a>                <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
-<span id="cb55-22"><a href="Inference.html#cb55-22" tabindex="-1"></a>                <span class="at">indic.plot =</span> <span class="dv">1</span> <span class="co"># Plots are displayed if = 1.</span></span>
-<span id="cb55-23"><a href="Inference.html#cb55-23" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="Inference.html#cb56-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars);<span class="fu">library</span>(Matrix)</span>
+<span id="cb56-2"><a href="Inference.html#cb56-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
+<span id="cb56-3"><a href="Inference.html#cb56-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span></span>
+<span id="cb56-4"><a href="Inference.html#cb56-4" tabindex="-1"></a>Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
+<span id="cb56-5"><a href="Inference.html#cb56-5" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
+<span id="cb56-6"><a href="Inference.html#cb56-6" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
+<span id="cb56-7"><a href="Inference.html#cb56-7" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
+<span id="cb56-8"><a href="Inference.html#cb56-8" tabindex="-1"></a>considered.variables<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
+<span id="cb56-9"><a href="Inference.html#cb56-9" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
+<span id="cb56-10"><a href="Inference.html#cb56-10" tabindex="-1"></a><span class="co"># ===================================</span></span>
+<span id="cb56-11"><a href="Inference.html#cb56-11" tabindex="-1"></a><span class="co"># CEE with Monte Carlo</span></span>
+<span id="cb56-12"><a href="Inference.html#cb56-12" tabindex="-1"></a><span class="co"># ===================================</span></span>
+<span id="cb56-13"><a href="Inference.html#cb56-13" tabindex="-1"></a>res.svar.ordering <span class="ot">&lt;-</span></span>
+<span id="cb56-14"><a href="Inference.html#cb56-14" tabindex="-1"></a>  <span class="fu">svar.ordering</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
+<span id="cb56-15"><a href="Inference.html#cb56-15" tabindex="-1"></a>                <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
+<span id="cb56-16"><a href="Inference.html#cb56-16" tabindex="-1"></a>                <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
+<span id="cb56-17"><a href="Inference.html#cb56-17" tabindex="-1"></a>                <span class="at">inference =</span> <span class="dv">3</span>,<span class="co"># 0 -&gt; no inference, 1 -&gt; parametric bootst.,</span></span>
+<span id="cb56-18"><a href="Inference.html#cb56-18" tabindex="-1"></a>                <span class="co"># 2 &lt;- non-parametric bootstrap, 3 &lt;- Monte Carlo,</span></span>
+<span id="cb56-19"><a href="Inference.html#cb56-19" tabindex="-1"></a>                <span class="co"># 4 &lt;- bootstrap-after-bootstrap</span></span>
+<span id="cb56-20"><a href="Inference.html#cb56-20" tabindex="-1"></a>                <span class="at">nb.draws =</span> <span class="dv">200</span>,</span>
+<span id="cb56-21"><a href="Inference.html#cb56-21" tabindex="-1"></a>                <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
+<span id="cb56-22"><a href="Inference.html#cb56-22" tabindex="-1"></a>                <span class="at">indic.plot =</span> <span class="dv">1</span> <span class="co"># Plots are displayed if = 1.</span></span>
+<span id="cb56-23"><a href="Inference.html#cb56-23" tabindex="-1"></a>  )</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:inference1"></span>
 <img src="IdentifStructShocks_files/figure-html/inference1-1.png" alt="IRF associated with a monetary policy shock; Monte Carlo method." width="95%" />
@@ -354,19 +354,19 @@ Figure 3.1: IRF associated with a monetary policy shock; Monte Carlo method.
 </p>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb56"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb56-1"><a href="Inference.html#cb56-1" tabindex="-1"></a>IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>IRFs</span>
-<span id="cb56-2"><a href="Inference.html#cb56-2" tabindex="-1"></a>median.IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>all.CI.median</span>
-<span id="cb56-3"><a href="Inference.html#cb56-3" tabindex="-1"></a>simulated.IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>simulated.IRFs</span></code></pre></div>
+<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="Inference.html#cb57-1" tabindex="-1"></a>IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>IRFs</span>
+<span id="cb57-2"><a href="Inference.html#cb57-2" tabindex="-1"></a>median.IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>all.CI.median</span>
+<span id="cb57-3"><a href="Inference.html#cb57-3" tabindex="-1"></a>simulated.IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>simulated.IRFs</span></code></pre></div>
 </details>
 <p>Below we plot the estimated IRFs to a monetary policy shock, together with a sample of 50 IRFs simulated with the Monte Carlo method, and the median of all simulated IRFs.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb57"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb57-1"><a href="Inference.html#cb57-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>))</span>
-<span id="cb57-2"><a href="Inference.html#cb57-2" tabindex="-1"></a><span class="fu">plot</span>(IRFs.ordering[,<span class="dv">5</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>)</span>
-<span id="cb57-3"><a href="Inference.html#cb57-3" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>){</span>
-<span id="cb57-4"><a href="Inference.html#cb57-4" tabindex="-1"></a>  <span class="fu">lines</span>(simulated.IRFs.ordering[,<span class="dv">5</span>,i],<span class="at">col=</span><span class="st">&quot;red&quot;</span>,<span class="at">type=</span><span class="st">&quot;l&quot;</span>)</span>
-<span id="cb57-5"><a href="Inference.html#cb57-5" tabindex="-1"></a>}</span>
-<span id="cb57-6"><a href="Inference.html#cb57-6" tabindex="-1"></a><span class="fu">lines</span>(IRFs.ordering[,<span class="dv">5</span>],<span class="at">col=</span><span class="st">&quot;black&quot;</span>,<span class="at">type=</span><span class="st">&quot;l&quot;</span>)</span>
-<span id="cb57-7"><a href="Inference.html#cb57-7" tabindex="-1"></a><span class="fu">lines</span>(median.IRFs.ordering[,<span class="dv">5</span>],<span class="at">col=</span><span class="st">&quot;blue&quot;</span>,<span class="at">type=</span><span class="st">&quot;l&quot;</span>)</span></code></pre></div>
+<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="Inference.html#cb58-1" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>))</span>
+<span id="cb58-2"><a href="Inference.html#cb58-2" tabindex="-1"></a><span class="fu">plot</span>(IRFs.ordering[,<span class="dv">5</span>],<span class="at">type=</span><span class="st">&quot;l&quot;</span>)</span>
+<span id="cb58-3"><a href="Inference.html#cb58-3" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">50</span>){</span>
+<span id="cb58-4"><a href="Inference.html#cb58-4" tabindex="-1"></a>  <span class="fu">lines</span>(simulated.IRFs.ordering[,<span class="dv">5</span>,i],<span class="at">col=</span><span class="st">&quot;red&quot;</span>,<span class="at">type=</span><span class="st">&quot;l&quot;</span>)</span>
+<span id="cb58-5"><a href="Inference.html#cb58-5" tabindex="-1"></a>}</span>
+<span id="cb58-6"><a href="Inference.html#cb58-6" tabindex="-1"></a><span class="fu">lines</span>(IRFs.ordering[,<span class="dv">5</span>],<span class="at">col=</span><span class="st">&quot;black&quot;</span>,<span class="at">type=</span><span class="st">&quot;l&quot;</span>)</span>
+<span id="cb58-7"><a href="Inference.html#cb58-7" tabindex="-1"></a><span class="fu">lines</span>(median.IRFs.ordering[,<span class="dv">5</span>],<span class="at">col=</span><span class="st">&quot;blue&quot;</span>,<span class="at">type=</span><span class="st">&quot;l&quot;</span>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:inference1bis"></span>
 <img src="IdentifStructShocks_files/figure-html/inference1bis-1.png" alt="Estimated IRF associated with a monetary policy shock (black line) with simulated IRFs (red lines) and median IRF (blue line); Monte Carlo method." width="95%" />
@@ -446,29 +446,29 @@ with <span class="math inline">\(\hat\varepsilon_{t}^{(k)}=\hat\varepsilon_{s_t^
 <p>Keep the fitted IRF as the point estimate and use simulated quantiles for approximate <strong>pointwise</strong> intervals. Componentwise medians are optional summaries and need not form an IRF path satisfying one common structural model.</p>
 <p>The following code implements the bootstrap method.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb58"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb58-1"><a href="Inference.html#cb58-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars);<span class="fu">library</span>(Matrix)</span>
-<span id="cb58-2"><a href="Inference.html#cb58-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
-<span id="cb58-3"><a href="Inference.html#cb58-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span></span>
-<span id="cb58-4"><a href="Inference.html#cb58-4" tabindex="-1"></a>Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
-<span id="cb58-5"><a href="Inference.html#cb58-5" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
-<span id="cb58-6"><a href="Inference.html#cb58-6" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
-<span id="cb58-7"><a href="Inference.html#cb58-7" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
-<span id="cb58-8"><a href="Inference.html#cb58-8" tabindex="-1"></a>considered.variables<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
-<span id="cb58-9"><a href="Inference.html#cb58-9" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
-<span id="cb58-10"><a href="Inference.html#cb58-10" tabindex="-1"></a><span class="co"># ===================================</span></span>
-<span id="cb58-11"><a href="Inference.html#cb58-11" tabindex="-1"></a><span class="co"># CEE with bootstrap</span></span>
-<span id="cb58-12"><a href="Inference.html#cb58-12" tabindex="-1"></a><span class="co"># ===================================</span></span>
-<span id="cb58-13"><a href="Inference.html#cb58-13" tabindex="-1"></a>res.svar.ordering <span class="ot">&lt;-</span></span>
-<span id="cb58-14"><a href="Inference.html#cb58-14" tabindex="-1"></a>  <span class="fu">svar.ordering</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
-<span id="cb58-15"><a href="Inference.html#cb58-15" tabindex="-1"></a>                <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
-<span id="cb58-16"><a href="Inference.html#cb58-16" tabindex="-1"></a>                <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
-<span id="cb58-17"><a href="Inference.html#cb58-17" tabindex="-1"></a>                <span class="at">inference =</span> <span class="dv">2</span>,<span class="co"># 0 -&gt; no inference, 1 -&gt; parametric bootstr.,</span></span>
-<span id="cb58-18"><a href="Inference.html#cb58-18" tabindex="-1"></a>                <span class="co"># 2 &lt;- non-parametric bootstrap, 3 &lt;- monte carlo,</span></span>
-<span id="cb58-19"><a href="Inference.html#cb58-19" tabindex="-1"></a>                <span class="co"># 4 &lt;- bootstrap-after-bootstrap</span></span>
-<span id="cb58-20"><a href="Inference.html#cb58-20" tabindex="-1"></a>                <span class="at">nb.draws =</span> <span class="dv">200</span>,</span>
-<span id="cb58-21"><a href="Inference.html#cb58-21" tabindex="-1"></a>                <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
-<span id="cb58-22"><a href="Inference.html#cb58-22" tabindex="-1"></a>                <span class="at">indic.plot =</span> <span class="dv">1</span> <span class="co"># Plots are displayed if = 1.</span></span>
-<span id="cb58-23"><a href="Inference.html#cb58-23" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="Inference.html#cb59-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars);<span class="fu">library</span>(Matrix)</span>
+<span id="cb59-2"><a href="Inference.html#cb59-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
+<span id="cb59-3"><a href="Inference.html#cb59-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span></span>
+<span id="cb59-4"><a href="Inference.html#cb59-4" tabindex="-1"></a>Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
+<span id="cb59-5"><a href="Inference.html#cb59-5" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
+<span id="cb59-6"><a href="Inference.html#cb59-6" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
+<span id="cb59-7"><a href="Inference.html#cb59-7" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
+<span id="cb59-8"><a href="Inference.html#cb59-8" tabindex="-1"></a>considered.variables<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
+<span id="cb59-9"><a href="Inference.html#cb59-9" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
+<span id="cb59-10"><a href="Inference.html#cb59-10" tabindex="-1"></a><span class="co"># ===================================</span></span>
+<span id="cb59-11"><a href="Inference.html#cb59-11" tabindex="-1"></a><span class="co"># CEE with bootstrap</span></span>
+<span id="cb59-12"><a href="Inference.html#cb59-12" tabindex="-1"></a><span class="co"># ===================================</span></span>
+<span id="cb59-13"><a href="Inference.html#cb59-13" tabindex="-1"></a>res.svar.ordering <span class="ot">&lt;-</span></span>
+<span id="cb59-14"><a href="Inference.html#cb59-14" tabindex="-1"></a>  <span class="fu">svar.ordering</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
+<span id="cb59-15"><a href="Inference.html#cb59-15" tabindex="-1"></a>                <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
+<span id="cb59-16"><a href="Inference.html#cb59-16" tabindex="-1"></a>                <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
+<span id="cb59-17"><a href="Inference.html#cb59-17" tabindex="-1"></a>                <span class="at">inference =</span> <span class="dv">2</span>,<span class="co"># 0 -&gt; no inference, 1 -&gt; parametric bootstr.,</span></span>
+<span id="cb59-18"><a href="Inference.html#cb59-18" tabindex="-1"></a>                <span class="co"># 2 &lt;- non-parametric bootstrap, 3 &lt;- monte carlo,</span></span>
+<span id="cb59-19"><a href="Inference.html#cb59-19" tabindex="-1"></a>                <span class="co"># 4 &lt;- bootstrap-after-bootstrap</span></span>
+<span id="cb59-20"><a href="Inference.html#cb59-20" tabindex="-1"></a>                <span class="at">nb.draws =</span> <span class="dv">200</span>,</span>
+<span id="cb59-21"><a href="Inference.html#cb59-21" tabindex="-1"></a>                <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
+<span id="cb59-22"><a href="Inference.html#cb59-22" tabindex="-1"></a>                <span class="at">indic.plot =</span> <span class="dv">1</span> <span class="co"># Plots are displayed if = 1.</span></span>
+<span id="cb59-23"><a href="Inference.html#cb59-23" tabindex="-1"></a>  )</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:inference2"></span>
 <img src="IdentifStructShocks_files/figure-html/inference2-1.png" alt="IRF associated with a monetary policy shock; bootstrap method." width="95%" />
@@ -477,9 +477,9 @@ Figure 3.3: IRF associated with a monetary policy shock; bootstrap method.
 </p>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb59"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb59-1"><a href="Inference.html#cb59-1" tabindex="-1"></a>IRFs.ordering.bootstrap <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>IRFs</span>
-<span id="cb59-2"><a href="Inference.html#cb59-2" tabindex="-1"></a>median.IRFs.ordering.bootstrap <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>all.CI.median</span>
-<span id="cb59-3"><a href="Inference.html#cb59-3" tabindex="-1"></a>simulated.IRFs.ordering.bootstrap <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>simulated.IRFs</span></code></pre></div>
+<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="Inference.html#cb60-1" tabindex="-1"></a>IRFs.ordering.bootstrap <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>IRFs</span>
+<span id="cb60-2"><a href="Inference.html#cb60-2" tabindex="-1"></a>median.IRFs.ordering.bootstrap <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>all.CI.median</span>
+<span id="cb60-3"><a href="Inference.html#cb60-3" tabindex="-1"></a>simulated.IRFs.ordering.bootstrap <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>simulated.IRFs</span></code></pre></div>
 </details>
 </div>
 <div id="BootstrapAfter" class="section level2 hasAnchor" number="3.4">
@@ -487,20 +487,20 @@ Figure 3.3: IRF associated with a monetary policy shock; bootstrap method.
 <p>The previous simple bootstrapping procedure deals with non-normality and small sample distribution, since we use the actual residuals. However, it does not deal with the <em>small-sample bias</em>, stemming, in particular, from small-sample bias associated with OLS coefficient estimates <span class="math inline">\(\{\widehat{\Phi}_j\}_{j=1,..,p}\)</span>.</p>
 <p>The code below illustrates the small-sample bias.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb60"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb60-1"><a href="Inference.html#cb60-1" tabindex="-1"></a><span class="co"># Distribution of coefficients stemming from non-parametric bootstrap</span></span>
-<span id="cb60-2"><a href="Inference.html#cb60-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(considered.variables)</span>
-<span id="cb60-3"><a href="Inference.html#cb60-3" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="dv">5</span> <span class="co"># array row 5 is response horizon 4</span></span>
-<span id="cb60-4"><a href="Inference.html#cb60-4" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="fu">ifelse</span>(<span class="fu">round</span>(n<span class="sc">/</span><span class="dv">2</span>)<span class="sc">==</span>n<span class="sc">/</span><span class="dv">2</span>,n<span class="sc">/</span><span class="dv">2</span>,(n<span class="sc">+</span><span class="dv">1</span>)<span class="sc">/</span><span class="dv">2</span>)))</span>
-<span id="cb60-5"><a href="Inference.html#cb60-5" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
-<span id="cb60-6"><a href="Inference.html#cb60-6" tabindex="-1"></a>  <span class="fu">hist</span>(simulated.IRFs.ordering.bootstrap[h,i,],<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb60-7"><a href="Inference.html#cb60-7" tabindex="-1"></a>       <span class="at">main=</span><span class="fu">paste</span>(<span class="st">&quot;Effect at h = &quot;</span>,h,<span class="st">&quot; on &quot;</span>,</span>
-<span id="cb60-8"><a href="Inference.html#cb60-8" tabindex="-1"></a>                  considered.variables[i],<span class="at">sep=</span><span class="st">&quot;&quot;</span>),<span class="at">cex.main=</span>.<span class="dv">9</span>)</span>
-<span id="cb60-9"><a href="Inference.html#cb60-9" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="fu">array</span>(<span class="fu">c</span>(IRFs.ordering.bootstrap[h,i],</span>
-<span id="cb60-10"><a href="Inference.html#cb60-10" tabindex="-1"></a>                IRFs.ordering.bootstrap[h,i],<span class="dv">0</span>,<span class="dv">100</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)),<span class="at">col=</span><span class="st">&quot;red&quot;</span>)</span>
-<span id="cb60-11"><a href="Inference.html#cb60-11" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="fu">array</span>(<span class="fu">c</span>(median.IRFs.ordering.bootstrap[h,i],</span>
-<span id="cb60-12"><a href="Inference.html#cb60-12" tabindex="-1"></a>                median.IRFs.ordering.bootstrap[h,i],<span class="dv">0</span>,<span class="dv">100</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)),<span class="at">col=</span><span class="st">&quot;blue&quot;</span>)</span>
-<span id="cb60-13"><a href="Inference.html#cb60-13" tabindex="-1"></a>  <span class="fu">text</span>(IRFs.ordering.bootstrap[h,i],<span class="dv">25</span>,<span class="at">label=</span><span class="st">&quot;Estimated response&quot;</span>,<span class="at">col=</span><span class="st">&quot;red&quot;</span>)</span>
-<span id="cb60-14"><a href="Inference.html#cb60-14" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="Inference.html#cb61-1" tabindex="-1"></a><span class="co"># Distribution of coefficients stemming from non-parametric bootstrap</span></span>
+<span id="cb61-2"><a href="Inference.html#cb61-2" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(considered.variables)</span>
+<span id="cb61-3"><a href="Inference.html#cb61-3" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="dv">5</span> <span class="co"># array row 5 is response horizon 4</span></span>
+<span id="cb61-4"><a href="Inference.html#cb61-4" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="fu">ifelse</span>(<span class="fu">round</span>(n<span class="sc">/</span><span class="dv">2</span>)<span class="sc">==</span>n<span class="sc">/</span><span class="dv">2</span>,n<span class="sc">/</span><span class="dv">2</span>,(n<span class="sc">+</span><span class="dv">1</span>)<span class="sc">/</span><span class="dv">2</span>)))</span>
+<span id="cb61-5"><a href="Inference.html#cb61-5" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
+<span id="cb61-6"><a href="Inference.html#cb61-6" tabindex="-1"></a>  <span class="fu">hist</span>(simulated.IRFs.ordering.bootstrap[h,i,],<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb61-7"><a href="Inference.html#cb61-7" tabindex="-1"></a>       <span class="at">main=</span><span class="fu">paste</span>(<span class="st">&quot;Effect at h = &quot;</span>,h,<span class="st">&quot; on &quot;</span>,</span>
+<span id="cb61-8"><a href="Inference.html#cb61-8" tabindex="-1"></a>                  considered.variables[i],<span class="at">sep=</span><span class="st">&quot;&quot;</span>),<span class="at">cex.main=</span>.<span class="dv">9</span>)</span>
+<span id="cb61-9"><a href="Inference.html#cb61-9" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="fu">array</span>(<span class="fu">c</span>(IRFs.ordering.bootstrap[h,i],</span>
+<span id="cb61-10"><a href="Inference.html#cb61-10" tabindex="-1"></a>                IRFs.ordering.bootstrap[h,i],<span class="dv">0</span>,<span class="dv">100</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)),<span class="at">col=</span><span class="st">&quot;red&quot;</span>)</span>
+<span id="cb61-11"><a href="Inference.html#cb61-11" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="fu">array</span>(<span class="fu">c</span>(median.IRFs.ordering.bootstrap[h,i],</span>
+<span id="cb61-12"><a href="Inference.html#cb61-12" tabindex="-1"></a>                median.IRFs.ordering.bootstrap[h,i],<span class="dv">0</span>,<span class="dv">100</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)),<span class="at">col=</span><span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb61-13"><a href="Inference.html#cb61-13" tabindex="-1"></a>  <span class="fu">text</span>(IRFs.ordering.bootstrap[h,i],<span class="dv">25</span>,<span class="at">label=</span><span class="st">&quot;Estimated response&quot;</span>,<span class="at">col=</span><span class="st">&quot;red&quot;</span>)</span>
+<span id="cb61-14"><a href="Inference.html#cb61-14" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:inference3"></span>
 <img src="IdentifStructShocks_files/figure-html/inference3-1.png" alt="Estimated response and its bootstrap sampling approximation at horizon four. These are IRFs, not autoregressive coefficients." width="95%" />
@@ -511,35 +511,35 @@ Figure 3.4: Estimated response and its bootstrap sampling approximation at horiz
 <p>The bootstrap IRF distribution need not be centered on the fitted IRF. One artificial sample illustrates a discrepancy; it is not itself a Monte Carlo coverage study.</p>
 <p>In the following code, we perform the VAR estimation and bootstrap inference after generating artificial data. We can then compare the IRFs and confidence intervals to the ``true’’ parameters used to generate the data.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb61"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb61-1"><a href="Inference.html#cb61-1" tabindex="-1"></a><span class="co"># Simulate a small sample</span></span>
-<span id="cb61-2"><a href="Inference.html#cb61-2" tabindex="-1"></a>est.VAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(y,<span class="at">p=</span><span class="dv">3</span>)</span>
-<span id="cb61-3"><a href="Inference.html#cb61-3" tabindex="-1"></a>Phi     <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(est.VAR)</span>
-<span id="cb61-4"><a href="Inference.html#cb61-4" tabindex="-1"></a>cst     <span class="ot">&lt;-</span> <span class="fu">Bcoef</span>(est.VAR)[,<span class="dv">3</span><span class="sc">*</span>n<span class="sc">+</span><span class="dv">1</span>]</span>
-<span id="cb61-5"><a href="Inference.html#cb61-5" tabindex="-1"></a>resids  <span class="ot">&lt;-</span> <span class="fu">residuals</span>(est.VAR)</span>
-<span id="cb61-6"><a href="Inference.html#cb61-6" tabindex="-1"></a>Omega   <span class="ot">&lt;-</span> <span class="fu">var</span>(resids)</span>
-<span id="cb61-7"><a href="Inference.html#cb61-7" tabindex="-1"></a>B.hat   <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega))</span>
-<span id="cb61-8"><a href="Inference.html#cb61-8" tabindex="-1"></a>y0.star <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
-<span id="cb61-9"><a href="Inference.html#cb61-9" tabindex="-1"></a><span class="cf">for</span>(k <span class="cf">in</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">1</span>){</span>
-<span id="cb61-10"><a href="Inference.html#cb61-10" tabindex="-1"></a>  y0.star <span class="ot">&lt;-</span> <span class="fu">c</span>(y0.star,y[k,])</span>
-<span id="cb61-11"><a href="Inference.html#cb61-11" tabindex="-1"></a>}</span>
-<span id="cb61-12"><a href="Inference.html#cb61-12" tabindex="-1"></a>small.sample <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c=</span>cst,</span>
-<span id="cb61-13"><a href="Inference.html#cb61-13" tabindex="-1"></a>                          Phi,</span>
-<span id="cb61-14"><a href="Inference.html#cb61-14" tabindex="-1"></a>                          B.hat,</span>
-<span id="cb61-15"><a href="Inference.html#cb61-15" tabindex="-1"></a>                          <span class="at">nb.sim =</span> <span class="dv">100</span>,</span>
-<span id="cb61-16"><a href="Inference.html#cb61-16" tabindex="-1"></a>                          y0.star,</span>
-<span id="cb61-17"><a href="Inference.html#cb61-17" tabindex="-1"></a>                          <span class="at">indic.IRF =</span> <span class="dv">0</span>)</span>
-<span id="cb61-18"><a href="Inference.html#cb61-18" tabindex="-1"></a><span class="fu">colnames</span>(small.sample)  <span class="ot">&lt;-</span> considered.variables</span>
-<span id="cb61-19"><a href="Inference.html#cb61-19" tabindex="-1"></a><span class="co"># Estimate the VAR with the small sample</span></span>
-<span id="cb61-20"><a href="Inference.html#cb61-20" tabindex="-1"></a>res.svar.small.sample <span class="ot">&lt;-</span></span>
-<span id="cb61-21"><a href="Inference.html#cb61-21" tabindex="-1"></a>  <span class="fu">svar.ordering</span>(small.sample,<span class="at">p=</span><span class="dv">3</span>,</span>
-<span id="cb61-22"><a href="Inference.html#cb61-22" tabindex="-1"></a>                <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
-<span id="cb61-23"><a href="Inference.html#cb61-23" tabindex="-1"></a>                <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
-<span id="cb61-24"><a href="Inference.html#cb61-24" tabindex="-1"></a>                <span class="at">inference =</span> <span class="dv">2</span>,<span class="co"># 0 -&gt; no inference, 1 -&gt; parametric bootstr.,</span></span>
-<span id="cb61-25"><a href="Inference.html#cb61-25" tabindex="-1"></a>                <span class="co"># 2 &lt;- non-parametric bootstrap, 3 &lt;- monte carlo</span></span>
-<span id="cb61-26"><a href="Inference.html#cb61-26" tabindex="-1"></a>                <span class="at">nb.draws =</span> <span class="dv">200</span>,</span>
-<span id="cb61-27"><a href="Inference.html#cb61-27" tabindex="-1"></a>                <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
-<span id="cb61-28"><a href="Inference.html#cb61-28" tabindex="-1"></a>                <span class="at">indic.plot =</span> <span class="dv">1</span> <span class="co"># Plots are displayed if = 1.</span></span>
-<span id="cb61-29"><a href="Inference.html#cb61-29" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="Inference.html#cb62-1" tabindex="-1"></a><span class="co"># Simulate a small sample</span></span>
+<span id="cb62-2"><a href="Inference.html#cb62-2" tabindex="-1"></a>est.VAR <span class="ot">&lt;-</span> <span class="fu">VAR</span>(y,<span class="at">p=</span><span class="dv">3</span>)</span>
+<span id="cb62-3"><a href="Inference.html#cb62-3" tabindex="-1"></a>Phi     <span class="ot">&lt;-</span> <span class="fu">Acoef</span>(est.VAR)</span>
+<span id="cb62-4"><a href="Inference.html#cb62-4" tabindex="-1"></a>cst     <span class="ot">&lt;-</span> <span class="fu">Bcoef</span>(est.VAR)[,<span class="dv">3</span><span class="sc">*</span>n<span class="sc">+</span><span class="dv">1</span>]</span>
+<span id="cb62-5"><a href="Inference.html#cb62-5" tabindex="-1"></a>resids  <span class="ot">&lt;-</span> <span class="fu">residuals</span>(est.VAR)</span>
+<span id="cb62-6"><a href="Inference.html#cb62-6" tabindex="-1"></a>Omega   <span class="ot">&lt;-</span> <span class="fu">var</span>(resids)</span>
+<span id="cb62-7"><a href="Inference.html#cb62-7" tabindex="-1"></a>B.hat   <span class="ot">&lt;-</span> <span class="fu">t</span>(<span class="fu">chol</span>(Omega))</span>
+<span id="cb62-8"><a href="Inference.html#cb62-8" tabindex="-1"></a>y0.star <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb62-9"><a href="Inference.html#cb62-9" tabindex="-1"></a><span class="cf">for</span>(k <span class="cf">in</span> <span class="dv">3</span><span class="sc">:</span><span class="dv">1</span>){</span>
+<span id="cb62-10"><a href="Inference.html#cb62-10" tabindex="-1"></a>  y0.star <span class="ot">&lt;-</span> <span class="fu">c</span>(y0.star,y[k,])</span>
+<span id="cb62-11"><a href="Inference.html#cb62-11" tabindex="-1"></a>}</span>
+<span id="cb62-12"><a href="Inference.html#cb62-12" tabindex="-1"></a>small.sample <span class="ot">&lt;-</span> <span class="fu">simul.VAR</span>(<span class="at">c=</span>cst,</span>
+<span id="cb62-13"><a href="Inference.html#cb62-13" tabindex="-1"></a>                          Phi,</span>
+<span id="cb62-14"><a href="Inference.html#cb62-14" tabindex="-1"></a>                          B.hat,</span>
+<span id="cb62-15"><a href="Inference.html#cb62-15" tabindex="-1"></a>                          <span class="at">nb.sim =</span> <span class="dv">100</span>,</span>
+<span id="cb62-16"><a href="Inference.html#cb62-16" tabindex="-1"></a>                          y0.star,</span>
+<span id="cb62-17"><a href="Inference.html#cb62-17" tabindex="-1"></a>                          <span class="at">indic.IRF =</span> <span class="dv">0</span>)</span>
+<span id="cb62-18"><a href="Inference.html#cb62-18" tabindex="-1"></a><span class="fu">colnames</span>(small.sample)  <span class="ot">&lt;-</span> considered.variables</span>
+<span id="cb62-19"><a href="Inference.html#cb62-19" tabindex="-1"></a><span class="co"># Estimate the VAR with the small sample</span></span>
+<span id="cb62-20"><a href="Inference.html#cb62-20" tabindex="-1"></a>res.svar.small.sample <span class="ot">&lt;-</span></span>
+<span id="cb62-21"><a href="Inference.html#cb62-21" tabindex="-1"></a>  <span class="fu">svar.ordering</span>(small.sample,<span class="at">p=</span><span class="dv">3</span>,</span>
+<span id="cb62-22"><a href="Inference.html#cb62-22" tabindex="-1"></a>                <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
+<span id="cb62-23"><a href="Inference.html#cb62-23" tabindex="-1"></a>                <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
+<span id="cb62-24"><a href="Inference.html#cb62-24" tabindex="-1"></a>                <span class="at">inference =</span> <span class="dv">2</span>,<span class="co"># 0 -&gt; no inference, 1 -&gt; parametric bootstr.,</span></span>
+<span id="cb62-25"><a href="Inference.html#cb62-25" tabindex="-1"></a>                <span class="co"># 2 &lt;- non-parametric bootstrap, 3 &lt;- monte carlo</span></span>
+<span id="cb62-26"><a href="Inference.html#cb62-26" tabindex="-1"></a>                <span class="at">nb.draws =</span> <span class="dv">200</span>,</span>
+<span id="cb62-27"><a href="Inference.html#cb62-27" tabindex="-1"></a>                <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
+<span id="cb62-28"><a href="Inference.html#cb62-28" tabindex="-1"></a>                <span class="at">indic.plot =</span> <span class="dv">1</span> <span class="co"># Plots are displayed if = 1.</span></span>
+<span id="cb62-29"><a href="Inference.html#cb62-29" tabindex="-1"></a>  )</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:inference4"></span>
 <img src="IdentifStructShocks_files/figure-html/inference4-1.png" alt="Simulated IRF associated with a monetary policy shock." width="95%" />
@@ -548,39 +548,39 @@ Figure 3.5: Simulated IRF associated with a monetary policy shock.
 </p>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb62"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb62-1"><a href="Inference.html#cb62-1" tabindex="-1"></a>IRFs.small.sample <span class="ot">&lt;-</span> res.svar.small.sample<span class="sc">$</span>IRFs</span>
-<span id="cb62-2"><a href="Inference.html#cb62-2" tabindex="-1"></a>median.IRFs.small.sample <span class="ot">&lt;-</span> res.svar.small.sample<span class="sc">$</span>all.CI.median</span>
-<span id="cb62-3"><a href="Inference.html#cb62-3" tabindex="-1"></a>simulated.IRFs.small.sample <span class="ot">&lt;-</span> res.svar.small.sample<span class="sc">$</span>simulated.IRFs</span></code></pre></div>
+<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="Inference.html#cb63-1" tabindex="-1"></a>IRFs.small.sample <span class="ot">&lt;-</span> res.svar.small.sample<span class="sc">$</span>IRFs</span>
+<span id="cb63-2"><a href="Inference.html#cb63-2" tabindex="-1"></a>median.IRFs.small.sample <span class="ot">&lt;-</span> res.svar.small.sample<span class="sc">$</span>all.CI.median</span>
+<span id="cb63-3"><a href="Inference.html#cb63-3" tabindex="-1"></a>simulated.IRFs.small.sample <span class="ot">&lt;-</span> res.svar.small.sample<span class="sc">$</span>simulated.IRFs</span></code></pre></div>
 </details>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb63"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb63-1"><a href="Inference.html#cb63-1" tabindex="-1"></a><span class="co"># True IRFs</span></span>
-<span id="cb63-2"><a href="Inference.html#cb63-2" tabindex="-1"></a>res.svar.ordering <span class="ot">&lt;-</span></span>
-<span id="cb63-3"><a href="Inference.html#cb63-3" tabindex="-1"></a>  <span class="fu">svar.ordering</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
-<span id="cb63-4"><a href="Inference.html#cb63-4" tabindex="-1"></a>                <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
-<span id="cb63-5"><a href="Inference.html#cb63-5" tabindex="-1"></a>                <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
-<span id="cb63-6"><a href="Inference.html#cb63-6" tabindex="-1"></a>                <span class="at">inference =</span> <span class="dv">0</span>,<span class="co"># 0 -&gt; no inference, 1 -&gt; parametric bootstr.,</span></span>
-<span id="cb63-7"><a href="Inference.html#cb63-7" tabindex="-1"></a>                <span class="co"># 2 &lt;- non-parametric bootstrap, 3 &lt;- monte carlo,</span></span>
-<span id="cb63-8"><a href="Inference.html#cb63-8" tabindex="-1"></a>                <span class="co"># 4 &lt;- bootstrap-after-bootstrap</span></span>
-<span id="cb63-9"><a href="Inference.html#cb63-9" tabindex="-1"></a>                <span class="at">indic.plot =</span> <span class="dv">0</span> <span class="co"># Plots are displayed if = 1.</span></span>
-<span id="cb63-10"><a href="Inference.html#cb63-10" tabindex="-1"></a>  )</span>
-<span id="cb63-11"><a href="Inference.html#cb63-11" tabindex="-1"></a>IRFs.ordering.true <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>IRFs</span>
-<span id="cb63-12"><a href="Inference.html#cb63-12" tabindex="-1"></a></span>
-<span id="cb63-13"><a href="Inference.html#cb63-13" tabindex="-1"></a><span class="co"># Distribution of coefficients resulting from the small sample VAR</span></span>
-<span id="cb63-14"><a href="Inference.html#cb63-14" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="dv">5</span> <span class="co"># array row 5 is response horizon 4</span></span>
-<span id="cb63-15"><a href="Inference.html#cb63-15" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="fu">ifelse</span>(<span class="fu">round</span>(n<span class="sc">/</span><span class="dv">2</span>)<span class="sc">==</span>n<span class="sc">/</span><span class="dv">2</span>,n<span class="sc">/</span><span class="dv">2</span>,(n<span class="sc">+</span><span class="dv">1</span>)<span class="sc">/</span><span class="dv">2</span>)))</span>
-<span id="cb63-16"><a href="Inference.html#cb63-16" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
-<span id="cb63-17"><a href="Inference.html#cb63-17" tabindex="-1"></a>  <span class="fu">hist</span>(simulated.IRFs.small.sample[h,i,],<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
-<span id="cb63-18"><a href="Inference.html#cb63-18" tabindex="-1"></a>       <span class="at">main=</span><span class="fu">paste</span>(<span class="st">&quot;Effect at h = &quot;</span>,h,<span class="st">&quot; on &quot;</span>,</span>
-<span id="cb63-19"><a href="Inference.html#cb63-19" tabindex="-1"></a>                  considered.variables[i],<span class="at">sep=</span><span class="st">&quot;&quot;</span>),<span class="at">cex.main=</span>.<span class="dv">9</span>)</span>
-<span id="cb63-20"><a href="Inference.html#cb63-20" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="fu">array</span>(<span class="fu">c</span>(IRFs.small.sample[h,i],</span>
-<span id="cb63-21"><a href="Inference.html#cb63-21" tabindex="-1"></a>                IRFs.small.sample[h,i],<span class="dv">0</span>,<span class="dv">100</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)),<span class="at">col=</span><span class="st">&quot;red&quot;</span>)</span>
-<span id="cb63-22"><a href="Inference.html#cb63-22" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="fu">array</span>(<span class="fu">c</span>(median.IRFs.small.sample[h,i],</span>
-<span id="cb63-23"><a href="Inference.html#cb63-23" tabindex="-1"></a>                median.IRFs.small.sample[h,i],<span class="dv">0</span>,<span class="dv">100</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)),<span class="at">col=</span><span class="st">&quot;blue&quot;</span>)</span>
-<span id="cb63-24"><a href="Inference.html#cb63-24" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="fu">array</span>(<span class="fu">c</span>(IRFs.ordering.true[h,i],</span>
-<span id="cb63-25"><a href="Inference.html#cb63-25" tabindex="-1"></a>                IRFs.ordering.true[h,i],<span class="dv">0</span>,<span class="dv">100</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)),<span class="at">col=</span><span class="st">&quot;black&quot;</span>)</span>
-<span id="cb63-26"><a href="Inference.html#cb63-26" tabindex="-1"></a>  <span class="fu">text</span>(IRFs.small.sample[h,i],<span class="dv">25</span>,<span class="at">label=</span><span class="st">&quot;Estimated response&quot;</span>,<span class="at">col=</span><span class="st">&quot;red&quot;</span>)</span>
-<span id="cb63-27"><a href="Inference.html#cb63-27" tabindex="-1"></a>  <span class="fu">text</span>(IRFs.ordering.true[h,i],<span class="dv">30</span>,<span class="at">label=</span><span class="st">&quot;True coef.&quot;</span>,<span class="at">col=</span><span class="st">&quot;black&quot;</span>)</span>
-<span id="cb63-28"><a href="Inference.html#cb63-28" tabindex="-1"></a>}</span></code></pre></div>
+<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="Inference.html#cb64-1" tabindex="-1"></a><span class="co"># True IRFs</span></span>
+<span id="cb64-2"><a href="Inference.html#cb64-2" tabindex="-1"></a>res.svar.ordering <span class="ot">&lt;-</span></span>
+<span id="cb64-3"><a href="Inference.html#cb64-3" tabindex="-1"></a>  <span class="fu">svar.ordering</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
+<span id="cb64-4"><a href="Inference.html#cb64-4" tabindex="-1"></a>                <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
+<span id="cb64-5"><a href="Inference.html#cb64-5" tabindex="-1"></a>                <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
+<span id="cb64-6"><a href="Inference.html#cb64-6" tabindex="-1"></a>                <span class="at">inference =</span> <span class="dv">0</span>,<span class="co"># 0 -&gt; no inference, 1 -&gt; parametric bootstr.,</span></span>
+<span id="cb64-7"><a href="Inference.html#cb64-7" tabindex="-1"></a>                <span class="co"># 2 &lt;- non-parametric bootstrap, 3 &lt;- monte carlo,</span></span>
+<span id="cb64-8"><a href="Inference.html#cb64-8" tabindex="-1"></a>                <span class="co"># 4 &lt;- bootstrap-after-bootstrap</span></span>
+<span id="cb64-9"><a href="Inference.html#cb64-9" tabindex="-1"></a>                <span class="at">indic.plot =</span> <span class="dv">0</span> <span class="co"># Plots are displayed if = 1.</span></span>
+<span id="cb64-10"><a href="Inference.html#cb64-10" tabindex="-1"></a>  )</span>
+<span id="cb64-11"><a href="Inference.html#cb64-11" tabindex="-1"></a>IRFs.ordering.true <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>IRFs</span>
+<span id="cb64-12"><a href="Inference.html#cb64-12" tabindex="-1"></a></span>
+<span id="cb64-13"><a href="Inference.html#cb64-13" tabindex="-1"></a><span class="co"># Distribution of coefficients resulting from the small sample VAR</span></span>
+<span id="cb64-14"><a href="Inference.html#cb64-14" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="dv">5</span> <span class="co"># array row 5 is response horizon 4</span></span>
+<span id="cb64-15"><a href="Inference.html#cb64-15" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow=</span><span class="fu">c</span>(<span class="dv">2</span>,<span class="fu">ifelse</span>(<span class="fu">round</span>(n<span class="sc">/</span><span class="dv">2</span>)<span class="sc">==</span>n<span class="sc">/</span><span class="dv">2</span>,n<span class="sc">/</span><span class="dv">2</span>,(n<span class="sc">+</span><span class="dv">1</span>)<span class="sc">/</span><span class="dv">2</span>)))</span>
+<span id="cb64-16"><a href="Inference.html#cb64-16" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
+<span id="cb64-17"><a href="Inference.html#cb64-17" tabindex="-1"></a>  <span class="fu">hist</span>(simulated.IRFs.small.sample[h,i,],<span class="at">xlab=</span><span class="st">&quot;&quot;</span>,<span class="at">ylab=</span><span class="st">&quot;&quot;</span>,</span>
+<span id="cb64-18"><a href="Inference.html#cb64-18" tabindex="-1"></a>       <span class="at">main=</span><span class="fu">paste</span>(<span class="st">&quot;Effect at h = &quot;</span>,h,<span class="st">&quot; on &quot;</span>,</span>
+<span id="cb64-19"><a href="Inference.html#cb64-19" tabindex="-1"></a>                  considered.variables[i],<span class="at">sep=</span><span class="st">&quot;&quot;</span>),<span class="at">cex.main=</span>.<span class="dv">9</span>)</span>
+<span id="cb64-20"><a href="Inference.html#cb64-20" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="fu">array</span>(<span class="fu">c</span>(IRFs.small.sample[h,i],</span>
+<span id="cb64-21"><a href="Inference.html#cb64-21" tabindex="-1"></a>                IRFs.small.sample[h,i],<span class="dv">0</span>,<span class="dv">100</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)),<span class="at">col=</span><span class="st">&quot;red&quot;</span>)</span>
+<span id="cb64-22"><a href="Inference.html#cb64-22" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="fu">array</span>(<span class="fu">c</span>(median.IRFs.small.sample[h,i],</span>
+<span id="cb64-23"><a href="Inference.html#cb64-23" tabindex="-1"></a>                median.IRFs.small.sample[h,i],<span class="dv">0</span>,<span class="dv">100</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)),<span class="at">col=</span><span class="st">&quot;blue&quot;</span>)</span>
+<span id="cb64-24"><a href="Inference.html#cb64-24" tabindex="-1"></a>  <span class="fu">lines</span>(<span class="fu">array</span>(<span class="fu">c</span>(IRFs.ordering.true[h,i],</span>
+<span id="cb64-25"><a href="Inference.html#cb64-25" tabindex="-1"></a>                IRFs.ordering.true[h,i],<span class="dv">0</span>,<span class="dv">100</span>),<span class="fu">c</span>(<span class="dv">2</span>,<span class="dv">2</span>)),<span class="at">col=</span><span class="st">&quot;black&quot;</span>)</span>
+<span id="cb64-26"><a href="Inference.html#cb64-26" tabindex="-1"></a>  <span class="fu">text</span>(IRFs.small.sample[h,i],<span class="dv">25</span>,<span class="at">label=</span><span class="st">&quot;Estimated response&quot;</span>,<span class="at">col=</span><span class="st">&quot;red&quot;</span>)</span>
+<span id="cb64-27"><a href="Inference.html#cb64-27" tabindex="-1"></a>  <span class="fu">text</span>(IRFs.ordering.true[h,i],<span class="dv">30</span>,<span class="at">label=</span><span class="st">&quot;True coef.&quot;</span>,<span class="at">col=</span><span class="st">&quot;black&quot;</span>)</span>
+<span id="cb64-28"><a href="Inference.html#cb64-28" tabindex="-1"></a>}</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:inference5"></span>
 <img src="IdentifStructShocks_files/figure-html/inference5-1.png" alt="Monetary-policy responses under recursive identification: artificial-sample comparison or bias-corrected bootstrap." width="95%" />
@@ -624,29 +624,29 @@ y_t^{(k)}=\widetilde{\Phi}_1 y_{t-1}^{(k)} + \dots + \widetilde{\Phi}_p y_{t-p}^
 <p>For a stable original fit, test the spectral radius of the bias-corrected companion matrix. If it is at least one, replace the fixed estimated bias by <span class="math inline">\(\delta\widehat\Theta_j\)</span>, with <span class="math inline">\(\delta=1,.99,.98,\ldots,0\)</span>, until stability is restored. The weight multiplies the <strong>original</strong> bias each time; it must not compound successive shrinkage factors. Apply the corresponding stability rule to corrected bootstrap estimates; an unstable uncorrected bootstrap fit receives no stationarity-based bias correction. This procedure is intended for a stationary data-generating model, not as a cure for a genuine unit root.</p>
 <p>The following code implements the bootstrap-after-bootrap method.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb64"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb64-1"><a href="Inference.html#cb64-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars);<span class="fu">library</span>(Matrix)</span>
-<span id="cb64-2"><a href="Inference.html#cb64-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
-<span id="cb64-3"><a href="Inference.html#cb64-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span></span>
-<span id="cb64-4"><a href="Inference.html#cb64-4" tabindex="-1"></a>Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
-<span id="cb64-5"><a href="Inference.html#cb64-5" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
-<span id="cb64-6"><a href="Inference.html#cb64-6" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
-<span id="cb64-7"><a href="Inference.html#cb64-7" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
-<span id="cb64-8"><a href="Inference.html#cb64-8" tabindex="-1"></a>considered.variables<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
-<span id="cb64-9"><a href="Inference.html#cb64-9" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
-<span id="cb64-10"><a href="Inference.html#cb64-10" tabindex="-1"></a><span class="co"># ===================================</span></span>
-<span id="cb64-11"><a href="Inference.html#cb64-11" tabindex="-1"></a><span class="co"># CEE with bootstrap-after-bootstrap</span></span>
-<span id="cb64-12"><a href="Inference.html#cb64-12" tabindex="-1"></a><span class="co"># ===================================</span></span>
-<span id="cb64-13"><a href="Inference.html#cb64-13" tabindex="-1"></a>res.svar.ordering <span class="ot">&lt;-</span></span>
-<span id="cb64-14"><a href="Inference.html#cb64-14" tabindex="-1"></a>  <span class="fu">svar.ordering</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
-<span id="cb64-15"><a href="Inference.html#cb64-15" tabindex="-1"></a>                <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
-<span id="cb64-16"><a href="Inference.html#cb64-16" tabindex="-1"></a>                <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
-<span id="cb64-17"><a href="Inference.html#cb64-17" tabindex="-1"></a>                <span class="at">inference =</span> <span class="dv">4</span>,<span class="co"># 0 -&gt; no inference, 1 -&gt; parametric bootstr.,</span></span>
-<span id="cb64-18"><a href="Inference.html#cb64-18" tabindex="-1"></a>                <span class="co"># 2 &lt;- non-parametric bootstrap, 3 &lt;- monte carlo,</span></span>
-<span id="cb64-19"><a href="Inference.html#cb64-19" tabindex="-1"></a>                <span class="co"># 4 &lt;- bootstrap-after-bootstrap</span></span>
-<span id="cb64-20"><a href="Inference.html#cb64-20" tabindex="-1"></a>                <span class="at">nb.draws =</span> <span class="dv">200</span>,</span>
-<span id="cb64-21"><a href="Inference.html#cb64-21" tabindex="-1"></a>                <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
-<span id="cb64-22"><a href="Inference.html#cb64-22" tabindex="-1"></a>                <span class="at">indic.plot =</span> <span class="dv">1</span> <span class="co"># Plots are displayed if = 1.</span></span>
-<span id="cb64-23"><a href="Inference.html#cb64-23" tabindex="-1"></a>  )</span></code></pre></div>
+<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="Inference.html#cb65-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars);<span class="fu">library</span>(Matrix)</span>
+<span id="cb65-2"><a href="Inference.html#cb65-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
+<span id="cb65-3"><a href="Inference.html#cb65-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span></span>
+<span id="cb65-4"><a href="Inference.html#cb65-4" tabindex="-1"></a>Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
+<span id="cb65-5"><a href="Inference.html#cb65-5" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
+<span id="cb65-6"><a href="Inference.html#cb65-6" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
+<span id="cb65-7"><a href="Inference.html#cb65-7" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
+<span id="cb65-8"><a href="Inference.html#cb65-8" tabindex="-1"></a>considered.variables<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
+<span id="cb65-9"><a href="Inference.html#cb65-9" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
+<span id="cb65-10"><a href="Inference.html#cb65-10" tabindex="-1"></a><span class="co"># ===================================</span></span>
+<span id="cb65-11"><a href="Inference.html#cb65-11" tabindex="-1"></a><span class="co"># CEE with bootstrap-after-bootstrap</span></span>
+<span id="cb65-12"><a href="Inference.html#cb65-12" tabindex="-1"></a><span class="co"># ===================================</span></span>
+<span id="cb65-13"><a href="Inference.html#cb65-13" tabindex="-1"></a>res.svar.ordering <span class="ot">&lt;-</span></span>
+<span id="cb65-14"><a href="Inference.html#cb65-14" tabindex="-1"></a>  <span class="fu">svar.ordering</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
+<span id="cb65-15"><a href="Inference.html#cb65-15" tabindex="-1"></a>                <span class="at">posit.of.shock =</span> <span class="dv">5</span>,</span>
+<span id="cb65-16"><a href="Inference.html#cb65-16" tabindex="-1"></a>                <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
+<span id="cb65-17"><a href="Inference.html#cb65-17" tabindex="-1"></a>                <span class="at">inference =</span> <span class="dv">4</span>,<span class="co"># 0 -&gt; no inference, 1 -&gt; parametric bootstr.,</span></span>
+<span id="cb65-18"><a href="Inference.html#cb65-18" tabindex="-1"></a>                <span class="co"># 2 &lt;- non-parametric bootstrap, 3 &lt;- monte carlo,</span></span>
+<span id="cb65-19"><a href="Inference.html#cb65-19" tabindex="-1"></a>                <span class="co"># 4 &lt;- bootstrap-after-bootstrap</span></span>
+<span id="cb65-20"><a href="Inference.html#cb65-20" tabindex="-1"></a>                <span class="at">nb.draws =</span> <span class="dv">200</span>,</span>
+<span id="cb65-21"><a href="Inference.html#cb65-21" tabindex="-1"></a>                <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
+<span id="cb65-22"><a href="Inference.html#cb65-22" tabindex="-1"></a>                <span class="at">indic.plot =</span> <span class="dv">1</span> <span class="co"># Plots are displayed if = 1.</span></span>
+<span id="cb65-23"><a href="Inference.html#cb65-23" tabindex="-1"></a>  )</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:inference6"></span>
 <img src="IdentifStructShocks_files/figure-html/inference6-1.png" alt="Monetary-policy responses under recursive identification: artificial-sample comparison or bias-corrected bootstrap." width="95%" />
@@ -655,20 +655,20 @@ Figure 3.7: Monetary-policy responses under recursive identification: artificial
 </p>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb65"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb65-1"><a href="Inference.html#cb65-1" tabindex="-1"></a>IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>IRFs</span>
-<span id="cb65-2"><a href="Inference.html#cb65-2" tabindex="-1"></a>median.IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>all.CI.median</span>
-<span id="cb65-3"><a href="Inference.html#cb65-3" tabindex="-1"></a>simulated.IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>simulated.IRFs</span></code></pre></div>
+<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="Inference.html#cb66-1" tabindex="-1"></a>IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>IRFs</span>
+<span id="cb66-2"><a href="Inference.html#cb66-2" tabindex="-1"></a>median.IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>all.CI.median</span>
+<span id="cb66-3"><a href="Inference.html#cb66-3" tabindex="-1"></a>simulated.IRFs.ordering <span class="ot">&lt;-</span> res.svar.ordering<span class="sc">$</span>simulated.IRFs</span></code></pre></div>
 </details>
 <p>As an alternative, function <code>VAR.Boot</code> of package <code>VAR.etp</code> (<span class="citation">Kim (<a href="#ref-VARetp">2022</a>)</span>) can be used to operate the bias-correction approach of <span class="citation">Kilian (<a href="#ref-Kilian_1998">1998</a>)</span>:</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb66"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb66-1"><a href="Inference.html#cb66-1" tabindex="-1"></a><span class="fu">library</span>(VAR.etp)</span>
-<span id="cb66-2"><a href="Inference.html#cb66-2" tabindex="-1"></a><span class="fu">library</span>(vars) <span class="co">#standard VAR models</span></span>
-<span id="cb66-3"><a href="Inference.html#cb66-3" tabindex="-1"></a><span class="fu">data</span>(dat) <span class="co"># part of VAR.etp package</span></span>
-<span id="cb66-4"><a href="Inference.html#cb66-4" tabindex="-1"></a>corrected <span class="ot">&lt;-</span> <span class="fu">VAR.Boot</span>(dat,<span class="at">p=</span><span class="dv">2</span>,<span class="at">nb=</span><span class="dv">200</span>,<span class="at">type=</span><span class="st">&quot;const&quot;</span>)</span>
-<span id="cb66-5"><a href="Inference.html#cb66-5" tabindex="-1"></a>noncorrec <span class="ot">&lt;-</span> <span class="fu">VAR</span>(dat,<span class="at">p=</span><span class="dv">2</span>)</span>
-<span id="cb66-6"><a href="Inference.html#cb66-6" tabindex="-1"></a><span class="fu">rbind</span>(corrected<span class="sc">$</span>coef[<span class="dv">1</span>,],</span>
-<span id="cb66-7"><a href="Inference.html#cb66-7" tabindex="-1"></a>      (corrected<span class="sc">$</span>coef<span class="sc">+</span>corrected<span class="sc">$</span>Bias)[<span class="dv">1</span>,],</span>
-<span id="cb66-8"><a href="Inference.html#cb66-8" tabindex="-1"></a>      noncorrec<span class="sc">$</span>varresult<span class="sc">$</span>inv<span class="sc">$</span>coefficients)</span></code></pre></div>
+<div class="sourceCode" id="cb67"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb67-1"><a href="Inference.html#cb67-1" tabindex="-1"></a><span class="fu">library</span>(VAR.etp)</span>
+<span id="cb67-2"><a href="Inference.html#cb67-2" tabindex="-1"></a><span class="fu">library</span>(vars) <span class="co">#standard VAR models</span></span>
+<span id="cb67-3"><a href="Inference.html#cb67-3" tabindex="-1"></a><span class="fu">data</span>(dat) <span class="co"># part of VAR.etp package</span></span>
+<span id="cb67-4"><a href="Inference.html#cb67-4" tabindex="-1"></a>corrected <span class="ot">&lt;-</span> <span class="fu">VAR.Boot</span>(dat,<span class="at">p=</span><span class="dv">2</span>,<span class="at">nb=</span><span class="dv">200</span>,<span class="at">type=</span><span class="st">&quot;const&quot;</span>)</span>
+<span id="cb67-5"><a href="Inference.html#cb67-5" tabindex="-1"></a>noncorrec <span class="ot">&lt;-</span> <span class="fu">VAR</span>(dat,<span class="at">p=</span><span class="dv">2</span>)</span>
+<span id="cb67-6"><a href="Inference.html#cb67-6" tabindex="-1"></a><span class="fu">rbind</span>(corrected<span class="sc">$</span>coef[<span class="dv">1</span>,],</span>
+<span id="cb67-7"><a href="Inference.html#cb67-7" tabindex="-1"></a>      (corrected<span class="sc">$</span>coef<span class="sc">+</span>corrected<span class="sc">$</span>Bias)[<span class="dv">1</span>,],</span>
+<span id="cb67-8"><a href="Inference.html#cb67-8" tabindex="-1"></a>      noncorrec<span class="sc">$</span>varresult<span class="sc">$</span>inv<span class="sc">$</span>coefficients)</span></code></pre></div>
 </details>
 <pre><code>##       inv(-1) inc(-1) con(-1)  inv(-2) inc(-2) con(-2)     const
 ## [1,] -0.31367 0.14922 0.98889 -0.14018 0.11819 0.95738 -0.018501

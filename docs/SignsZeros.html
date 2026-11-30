@@ -23,7 +23,7 @@
 <meta name="author" content="Kenza Benhima and Jean-Paul Renne" />
 
 
-<meta name="date" content="2026-11-27" />
+<meta name="date" content="2026-11-30" />
 
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -312,64 +312,64 @@ M_j=\begin{pmatrix}q_1&#39;\\\vdots\\q_{j-1}&#39;\\Z_jP\end{pmatrix}.
 <p>The procedure requires feasible restrictions and an appropriate column ordering. It gives a recursive probability measure on admissible directions; Bayesian posterior or frequentist coverage claims require additional arguments. Pointwise medians and rotation quantiles are descriptive and need not jointly describe one structural model.</p>
 <p>Function <code>svar.signs</code> can run this algorithm. It is called as follows: The example displays six shocks. Its reduced-form estimates are fixed, so the displayed quantiles describe rotation uncertainty only; they are not bootstrap confidence intervals.</p>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb70"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb70-1"><a href="SignsZeros.html#cb70-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars);<span class="fu">library</span>(Matrix)</span>
-<span id="cb70-2"><a href="SignsZeros.html#cb70-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
-<span id="cb70-3"><a href="SignsZeros.html#cb70-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span></span>
-<span id="cb70-4"><a href="SignsZeros.html#cb70-4" tabindex="-1"></a>Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
-<span id="cb70-5"><a href="SignsZeros.html#cb70-5" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
-<span id="cb70-6"><a href="SignsZeros.html#cb70-6" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
-<span id="cb70-7"><a href="SignsZeros.html#cb70-7" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
-<span id="cb70-8"><a href="SignsZeros.html#cb70-8" tabindex="-1"></a>considered.variables<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
-<span id="cb70-9"><a href="SignsZeros.html#cb70-9" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(considered.variables)</span>
-<span id="cb70-10"><a href="SignsZeros.html#cb70-10" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
-<span id="cb70-11"><a href="SignsZeros.html#cb70-11" tabindex="-1"></a>sign.restrictions <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb70-12"><a href="SignsZeros.html#cb70-12" tabindex="-1"></a>SR.restrictions <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb70-13"><a href="SignsZeros.html#cb70-13" tabindex="-1"></a>horizon <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
-<span id="cb70-14"><a href="SignsZeros.html#cb70-14" tabindex="-1"></a></span>
-<span id="cb70-15"><a href="SignsZeros.html#cb70-15" tabindex="-1"></a><span class="co">#Define sign restrictions and horizon for restrictions</span></span>
-<span id="cb70-16"><a href="SignsZeros.html#cb70-16" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
-<span id="cb70-17"><a href="SignsZeros.html#cb70-17" tabindex="-1"></a>  sign.restrictions[[i]] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,n,n)</span>
-<span id="cb70-18"><a href="SignsZeros.html#cb70-18" tabindex="-1"></a>  horizon[[i]] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb70-19"><a href="SignsZeros.html#cb70-19" tabindex="-1"></a>}</span>
-<span id="cb70-20"><a href="SignsZeros.html#cb70-20" tabindex="-1"></a><span class="co"># Two candidate reserve-demand directions</span></span>
-<span id="cb70-21"><a href="SignsZeros.html#cb70-21" tabindex="-1"></a>sign.restrictions[[<span class="dv">1</span>]][<span class="dv">1</span>,<span class="dv">6</span>] <span class="ot">&lt;-</span> <span class="dv">1</span> </span>
-<span id="cb70-22"><a href="SignsZeros.html#cb70-22" tabindex="-1"></a>sign.restrictions[[<span class="dv">2</span>]][<span class="dv">1</span>,<span class="dv">7</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb70-23"><a href="SignsZeros.html#cb70-23" tabindex="-1"></a><span class="co"># Three candidate directions with a contemporaneous rate increase</span></span>
-<span id="cb70-24"><a href="SignsZeros.html#cb70-24" tabindex="-1"></a>sign.restrictions[[<span class="dv">3</span>]][<span class="dv">1</span>,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb70-25"><a href="SignsZeros.html#cb70-25" tabindex="-1"></a>sign.restrictions[[<span class="dv">3</span>]][<span class="dv">2</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb70-26"><a href="SignsZeros.html#cb70-26" tabindex="-1"></a>sign.restrictions[[<span class="dv">4</span>]][<span class="dv">1</span>,<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">1</span></span>
-<span id="cb70-27"><a href="SignsZeros.html#cb70-27" tabindex="-1"></a>sign.restrictions[[<span class="dv">4</span>]][<span class="dv">2</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb70-28"><a href="SignsZeros.html#cb70-28" tabindex="-1"></a>sign.restrictions[[<span class="dv">5</span>]][<span class="dv">1</span>,<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb70-29"><a href="SignsZeros.html#cb70-29" tabindex="-1"></a>sign.restrictions[[<span class="dv">5</span>]][<span class="dv">2</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb70-30"><a href="SignsZeros.html#cb70-30" tabindex="-1"></a><span class="co"># monetary policy shock</span></span>
-<span id="cb70-31"><a href="SignsZeros.html#cb70-31" tabindex="-1"></a>sign.restrictions[[<span class="dv">6</span>]][<span class="dv">1</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">1</span></span>
-<span id="cb70-32"><a href="SignsZeros.html#cb70-32" tabindex="-1"></a>sign.restrictions[[<span class="dv">6</span>]][<span class="dv">2</span>,<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb70-33"><a href="SignsZeros.html#cb70-33" tabindex="-1"></a>sign.restrictions[[<span class="dv">6</span>]][<span class="dv">3</span>,<span class="dv">6</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
-<span id="cb70-34"><a href="SignsZeros.html#cb70-34" tabindex="-1"></a><span class="co"># horizon for sign restrictions on monetary policy shock</span></span>
-<span id="cb70-35"><a href="SignsZeros.html#cb70-35" tabindex="-1"></a>horizon[[<span class="dv">6</span>]] <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span> <span class="co"># indices 1:5 correspond to horizons 0:4</span></span>
-<span id="cb70-36"><a href="SignsZeros.html#cb70-36" tabindex="-1"></a></span>
-<span id="cb70-37"><a href="SignsZeros.html#cb70-37" tabindex="-1"></a><span class="co">#Define zero restrictions</span></span>
-<span id="cb70-38"><a href="SignsZeros.html#cb70-38" tabindex="-1"></a><span class="co"># Two candidate reserve-demand directions</span></span>
-<span id="cb70-39"><a href="SignsZeros.html#cb70-39" tabindex="-1"></a>SR.restrictions[[<span class="dv">1</span>]] <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">0</span>,<span class="fu">c</span>(<span class="dv">1</span>,n))</span>
-<span id="cb70-40"><a href="SignsZeros.html#cb70-40" tabindex="-1"></a>SR.restrictions[[<span class="dv">1</span>]][<span class="dv">1</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="co"># no impact on the interest rate</span></span>
-<span id="cb70-41"><a href="SignsZeros.html#cb70-41" tabindex="-1"></a>SR.restrictions[[<span class="dv">2</span>]] <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">0</span>,<span class="fu">c</span>(<span class="dv">1</span>,n))</span>
-<span id="cb70-42"><a href="SignsZeros.html#cb70-42" tabindex="-1"></a>SR.restrictions[[<span class="dv">2</span>]][<span class="dv">1</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="co"># no impact on the interest rate</span></span>
-<span id="cb70-43"><a href="SignsZeros.html#cb70-43" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">3</span><span class="sc">:</span>n){</span>
-<span id="cb70-44"><a href="SignsZeros.html#cb70-44" tabindex="-1"></a>  SR.restrictions[[i]] <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">0</span>,<span class="fu">c</span>(<span class="dv">0</span>,n))</span>
-<span id="cb70-45"><a href="SignsZeros.html#cb70-45" tabindex="-1"></a>}</span>
-<span id="cb70-46"><a href="SignsZeros.html#cb70-46" tabindex="-1"></a></span>
-<span id="cb70-47"><a href="SignsZeros.html#cb70-47" tabindex="-1"></a>res.svar.signs.zeros <span class="ot">&lt;-</span> <span class="fu">svar.signs</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
-<span id="cb70-48"><a href="SignsZeros.html#cb70-48" tabindex="-1"></a>                                  <span class="at">nb.shocks =</span> <span class="dv">6</span>, <span class="co">#number of identified shocks</span></span>
-<span id="cb70-49"><a href="SignsZeros.html#cb70-49" tabindex="-1"></a>                                  <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
-<span id="cb70-50"><a href="SignsZeros.html#cb70-50" tabindex="-1"></a>                                  <span class="at">bootstrap.replications =</span> <span class="dv">1</span>, <span class="co"># conditional rotation illustration; parameters fixed</span></span>
-<span id="cb70-51"><a href="SignsZeros.html#cb70-51" tabindex="-1"></a>                                  <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
-<span id="cb70-52"><a href="SignsZeros.html#cb70-52" tabindex="-1"></a>                                  <span class="at">indic.plot =</span> <span class="dv">1</span>, <span class="co"># Plots are displayed if = 1.</span></span>
-<span id="cb70-53"><a href="SignsZeros.html#cb70-53" tabindex="-1"></a>                                  <span class="at">nb.draws =</span> <span class="dv">50000</span>, <span class="co"># candidate rotations; restrictions may be selective</span></span>
-<span id="cb70-54"><a href="SignsZeros.html#cb70-54" tabindex="-1"></a>                                  sign.restrictions,</span>
-<span id="cb70-55"><a href="SignsZeros.html#cb70-55" tabindex="-1"></a>                                  horizon,</span>
-<span id="cb70-56"><a href="SignsZeros.html#cb70-56" tabindex="-1"></a>                                  <span class="at">recursive =</span><span class="dv">0</span>,</span>
-<span id="cb70-57"><a href="SignsZeros.html#cb70-57" tabindex="-1"></a>                                  SR.restrictions</span>
-<span id="cb70-58"><a href="SignsZeros.html#cb70-58" tabindex="-1"></a>)</span></code></pre></div>
+<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="SignsZeros.html#cb71-1" tabindex="-1"></a><span class="fu">library</span>(IdSS);<span class="fu">library</span>(vars);<span class="fu">library</span>(Matrix)</span>
+<span id="cb71-2"><a href="SignsZeros.html#cb71-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;USmonthly&quot;</span>)</span>
+<span id="cb71-3"><a href="SignsZeros.html#cb71-3" tabindex="-1"></a>First.date <span class="ot">&lt;-</span> <span class="st">&quot;1965-01-01&quot;</span></span>
+<span id="cb71-4"><a href="SignsZeros.html#cb71-4" tabindex="-1"></a>Last.date <span class="ot">&lt;-</span> <span class="st">&quot;1995-06-01&quot;</span></span>
+<span id="cb71-5"><a href="SignsZeros.html#cb71-5" tabindex="-1"></a>indic.first <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>First.date)</span>
+<span id="cb71-6"><a href="SignsZeros.html#cb71-6" tabindex="-1"></a>indic.last  <span class="ot">&lt;-</span> <span class="fu">which</span>(USmonthly<span class="sc">$</span>DATES<span class="sc">==</span>Last.date)</span>
+<span id="cb71-7"><a href="SignsZeros.html#cb71-7" tabindex="-1"></a>USmonthly   <span class="ot">&lt;-</span> USmonthly[indic.first<span class="sc">:</span>indic.last,]</span>
+<span id="cb71-8"><a href="SignsZeros.html#cb71-8" tabindex="-1"></a>considered.variables<span class="ot">&lt;-</span><span class="fu">c</span>(<span class="st">&quot;LIP&quot;</span>,<span class="st">&quot;UNEMP&quot;</span>,<span class="st">&quot;LCPI&quot;</span>,<span class="st">&quot;LPCOM&quot;</span>,<span class="st">&quot;FFR&quot;</span>,<span class="st">&quot;NBR&quot;</span>,<span class="st">&quot;TTR&quot;</span>,<span class="st">&quot;M1&quot;</span>)</span>
+<span id="cb71-9"><a href="SignsZeros.html#cb71-9" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="fu">length</span>(considered.variables)</span>
+<span id="cb71-10"><a href="SignsZeros.html#cb71-10" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(USmonthly[considered.variables])</span>
+<span id="cb71-11"><a href="SignsZeros.html#cb71-11" tabindex="-1"></a>sign.restrictions <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb71-12"><a href="SignsZeros.html#cb71-12" tabindex="-1"></a>SR.restrictions <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb71-13"><a href="SignsZeros.html#cb71-13" tabindex="-1"></a>horizon <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb71-14"><a href="SignsZeros.html#cb71-14" tabindex="-1"></a></span>
+<span id="cb71-15"><a href="SignsZeros.html#cb71-15" tabindex="-1"></a><span class="co">#Define sign restrictions and horizon for restrictions</span></span>
+<span id="cb71-16"><a href="SignsZeros.html#cb71-16" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span>n){</span>
+<span id="cb71-17"><a href="SignsZeros.html#cb71-17" tabindex="-1"></a>  sign.restrictions[[i]] <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="dv">0</span>,n,n)</span>
+<span id="cb71-18"><a href="SignsZeros.html#cb71-18" tabindex="-1"></a>  horizon[[i]] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb71-19"><a href="SignsZeros.html#cb71-19" tabindex="-1"></a>}</span>
+<span id="cb71-20"><a href="SignsZeros.html#cb71-20" tabindex="-1"></a><span class="co"># Two candidate reserve-demand directions</span></span>
+<span id="cb71-21"><a href="SignsZeros.html#cb71-21" tabindex="-1"></a>sign.restrictions[[<span class="dv">1</span>]][<span class="dv">1</span>,<span class="dv">6</span>] <span class="ot">&lt;-</span> <span class="dv">1</span> </span>
+<span id="cb71-22"><a href="SignsZeros.html#cb71-22" tabindex="-1"></a>sign.restrictions[[<span class="dv">2</span>]][<span class="dv">1</span>,<span class="dv">7</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb71-23"><a href="SignsZeros.html#cb71-23" tabindex="-1"></a><span class="co"># Three candidate directions with a contemporaneous rate increase</span></span>
+<span id="cb71-24"><a href="SignsZeros.html#cb71-24" tabindex="-1"></a>sign.restrictions[[<span class="dv">3</span>]][<span class="dv">1</span>,<span class="dv">1</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb71-25"><a href="SignsZeros.html#cb71-25" tabindex="-1"></a>sign.restrictions[[<span class="dv">3</span>]][<span class="dv">2</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb71-26"><a href="SignsZeros.html#cb71-26" tabindex="-1"></a>sign.restrictions[[<span class="dv">4</span>]][<span class="dv">1</span>,<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">1</span></span>
+<span id="cb71-27"><a href="SignsZeros.html#cb71-27" tabindex="-1"></a>sign.restrictions[[<span class="dv">4</span>]][<span class="dv">2</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb71-28"><a href="SignsZeros.html#cb71-28" tabindex="-1"></a>sign.restrictions[[<span class="dv">5</span>]][<span class="dv">1</span>,<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb71-29"><a href="SignsZeros.html#cb71-29" tabindex="-1"></a>sign.restrictions[[<span class="dv">5</span>]][<span class="dv">2</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb71-30"><a href="SignsZeros.html#cb71-30" tabindex="-1"></a><span class="co"># monetary policy shock</span></span>
+<span id="cb71-31"><a href="SignsZeros.html#cb71-31" tabindex="-1"></a>sign.restrictions[[<span class="dv">6</span>]][<span class="dv">1</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="sc">-</span><span class="dv">1</span></span>
+<span id="cb71-32"><a href="SignsZeros.html#cb71-32" tabindex="-1"></a>sign.restrictions[[<span class="dv">6</span>]][<span class="dv">2</span>,<span class="dv">3</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb71-33"><a href="SignsZeros.html#cb71-33" tabindex="-1"></a>sign.restrictions[[<span class="dv">6</span>]][<span class="dv">3</span>,<span class="dv">6</span>] <span class="ot">&lt;-</span> <span class="dv">1</span></span>
+<span id="cb71-34"><a href="SignsZeros.html#cb71-34" tabindex="-1"></a><span class="co"># horizon for sign restrictions on monetary policy shock</span></span>
+<span id="cb71-35"><a href="SignsZeros.html#cb71-35" tabindex="-1"></a>horizon[[<span class="dv">6</span>]] <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span> <span class="co"># indices 1:5 correspond to horizons 0:4</span></span>
+<span id="cb71-36"><a href="SignsZeros.html#cb71-36" tabindex="-1"></a></span>
+<span id="cb71-37"><a href="SignsZeros.html#cb71-37" tabindex="-1"></a><span class="co">#Define zero restrictions</span></span>
+<span id="cb71-38"><a href="SignsZeros.html#cb71-38" tabindex="-1"></a><span class="co"># Two candidate reserve-demand directions</span></span>
+<span id="cb71-39"><a href="SignsZeros.html#cb71-39" tabindex="-1"></a>SR.restrictions[[<span class="dv">1</span>]] <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">0</span>,<span class="fu">c</span>(<span class="dv">1</span>,n))</span>
+<span id="cb71-40"><a href="SignsZeros.html#cb71-40" tabindex="-1"></a>SR.restrictions[[<span class="dv">1</span>]][<span class="dv">1</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="co"># no impact on the interest rate</span></span>
+<span id="cb71-41"><a href="SignsZeros.html#cb71-41" tabindex="-1"></a>SR.restrictions[[<span class="dv">2</span>]] <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">0</span>,<span class="fu">c</span>(<span class="dv">1</span>,n))</span>
+<span id="cb71-42"><a href="SignsZeros.html#cb71-42" tabindex="-1"></a>SR.restrictions[[<span class="dv">2</span>]][<span class="dv">1</span>,<span class="dv">5</span>] <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="co"># no impact on the interest rate</span></span>
+<span id="cb71-43"><a href="SignsZeros.html#cb71-43" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="dv">3</span><span class="sc">:</span>n){</span>
+<span id="cb71-44"><a href="SignsZeros.html#cb71-44" tabindex="-1"></a>  SR.restrictions[[i]] <span class="ot">&lt;-</span> <span class="fu">array</span>(<span class="dv">0</span>,<span class="fu">c</span>(<span class="dv">0</span>,n))</span>
+<span id="cb71-45"><a href="SignsZeros.html#cb71-45" tabindex="-1"></a>}</span>
+<span id="cb71-46"><a href="SignsZeros.html#cb71-46" tabindex="-1"></a></span>
+<span id="cb71-47"><a href="SignsZeros.html#cb71-47" tabindex="-1"></a>res.svar.signs.zeros <span class="ot">&lt;-</span> <span class="fu">svar.signs</span>(y,<span class="at">p=</span><span class="dv">3</span>,</span>
+<span id="cb71-48"><a href="SignsZeros.html#cb71-48" tabindex="-1"></a>                                  <span class="at">nb.shocks =</span> <span class="dv">6</span>, <span class="co">#number of identified shocks</span></span>
+<span id="cb71-49"><a href="SignsZeros.html#cb71-49" tabindex="-1"></a>                                  <span class="at">nb.periods.IRF =</span> <span class="dv">20</span>,</span>
+<span id="cb71-50"><a href="SignsZeros.html#cb71-50" tabindex="-1"></a>                                  <span class="at">bootstrap.replications =</span> <span class="dv">1</span>, <span class="co"># conditional rotation illustration; parameters fixed</span></span>
+<span id="cb71-51"><a href="SignsZeros.html#cb71-51" tabindex="-1"></a>                                  <span class="at">confidence.interval =</span> <span class="fl">0.90</span>, <span class="co"># expressed in pp.</span></span>
+<span id="cb71-52"><a href="SignsZeros.html#cb71-52" tabindex="-1"></a>                                  <span class="at">indic.plot =</span> <span class="dv">1</span>, <span class="co"># Plots are displayed if = 1.</span></span>
+<span id="cb71-53"><a href="SignsZeros.html#cb71-53" tabindex="-1"></a>                                  <span class="at">nb.draws =</span> <span class="dv">50000</span>, <span class="co"># candidate rotations; restrictions may be selective</span></span>
+<span id="cb71-54"><a href="SignsZeros.html#cb71-54" tabindex="-1"></a>                                  sign.restrictions,</span>
+<span id="cb71-55"><a href="SignsZeros.html#cb71-55" tabindex="-1"></a>                                  horizon,</span>
+<span id="cb71-56"><a href="SignsZeros.html#cb71-56" tabindex="-1"></a>                                  <span class="at">recursive =</span><span class="dv">0</span>,</span>
+<span id="cb71-57"><a href="SignsZeros.html#cb71-57" tabindex="-1"></a>                                  SR.restrictions</span>
+<span id="cb71-58"><a href="SignsZeros.html#cb71-58" tabindex="-1"></a>)</span></code></pre></div>
 </details>
 <div class="figure" style="text-align: left-aligned"><span style="display:block;" id="fig:signrestr2-1"></span>
 <img src="IdentifStructShocks_files/figure-html/signrestr2-1.png" alt="Nonborrowed-reserves direction. Conditional medians and central 90 percent rotation quantiles, with the fitted reduced form held fixed." width="95%" />
@@ -408,12 +408,12 @@ Figure 5.6: Expansionary-policy candidate. Conditional medians and central 90 pe
 </p>
 </div>
 <details class=chunk-details><summary class=chunk-summary><span class=chunk-summary-text>Code</span></summary>
-<div class="sourceCode" id="cb71"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb71-1"><a href="SignsZeros.html#cb71-1" tabindex="-1"></a><span class="co"># Output</span></span>
-<span id="cb71-2"><a href="SignsZeros.html#cb71-2" tabindex="-1"></a>IRFs.signs <span class="ot">&lt;-</span> res.svar.signs.zeros<span class="sc">$</span>IRFs.signs <span class="co"># all the simulated IRFs</span></span>
-<span id="cb71-3"><a href="SignsZeros.html#cb71-3" tabindex="-1"></a>nb.rotations <span class="ot">&lt;-</span> res.svar.signs.zeros<span class="sc">$</span>xx <span class="co"># total number of rotations</span></span>
-<span id="cb71-4"><a href="SignsZeros.html#cb71-4" tabindex="-1"></a>all.CI.median <span class="ot">&lt;-</span> res.svar.signs.zeros<span class="sc">$</span>all.CI.median <span class="co"># median IRFs for the selected shocks</span></span>
-<span id="cb71-5"><a href="SignsZeros.html#cb71-5" tabindex="-1"></a>all.CI.lower.bounds <span class="ot">&lt;-</span> res.svar.signs.zeros<span class="sc">$</span>all.CI.lower.bounds <span class="co"># lower-bound IRFs for the selected shocks</span></span>
-<span id="cb71-6"><a href="SignsZeros.html#cb71-6" tabindex="-1"></a>all.CI.upper.bounds <span class="ot">&lt;-</span> res.svar.signs.zeros<span class="sc">$</span>all.CI.upper.bounds <span class="co"># upper-bound IRFs for the selected shocks</span></span></code></pre></div>
+<div class="sourceCode" id="cb72"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb72-1"><a href="SignsZeros.html#cb72-1" tabindex="-1"></a><span class="co"># Output</span></span>
+<span id="cb72-2"><a href="SignsZeros.html#cb72-2" tabindex="-1"></a>IRFs.signs <span class="ot">&lt;-</span> res.svar.signs.zeros<span class="sc">$</span>IRFs.signs <span class="co"># all the simulated IRFs</span></span>
+<span id="cb72-3"><a href="SignsZeros.html#cb72-3" tabindex="-1"></a>nb.rotations <span class="ot">&lt;-</span> res.svar.signs.zeros<span class="sc">$</span>xx <span class="co"># total number of rotations</span></span>
+<span id="cb72-4"><a href="SignsZeros.html#cb72-4" tabindex="-1"></a>all.CI.median <span class="ot">&lt;-</span> res.svar.signs.zeros<span class="sc">$</span>all.CI.median <span class="co"># median IRFs for the selected shocks</span></span>
+<span id="cb72-5"><a href="SignsZeros.html#cb72-5" tabindex="-1"></a>all.CI.lower.bounds <span class="ot">&lt;-</span> res.svar.signs.zeros<span class="sc">$</span>all.CI.lower.bounds <span class="co"># lower-bound IRFs for the selected shocks</span></span>
+<span id="cb72-6"><a href="SignsZeros.html#cb72-6" tabindex="-1"></a>all.CI.upper.bounds <span class="ot">&lt;-</span> res.svar.signs.zeros<span class="sc">$</span>all.CI.upper.bounds <span class="co"># upper-bound IRFs for the selected shocks</span></span></code></pre></div>
 </details>
 
 </div>

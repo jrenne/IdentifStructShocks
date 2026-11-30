@@ -220,7 +220,7 @@
 
 \title{The Identification of Dynamic Structural Shocks}
 \author{Kenza Benhima and Jean-Paul Renne}
-\date{2026-11-27}
+\date{2026-11-30}
 
 \usepackage{amsthm}
 \newtheorem{theorem}{Theorem}[chapter]
@@ -254,19 +254,29 @@ The identification and estimation of dynamic responses to structural shocks is o
 
 Over the last decades, several methodologies have been proposed so as to estimate these responses. The objective of this course, developed by \href{https://sites.google.com/site/benhimakenza/}{Kenza Benhima} and \href{https://www.jprenne.com}{Jean-Paul Renne}, is to provide an exhaustive view of these methodologies and to provide students with tools enabling them to implement them in various contexts.
 
-The computational examples use \textbf{IdSS 0.3.2}. The checked source
-archive is supplied in this course's \texttt{packages/} directory. From the complete
-course source directory, first run \texttt{Rscript\ -\/-vanilla\ scripts/setup.R} to
-restore the recorded environment. The following R commands then select the
-course's private package installation. See the repository README for details.
+\section*{Running the examples in RStudio}\label{running-examples}
+\addcontentsline{toc}{section}{Running the examples in RStudio}
+
+The course uses \textbf{IdSS} for time-series functions and datasets.
+
+\textbf{Install once.} Open RStudio and click the \textbf{Console} tab (the pane with the \texttt{\textgreater{}} prompt). Paste these two lines and press \textbf{Enter}. An internet connection is needed for installation.
 
 \begin{Shaded}
 \begin{Highlighting}[]
-\FunctionTok{source}\NormalTok{(}\StringTok{"R/companion{-}packages.R"}\NormalTok{)}
-\FunctionTok{use\_companion\_packages}\NormalTok{()}
+\FunctionTok{install.packages}\NormalTok{(}\StringTok{"remotes"}\NormalTok{)}
+\NormalTok{remotes}\SpecialCharTok{::}\FunctionTok{install\_github}\NormalTok{(}\StringTok{"jrenne/IdSS@v0.3.2"}\NormalTok{, }\AttributeTok{upgrade =} \StringTok{"never"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\textbf{At the start of each session.} Run this line in the RStudio Console:
+
+\begin{Shaded}
+\begin{Highlighting}[]
 \FunctionTok{library}\NormalTok{(IdSS)}
 \end{Highlighting}
 \end{Shaded}
+
+You can then copy an example into a new R script and click \textbf{Run} to execute it. Additional R packages are introduced in the chapters that use them.
 
 \textbf{Useful (R) links:}
 

@@ -1,20 +1,28 @@
-# Reproducible course environment — November 2026
+# The Identification of Dynamic Structural Shocks
 
-The complete scientific review and correction record is in
-[SCIENTIFIC_REVIEW_2026_11_27.txt](SCIENTIFIC_REVIEW_2026_11_27.txt).
-Run `Rscript --vanilla scripts/check-science.R` for the independent numerical
-identity checks. PDF builds also reject LaTeX warnings and layout defects.
+## Use the examples in RStudio
 
-Companion package: **IdSS 0.3.2**, supplied as a source archive in
-`packages/`, with a SHA-256 manifest. The course does not install a moving
-GitHub branch or use an unrelated globally installed copy.
+Install IdSS once from the RStudio Console:
 
-Use R 4.5.1. From the complete course source directory:
-
-```sh
-Rscript --vanilla scripts/setup.R
-Rscript --vanilla scripts/build.R all
+```r
+install.packages("remotes")
+remotes::install_github("jrenne/IdSS@v0.3.2", upgrade = "never")
 ```
+
+At the start of each session, run `library(IdSS)`.
+
+## Rebuilding or editing the book
+
+Open the source project in RStudio. Run in its Console:
+
+```r
+source("scripts/setup.R")
+source("scripts/build.R")
+```
+
+The complete scientific review is recorded in
+[SCIENTIFIC_REVIEW_2026_11_27.txt](SCIENTIFIC_REVIEW_2026_11_27.txt).
+PDF builds also check the final LaTeX log.
 
 Setup restores the CRAN versions in `renv.lock` into `renv/library/`; it then
 installs the checked companion archive into `.course-library/`. Both are
@@ -32,14 +40,3 @@ Maintainers can explicitly select a newly reviewed source archive with
 `Rscript --vanilla scripts/update-companion.R /path/to/package_version.tar.gz`.
 Then run `scripts/check-companion.R` and rebuild both formats. This maintenance
 step updates the SHA-256 manifest; normal course builds never update it.
-
-Older installation/migration notes below are retained as historical context;
-the commands above supersede instructions to use GitHub HEAD or AEC_SOURCE_DIR.
-
----
-
-[![Build Status](https://travis-ci.com/rstudio/bookdown-demo.svg?branch=master)](https://travis-ci.com/rstudio/bookdown-demo)
-
-This is a minimal example of a book based on R Markdown and **bookdown** (https://github.com/rstudio/bookdown). Please see the page "[Get Started](https://bookdown.org/yihui/bookdown/get-started.html)" at https://bookdown.org/yihui/bookdown/ for how to compile this example into HTML. You may generate a copy of the book in `bookdown::pdf_book` format by calling `bookdown::render_book('index.Rmd', 'bookdown::pdf_book')`. More detailed instructions are available here https://bookdown.org/yihui/bookdown/build-the-book.html.
-
-You can find the preview of this example at https://bookdown.org/yihui/bookdown-demo/.
